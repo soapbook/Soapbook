@@ -2,6 +2,8 @@
 
 Soapbook is a free, open-source, browser-based research notebook for fragrance-free NaOH cold- and hot-process bar soap. It supports recipe comparison, formulation calculations, experiments, and making/curing observations. Built with React, TypeScript and Vite; calculations and records stay in the browser. No account, backend, analytics, or external API is required.
 
+[Open Soapbook](https://soapbook.github.io/Soapbook/)
+
 ## License and research material
 
 Original project code is licensed under the [Apache License 2.0](LICENSE).

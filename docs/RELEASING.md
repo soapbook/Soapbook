@@ -34,8 +34,11 @@ old branch, tag or history separately before publishing it.
 
 Run the checks from a fresh clone. When testing an extracted source archive, run
 the npm commands and compare `public/` against a fresh extraction. GitHub Actions
-runs the install, lint, format, test, build and notice checks on pull requests
-and on pushes to `main`.
+runs the install, lint, format, test, build and notice checks on pushes to
+`main` and manual runs from `main`. Contributors can use the local checks below
+before opening a pull request. An upstream repository Actions policy allows
+only `push` and `workflow_dispatch` events, including when a pull request
+proposes a new workflow file.
 
 ```bash
 npm ci
@@ -59,7 +62,7 @@ and notices. Build `dist/` for each release from the corresponding source commit
    **Build and deployment → Source** to **GitHub Actions**.
 2. In **Actions → Check Soapbook**, select **Run workflow**, choose `main`,
    and start the run. This checks the source and publishes only `dist/` after
-   the checks pass. Pushes and pull requests run the checks without publishing.
+   the checks pass. Pushes to `main` run the checks without publishing.
 3. Open the URL from the **Publish to GitHub Pages** job, compare the served
    files with the Pages artifact, and run the checks below. For later releases,
    run the same workflow from `main`.
