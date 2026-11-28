@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env*
+!\.env.example
+.DS_Store
+coverage/
+research-files/
+local-references/
+soapbook-backup*.json
+soapbook-before-import*.json
+soapbook-unreadable-original*.json
+soapbook-cost-study*.json
+soapbook-*-timeline*.csv
+soapbook-*-comparison*.csv
+soapbook-experiment-plan*.csv

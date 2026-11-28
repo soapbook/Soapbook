@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="700" viewBox="0 0 720 700">
+<title>Soapbook vector symbols at 48 and 20 pixels</title>
+<rect width="720" height="700" fill="#faf6ed"/>
+<text x="24" y="35" font-family="sans-serif" font-size="20" fill="#35322b">Soapbook · original vector symbols</text>
+<g transform="translate(24 60) scale(2.0)" fill="none" stroke="#3b5b9d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 8h14v10a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z"/>
+<path d="M4 8h16M8 3v2m4-3v3m4-2v2M5 13c3-2 5 2 8 0s4-1 6 0"/>
+</g>
+<g transform="translate(90 74) scale(0.8333333333333334)" fill="none" stroke="#3b5b9d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 8h14v10a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z"/>
+<path d="M4 8h16M8 3v2m4-3v3m4-2v2M5 13c3-2 5 2 8 0s4-1 6 0"/>
+</g>
+<text x="24" y="135" font-family="sans-serif" font-size="14" fill="#35322b">workbench</text>
+<g transform="translate(198 60) scale(2.0)" fill="none" stroke="#3b5b9d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h11a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 14h13M7 3v14"/>
+<path d="M11 7h4m-4 4h4"/>
+</g>
+<g transform="translate(264 74) scale(0.8333333333333334)" fill="none" stroke="#3b5b9d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 3h11a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 14h13M7 3v14"/>
+<path d="M11 7h4m-4 4h4"/>
+</g>
+<text x="198" y="135" font-family="sans-serif" font-size="14" fill="#35322b">recipes</text>
+<g transform="translate(372 60) scale(2.0)" fill="none" stroke="#3b5b9d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>
+<path d="M7 13h3v4H7Zm7 0h3v4h-3Z"/>
+</g>
+<g transform="translate(438 74) scale(0.8333333333333334)" fill="none" stroke="#3b5b9d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>
+<path d="M7 13h3v4H7Zm7 0h3v4h-3Z"/>
+</g>
+<text x="372" y="135" font-family="sans-serif" font-size="14" fill="#35322b">projects</text>
+<g transform="translate(546 60) scale(2.0)" fill="none" stroke="#3b5b9d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3c-2 4-7 8-7 12a7 7 0 0 0 14 0c0-4-5-8-7-12Z"/>
+<path d="M9 16c0 2 1 3 3 3"/>
+</g>
+<g transform="translate(612 74) scale(0.8333333333333334)" fill="none" stroke="#3b5b9d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3c-2 4-7 8-7 12a7 7 0 0 0 14 0c0-4-5-8-7-12Z"/>
+<path d="M9 16c0 2 1 3 3 3"/>
+</g>
+<text x="546" y="135" font-family="sans-serif" font-size="14" fill="#35322b">oils</text>
+<g transform="translate(24 184) scale(2.0)" fill="none" stroke="#3b5b9d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
+<path d="M8 7h8M9 12h.01M15 12h.01M9 17h.01M15 17h.01"/>
+</g>
+<g transform="translate(90 198) scale(0.8333333333333334)" fill="none" stroke="#3b5b9d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
+<path d="M8 7h8M9 12h.01M15 12h.01M9 17h.01M15 17h.01"/>
+</g>
+<text x="24" y="259" font-family="sans-serif" font-size="14" fill="#35322b">costs</text>
+<g transform="translate(198 184) scale(2.0)" fill="none" stroke="#98483f" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 4h12M6 8h12M6 4v8l-2 7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2l-2-7V4"/>
+<path d="M9 13v4m6-4v4M7 17h10"/>
+</g>
+<g transform="translate(264 198) scale(0.8333333333333334)" fill="none" stroke="#98483f" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 4h12M6 8h12M6 4v8l-2 7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2l-2-7V4"/>
+<path d="M9 13v4m6-4v4M7 17h10"/>
+</g>
+<text x="198" y="259" font-family="sans-serif" font-size="14" fill="#35322b">planner</text>
+<g transform="translate(372 184) scale(2.0)" fill="none" stroke="#98483f" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7 4h12v17H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 4v17M3 8h4m-4 5h4m-4 5h4"/>
+<path d="m11 11 2 2 3-4M11 17h5"/>
+</g>
+<g transform="translate(438 198) scale(0.8333333333333334)" fill="none" stroke="#98483f" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7 4h12v17H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 4v17M3 8h4m-4 5h4m-4 5h4"/>
+<path d="m11 11 2 2 3-4M11 17h5"/>
+</g>
+<text x="372" y="259" font-family="sans-serif" font-size="14" fill="#35322b">notebook</text>
+<g transform="translate(546 184) scale(2.0)" fill="none" stroke="#704b94" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 5c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2ZM12 7v15"/>
+<path d="M6 10l3 1m6 0 3-1M6 14l3 1m6 0 3-1"/>
+</g>
+<g transform="translate(612 198) scale(0.8333333333333334)" fill="none" stroke="#704b94" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 5c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2ZM12 7v15"/>
+<path d="M6 10l3 1m6 0 3-1M6 14l3 1m6 0 3-1"/>
+</g>
+<text x="546" y="259" font-family="sans-serif" font-size="14" fill="#35322b">research</text>
+<g transform="translate(24 308) scale(2.0)" fill="none" stroke="#704b94" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 3h10l4 4v14H5ZM15 3v5h4M9 12h6m-6 4h6"/>
+</g>
+<g transform="translate(90 322) scale(0.8333333333333334)" fill="none" stroke="#704b94" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M5 3h10l4 4v14H5ZM15 3v5h4M9 12h6m-6 4h6"/>
+</g>
+<text x="24" y="383" font-family="sans-serif" font-size="14" fill="#35322b">manual</text>
+<g transform="translate(198 308) scale(2.0)" fill="none" stroke="#704b94" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 4h5v5H3ZM3 15h5v5H3ZM17 9h4v6h-4Z"/>
+<path d="M8 6.5h3v11H8M11 12h4m-2-2 2 2-2 2"/>
+</g>
+<g transform="translate(264 322) scale(0.8333333333333334)" fill="none" stroke="#704b94" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 4h5v5H3ZM3 15h5v5H3ZM17 9h4v6h-4Z"/>
+<path d="M8 6.5h3v11H8M11 12h4m-2-2 2 2-2 2"/>
+</g>
+<text x="198" y="383" font-family="sans-serif" font-size="14" fill="#35322b">model</text>
+<g transform="translate(372 308) scale(2.0)" fill="none" stroke="#246867" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 6h12M8 12h12M8 18h12m-17 0h1"/>
+<path d="m2 5 1.5 1.5L5 4m-3 7 1.5 1.5L5 10"/>
+</g>
+<g transform="translate(438 322) scale(0.8333333333333334)" fill="none" stroke="#246867" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 6h12M8 12h12M8 18h12m-17 0h1"/>
+<path d="m2 5 1.5 1.5L5 4m-3 7 1.5 1.5L5 10"/>
+</g>
+<text x="372" y="383" font-family="sans-serif" font-size="14" fill="#35322b">plan</text>
+<g transform="translate(546 308) scale(2.0)" fill="none" stroke="#246867" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 6h8m4 0h4M4 12h3m4 0h9M4 18h10m4 0h2"/>
+<path d="M12 3v6M7 9v6m7 0v6"/>
+</g>
+<g transform="translate(612 322) scale(0.8333333333333334)" fill="none" stroke="#246867" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 6h8m4 0h4M4 12h3m4 0h9M4 18h10m4 0h2"/>
+<path d="M12 3v6M7 9v6m7 0v6"/>
+</g>
+<text x="546" y="383" font-family="sans-serif" font-size="14" fill="#35322b">preferences</text>
+<g transform="translate(24 432) scale(2.0)" fill="none" stroke="#98483f" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0ZM12 8v9"/>
+<path d="M18 6h3m-3 4h2"/>
+</g>
+<g transform="translate(90 446) scale(0.8333333333333334)" fill="none" stroke="#98483f" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0ZM12 8v9"/>
+<path d="M18 6h3m-3 4h2"/>
+</g>
+<text x="24" y="507" font-family="sans-serif" font-size="14" fill="#35322b">heat</text>
+<g transform="translate(198 432) scale(2.0)" fill="none" stroke="#246867" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 7h18v10H3ZM7 7v4m5-4v6m5-6v4"/>
+</g>
+<g transform="translate(264 446) scale(0.8333333333333334)" fill="none" stroke="#246867" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 7h18v10H3ZM7 7v4m5-4v6m5-6v4"/>
+</g>
+<text x="198" y="507" font-family="sans-serif" font-size="14" fill="#35322b">measure</text>
+<g transform="translate(372 432) scale(2.0)" fill="none" stroke="#3b5b9d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 6h18v12H3ZM9 6v12m6-12v12"/>
+</g>
+<g transform="translate(438 446) scale(0.8333333333333334)" fill="none" stroke="#3b5b9d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 6h18v12H3ZM9 6v12m6-12v12"/>
+</g>
+<text x="372" y="507" font-family="sans-serif" font-size="14" fill="#35322b">composition</text>
+<g transform="translate(546 432) scale(2.0)" fill="none" stroke="#3b5b9d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/>
+<path d="M12 7v5l4 2"/>
+</g>
+<g transform="translate(612 446) scale(0.8333333333333334)" fill="none" stroke="#3b5b9d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/>
+<path d="M12 7v5l4 2"/>
+</g>
+<text x="546" y="507" font-family="sans-serif" font-size="14" fill="#35322b">timeline</text>
+<g transform="translate(24 556) scale(2.0)" fill="none" stroke="#3b5b9d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 5h7v14H3ZM14 5h7v14h-7Z"/>
+<path d="M5 9h3m-3 4h3m8-4h3m-3 4h3"/>
+</g>
+<g transform="translate(90 570) scale(0.8333333333333334)" fill="none" stroke="#3b5b9d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 5h7v14H3ZM14 5h7v14h-7Z"/>
+<path d="M5 9h3m-3 4h3m8-4h3m-3 4h3"/>
+</g>
+<text x="24" y="631" font-family="sans-serif" font-size="14" fill="#35322b">comparison</text>
+<g transform="translate(198 556) scale(2.0)" fill="none" stroke="#3b5b9d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 10h16v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z"/>
+<path d="M10 14 16 3m-8 3 4 2M2 12h2m16 0h2"/>
+</g>
+<g transform="translate(264 570) scale(0.8333333333333334)" fill="none" stroke="#3b5b9d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 10h16v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z"/>
+<path d="M10 14 16 3m-8 3 4 2M2 12h2m16 0h2"/>
+</g>
+<text x="198" y="631" font-family="sans-serif" font-size="14" fill="#35322b">mix</text>
+<g transform="translate(372 556) scale(2.0)" fill="none" stroke="#98483f" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 4h16v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z"/>
+<path d="M2 6h2m16 0h2M12 16c0 2-2.5 2.5-2.5 4a2.5 2.5 0 0 0 5 0c0-1.5-1-2-1-3.5l-1 1Z"/>
+</g>
+<g transform="translate(438 570) scale(0.8333333333333334)" fill="none" stroke="#98483f" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 4h16v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z"/>
+<path d="M2 6h2m16 0h2M12 16c0 2-2.5 2.5-2.5 4a2.5 2.5 0 0 0 5 0c0-1.5-1-2-1-3.5l-1 1Z"/>
+</g>
+<text x="372" y="631" font-family="sans-serif" font-size="14" fill="#35322b">heated</text>
+<g transform="translate(546 556) scale(2.0)" fill="none" stroke="#246867" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/>
+<path d="M12 11v6m0-10v.1"/>
+</g>
+<g transform="translate(612 570) scale(0.8333333333333334)" fill="none" stroke="#246867" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/>
+<path d="M12 11v6m0-10v.1"/>
+</g>
+<text x="546" y="631" font-family="sans-serif" font-size="14" fill="#35322b">about</text>
+</svg>

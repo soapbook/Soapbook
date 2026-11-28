@@ -1,0 +1,564 @@
+import type { Source } from "./research";
+import {
+  electricityPresetPeriod,
+  electricityPresetRelease,
+  electricityPresetSource,
+} from "./costPresets";
+
+// Original appraisals; full-text access is recorded per source, not inferred from open-access labels.
+export const researchExpansion: Source[] = [
+  {
+    id: "lusiak2024",
+    year: 2024,
+    title:
+      "Evaluation of physical parameters and spectral characterization of the quality of soaps containing by-products from the food industry",
+    authors:
+      "Patrycja Łusiak, Renata Różyło, Jacek Mazur, Paweł Sobczak & Arkadiusz Matwijczuk",
+    publication: "Scientific Reports · 14, 4687 · corrected publication",
+    doi: "10.1038/s41598-024-54794-3",
+    url: "https://www.nature.com/articles/s41598-024-54794-3",
+    related: [
+      {
+        label: "Author correction · funding statement",
+        doi: "10.1038/s41598-024-64152-y",
+        url: "https://www.nature.com/articles/s41598-024-64152-y",
+      },
+    ],
+    reviewed: "2026-10-07",
+    topic: "Measurements",
+    type: "Original study",
+    access: "Full publisher PDF and funding correction reviewed",
+    methods:
+      "Pomace additions to an oil/beeswax soap; cutting, 2 mm probe penetration to 5 mm, wet-surface friction and FTIR; five test repetitions.",
+    finding:
+      "Pomace samples had lower cutting and penetration resistance than controls; friction differences were not significant under the tested conditions.",
+    limitations:
+      "Independent production-batch replication is unclear; the stated total sample count is inconsistent with the group count. Moisture and cure-age series are absent; raw data require an author request. Mechanical tests and FTIR do not demonstrate skin effects or crystal phases.",
+    implication:
+      "Record geometry, probe, speed, depth, conditioning and test temperature. Keep peak force, penetration work and indentation depth distinct; adopt no additive bonus or universal hardness coefficient.",
+    status: "Context only",
+  },
+  {
+    id: "ezaki1957",
+    year: 1957,
+    title:
+      "A Study of Equilibrium Moisture Content of Soap and Drying of Soap Flakes",
+    authors: "H. Ezaki, K. Owada & S. Noguchi",
+    publication: "Chemical Engineering, Japan · 21(10), 666–672",
+    doi: "10.1252/kakoronbunshu1953.21.666",
+    url: "https://doi.org/10.1252/kakoronbunshu1953.21.666",
+    reviewed: "2026-10-07",
+    topic: "Curing",
+    type: "Original study",
+    access:
+      "Primary Japanese PDF inspected; English abstract and selected experimental sections reviewed, not a complete translation",
+    methods:
+      "Equilibrium conditioning of milled/unmilled soap, sphere drying and thin-flake experiments at varied humidity, temperature and thickness.",
+    finding:
+      "Reports moisture uptake at high humidity and different early/later drying behavior; thin flakes and low-humidity case hardening affect drying.",
+    limitations:
+      "Industrial neat soap and flakes differ from glycerol-retaining artisan bars. Translation and numerical extraction remain incomplete; the English thickness-scaling wording needs checking against the Japanese text. Its humidity observations are not universal thresholds.",
+    implication:
+      "Log humidity, airflow, dimensions and processing history. Changing drying conditions or moisture uptake can defeat a monotonic fixed-floor fit; no RH correction or safe cure time is adopted.",
+    status: "Context only",
+  },
+  {
+    id: "greenspan1977",
+    year: 1977,
+    title: "Humidity Fixed Points of Binary Saturated Aqueous Solutions",
+    authors: "Lewis Greenspan · National Bureau of Standards",
+    publication: "Journal of Research of the NBS · 81A(1), 89–96",
+    doi: "10.6028/jres.081A.011",
+    url: "https://nvlpubs.nist.gov/nistpubs/jres/81A/jresv81An1p89_A1b.pdf",
+    reviewed: "2026-10-07",
+    topic: "Measurements",
+    type: "Reference compilation",
+    access: "Full NIST PDF, methods and uncertainty tables reviewed",
+    methods:
+      "Evaluated 1,106 measurements from 21 investigations; temperature-dependent equilibrium RH fits for 28 saturated solutions with uncertainty estimates.",
+    finding:
+      "Saturated solutions provide temperature-dependent humidity reference points for conditioning and sensor checks.",
+    limitations:
+      "Equilibrium reference values do not prove the actual chamber RH. Temperature gradients, saturation, equilibration and sensor uncertainty still matter. This compilation measures no soap kinetics, moisture floor or hardness.",
+    implication:
+      "Use a documented humidity-control method and verify the chamber near samples; log temperature, measured RH and equilibration. Keep reference-point uncertainty separate from batch variation.",
+    status: "Context only",
+  },
+  {
+    id: "stanescu2025",
+    year: 2025,
+    title:
+      "Cleaner Processes for Making Laundry Soap from Vegetable Oils and an Essential Oil",
+    authors: "Valentina-Gabi Stănescu and colleagues",
+    publication: "Applied Sciences · 15(7), 3821",
+    doi: "10.3390/app15073821",
+    url: "https://www.mdpi.com/2076-3417/15/7/3821",
+    topic: "Process",
+    type: "Original study",
+    access:
+      "Publisher full-text methods and results inspected; supplement not appraised",
+    methods:
+      "Olive-pomace/coconut laundry-soap blends and single-oil controls prepared by cold and hot processes; scented variants and fabric-washing assays also reported.",
+    finding:
+      "The authors report plain olive/coconut blend and single-oil controls made by cold and hot process, alongside scented variants tested mainly for textile washing.",
+    limitations:
+      "The claimed absence of residual oil at 0% lye discount is a stoichiometric assumption, not proof from a residual-lipid assay. Iodine value alone cannot establish long-term oxidation stability. Laundry outcomes, pomace oil, essential-oil variants and rapid-use statements do not validate skin-bar performance, a safe-cure date, or our time model; the paper reports no dermatological test.",
+    implication:
+      "Use unscented matched oil controls to separate oil choice from process method. Measure residual lipids and oxidation over storage before making completion or shelf-life claims. Our example ratios are original illustrations, not copies of this formulation.",
+    status: "Context only",
+  },
+  {
+    id: "karunanithy2016",
+    year: 2016,
+    title:
+      "Heat transfer characteristics and cooking efficiency of different sauce pans on various cooktops",
+    authors: "C. Karunanithy & K. Shafer",
+    publication: "Applied Thermal Engineering · 93, 1202–1215",
+    doi: "10.1016/j.applthermaleng.2015.10.061",
+    url: "https://www.sciencedirect.com/science/article/abs/pii/S1359431115011084",
+    topic: "Heating & costs",
+    type: "Original study",
+    access: "Publisher abstract and metadata reviewed; full article restricted",
+    methods:
+      "Compared saucepans on electric-coil, natural-gas and induction cooktops using water-heating tests.",
+    finding:
+      "Heating and cooling time and measured efficiency differed across cooktop and saucepan combinations.",
+    limitations:
+      "Abstract-level appraisal; reported efficiencies are for water and selected pans, not soap in a steel pot. Utility prices are historical and location-specific.",
+    implication:
+      "Log pot and burner geometry and measured input alongside batch temperature; do not transfer a published efficiency into the cost worksheet.",
+    status: "Context only",
+  },
+  {
+    id: "cabezagil2020",
+    year: 2020,
+    title:
+      "Thermal analysis of a cooking pan with a power control induction system",
+    authors: "I. Cabeza-Gil and colleagues",
+    publication: "Applied Thermal Engineering · 180, 115789",
+    doi: "10.1016/j.applthermaleng.2020.115789",
+    url: "https://www.sciencedirect.com/science/article/pii/S1359431120332713",
+    topic: "Heating & costs",
+    type: "Original study",
+    access:
+      "Publisher abstract, methods summary and metadata reviewed; full article restricted",
+    methods:
+      "Measured a controlled induction pan system, fitted heat-transfer coefficients, and checked a finite-element pan model against experiments.",
+    finding:
+      "Pan temperature distribution and response depend on applied power and the coupled pan/load heat-transfer path.",
+    limitations:
+      "An induction frying pan with food is unlike a resistance burner and viscous soap batch. The abstract provides no cycle period or transferable soap-temperature parameter.",
+    implication:
+      "Represent an on/off input schedule without deriving soap temperature or reaction speed. Measure both power and batch temperature before fitting thermal response.",
+    status: "Context only",
+  },
+  {
+    id: "eiaretail2026",
+    year: 2026,
+    title: "Electric Power Monthly · U.S. average retail electricity prices",
+    authors: "U.S. Energy Information Administration",
+    publication: `Table 5.6.B · ${electricityPresetPeriod} · released ${electricityPresetRelease}`,
+    url: electricityPresetSource,
+    topic: "Heating & costs",
+    type: "Statistical reference",
+    access:
+      "Direct EIA table reviewed on 26 November 2026. The current-year residential and commercial columns were checked for the U.S., 50 states and the District of Columbia.",
+    reviewed: "2026-11-26",
+    methods:
+      "Year-to-date average retail prices by geography and end-use sector, based on Form EIA-861M.",
+    finding:
+      "The U.S. averages for Jan–Sep 2026 were 14.07 cents/kWh commercial and 18.19 cents/kWh residential. The table also reports values for individual states and D.C.",
+    limitations:
+      "The 2026 values are preliminary. A regional average does not account for the user's utility, season, rate schedule or fixed charges. The source URL advances with each release.",
+    implication:
+      "Dated editable USD presets; preserve user overrides and use local bills when available.",
+    status: "Reference input",
+  },
+
+  {
+    id: "frontier2020",
+    year: 2020,
+    title: "Induction Cooktop Analysis",
+    authors: "Frontier Energy / Food Service Technology Center",
+    publication: "California Energy Commission plug-load project",
+    url: "https://frontierfstc.com/cecplug/Induction_Cooktop_Analysis_Report.pdf",
+    topic: "Heating & costs",
+    type: "Technical study",
+    access:
+      "Full eight-page report inspected; boil and simmer methods/tables reviewed",
+    methods:
+      "Controlled water-load heating, partial-load holding and cooking tests on commercial equipment.",
+    finding:
+      "Measured consumption varies with appliance and operating task; full-power heat-up and holding are different loads.",
+    limitations:
+      "Cooking tests do not establish soap-batch efficiency. No pot-independent efficiency or soap reaction coefficient follows.",
+    implication:
+      "Record purchased energy and the actual setup. Keep rated-power estimates separate from metered readings.",
+    status: "Context only",
+  },
+  {
+    id: "doe2023induction",
+    year: 2023,
+    title: "Making the Switch to Induction Stoves or Cooktops",
+    authors: "U.S. Department of Energy",
+    publication: "Energy.gov guidance",
+    url: "https://www.energy.gov/articles/making-switch-induction-stoves-or-cooktops",
+    topic: "Heating & costs",
+    type: "Technical guidance",
+    access: "Agency page inspected",
+    methods: "Consumer technology overview, not a soap experiment.",
+    finding:
+      "Induction compatibility depends on a suitable magnetic, flat cookware base.",
+    limitations:
+      "General comparisons do not describe this user's steel pot or recipe.",
+    implication:
+      "Record vessel construction and check the actual base before treating induction as a usable alternative.",
+    status: "Context only",
+  },
+  {
+    id: "eiaunits",
+    year: 2026,
+    title: "Energy units and calculators explained",
+    authors: "U.S. Energy Information Administration",
+    publication: "Energy Explained · accessed September 2026",
+    url: "https://www.eia.gov/energyexplained/units-and-calculators/",
+    topic: "Heating & costs",
+    type: "Unit reference",
+    access: "Conversion table inspected",
+    methods: "Energy-equivalence conversion reference.",
+    finding: "Lists 100,000 Btu per therm and 3,412 Btu per kWh.",
+    limitations:
+      "Energy equivalence is not heat-transfer efficiency or a local tariff.",
+    implication:
+      "Convert therm readings to kWh-equivalent for comparison; bill gas using the entered therm rate.",
+    status: "Reference input",
+  },
+  {
+    id: "mijaljica2022",
+    year: 2022,
+    title: "Skin Cleansing without or with Compromise: Soaps and Syndets",
+    authors: "Dalibor Mijaljica, Fabrizio Spada & Ian P. Harrison",
+    publication: "Molecules · 27(6), 2010",
+    doi: "10.3390/molecules27062010",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8954092/",
+    topic: "Alternative processes",
+    type: "Review",
+    access:
+      "PMC full-text chemistry sections and license inspected; not every cited experiment reappraised",
+    methods: "Narrative synthesis of cleanser chemistry and skin literature.",
+    finding:
+      "Distinguishes fatty-acid soaps from non-soap surfactant formulations.",
+    limitations:
+      "Authors are affiliated with a cleanser manufacturer. Review-level statements do not predict the performance of our recipes.",
+    implication:
+      "Keep syndets outside the triglyceride calculator; design separate formulation comparisons.",
+    status: "Context only",
+  },
+
+  {
+    id: "joshi2026",
+    year: 2026,
+    title: "Beyond Clean: Unraveling Phase Behavior and Rheology of Soaps",
+    authors: "Yogesh M. Joshi, Teanoosh Moaddel & Janhavi S. Raut",
+    publication:
+      "Annual Review of Chemical and Biomolecular Engineering · 17, 91–115",
+    doi: "10.1146/annurev-chembioeng-082223-055237",
+    url: "https://www.annualreviews.org/content/journals/10.1146/annurev-chembioeng-082223-055237",
+    reviewed: "2026-10-14",
+    topic: "Structure",
+    type: "Review",
+    access:
+      "Publisher abstract, metadata and CC BY-NC-ND 4.0 notice reviewed; full-text endpoint returned HTTP 403, so the review was not appraised",
+    methods:
+      "Synthesis of soap phase behavior, rheology and industrial processing literature.",
+    finding:
+      "Connects coexisting soap phases with elasticity, yielding, time-dependent structure and behavior during dilution.",
+    limitations:
+      "A review is a route to underlying experiments, not an independent calibration dataset. Industrial extrusion and stamping differ from molded artisan bars.",
+    implication:
+      "Keep reaction, drying and mechanical properties as separate model components. Add phase-sensitive measurements before predicting hardness from moisture alone.",
+    status: "Context only",
+  },
+  {
+    id: "glevitzky2026",
+    year: 2026,
+    title:
+      "Resource Recovery from Waste Cooking Oil Through Cold-Process Saponification for Sustainable Solid Soap Production",
+    authors:
+      "Mirel Glevitzky, Gabriela-Alina Dumitrel, Mihai-Teopent Corcheş, Alexandru Avram & Mihaela Laura Vică",
+    publication: "Sustainability · 18(18), 9558 · 17 September 2026",
+    doi: "10.3390/su18189558",
+    url: "https://www.mdpi.com/2071-1050/18/18/9558",
+    topic: "Oil data",
+    type: "Original study",
+    access: "Publisher PDF reviewed, especially §§2.4–2.8 and Tables 1–3",
+    methods:
+      "Treated used sunflower oil with coconut oil; plain controls and essential-oil variants; oil assays, Raman and soap measurements after curing.",
+    finding:
+      "Pretreatment reduced peroxide values more than total polar compounds. Reports moisture and free alkali separately from pH.",
+    limitations:
+      "Used oil is not a fresh-oil reference. Essential-oil variants change the treatment blend too. Free-alkali results use Na₂O equivalents, not NaOH; Raman bands are not a calibrated conversion time series.",
+    implication:
+      "Record feedstock history and analytical reporting basis. Include loss-on-drying observations separately from whole-batch weight. Do not transfer antimicrobial claims or replace catalog SAP with this recipe.",
+    status: "Context only",
+  },
+  {
+    id: "shamuratov2025",
+    year: 2025,
+    title:
+      "Investigation of the Kinetics of Cotton Soapstock Saponification under Ultrasonic Illumination",
+    authors: "Sanjarbek Shamuratov and colleagues",
+    publication: "Eurasian Chemico-Technological Journal · 27(4), 323–335",
+    doi: "10.18321/ectj1679",
+    url: "https://ect-journal.kz/index.php/ectj/article/view/1883",
+    related: [
+      {
+        label: "Publisher supplement · Tables S1–S3",
+        url: "https://ect-journal.kz/index.php/ectj/article/view/1883/1035",
+      },
+    ],
+    reviewed: "2026-10-14",
+    topic: "Kinetics",
+    type: "Original study",
+    access: "Publisher full PDF and supplementary Tables S1–S3 reviewed",
+    methods:
+      "Diluted cotton soapstock was treated conventionally or with 20 kHz ultrasound at 333–368 K. Reported conversion is inferred from stoichiometric alkali demand and titrated residual free alkalinity; experiments are stated to be triplicate.",
+    finding:
+      "Reports faster target free-alkalinity endpoints and smaller dispersed phases under ultrasound, with apparent activation energies of 21.40 and 18.38 kJ/mol for conventional and ultrasonic treatment.",
+    limitations:
+      "The listed same-temperature endpoints imply 30–45 minutes saved, not the abstract's 1.2–1.3 hours; the results give 4.5 vs 3.75 hours, while the energy example assumes 5 vs 3.75 hours. Results prose reverses the reported direction of free-alkalinity change. Printed Arrhenius Eq. 19 does not reproduce Table S3 log-rate values, and the triplicate basis does not establish independent feedstock batches. Conversion is titration-based, not independently assayed. Soapstock differs from fresh oils and artisan bars; apparent barriers may include transport effects.",
+    implication:
+      "Log mixing equipment, duration and temperature history. Treat this as a bounded industrial soapstock study; its internally inconsistent timing and kinetic calculations support no reaction constant, activation energy, mixing multiplier or cure-time estimate for the app.",
+    status: "Do not transfer",
+  },
+  {
+    id: "jaravelez2025",
+    year: 2025,
+    title:
+      "Analytical optimisation of eco-friendly soap production using hyperspectral imaging and chemometric modelling of physicochemical properties",
+    authors: "Joe Jara-Vélez and colleagues",
+    publication: "Microchemical Journal · 215, 114259",
+    doi: "10.1016/j.microc.2025.114259",
+    url: "https://www.sciencedirect.com/science/article/pii/S0026265X25016133",
+    topic: "Modeling",
+    type: "Original study",
+    access:
+      "Publisher-indexed abstract and highlights reviewed; full methods unavailable",
+    methods:
+      "Used-oil formulation screening and response-surface design, followed by near-infrared hyperspectral calibration.",
+    finding:
+      "Reports stronger prediction of pH/alkalinity than mechanical hardness; reported hardness-model R² is below 0.60.",
+    limitations:
+      "Spectral calibration requires instrument data and reference assays. The paper uses % w/v alkali concentration, unlike this app’s weighed-reagent % w/w. Validation splits and independent batch coverage need full-text review.",
+    implication:
+      "Explore local measurement calibration after obtaining data. Split training and validation by independent batch, and never paste its formulation optimum into this calculator.",
+    status: "Calibration candidate",
+  },
+  {
+    id: "zayed2024",
+    year: 2024,
+    title:
+      "Utilizing Used Cooking Oil and Organic Waste: A Sustainable Approach to Soap Production",
+    authors: "Leila Zayed, Natalia Gablo, Ludmila Kalcakova and colleagues",
+    publication: "Processes · 12(6), 1279",
+    doi: "10.3390/pr12061279",
+    url: "https://www.mdpi.com/2227-9717/12/6/1279",
+    topic: "Additives",
+    type: "Original study",
+    access: "Publisher PDF reviewed, especially §§2.1–2.5 and Tables 2–4",
+    methods:
+      "Used-oil control and orange-peel/coffee-ground additions; four-week conditioning; texture, foam, drying-loss and antioxidant assays.",
+    finding:
+      "Additives altered antioxidant assay responses and reduced measured penetration force in this formulation.",
+    limitations:
+      "Independent batch replication is unclear. Antioxidant assays do not establish skin benefit or shelf life. Solubility does not demonstrate biodegradation. The reported total-alkali label and zero values require clarification; TFM is an indirect estimate.",
+    implication:
+      "Record force at fixed penetration separately from indentation depth under fixed load. Measure additive effects rather than assigning universal hardness or antioxidant bonuses.",
+    status: "Context only",
+  },
+  {
+    id: "antonic2021",
+    year: 2021,
+    title: "Reused Plant Fried Oil: A Case Study with Home-Made Soaps",
+    authors: "Bojan Antonic, Dani Dordevic, Simona Jancikova and colleagues",
+    publication: "Processes · 9(3), 529",
+    doi: "10.3390/pr9030529",
+    url: "https://www.mdpi.com/2227-9717/9/3/529",
+    topic: "Oil data",
+    type: "Original study",
+    access:
+      "Publisher PDF reviewed, especially §§2.1–2.4 and physicochemical results",
+    methods:
+      "Fresh and progressively fried rapeseed, sunflower and palm oils; soap texture, oxidation-marker, moisture and foam measurements.",
+    finding:
+      "Hardness changed differently with oil deterioration across the three oil types; oxidation markers also differed.",
+    limitations:
+      "A common lye recipe across oils does not hold effective alkali balance constant. Analytical repeats and multiple probe sites do not establish independent production batches. Used-oil results cannot rank fresh oils universally.",
+    implication:
+      "Track storage/heating history as well as oil identity. Match alkali balance and cure conditions in oil comparisons; assess oxidation and mechanical performance separately.",
+    status: "Context only",
+  },
+  {
+    id: "adigun2019",
+    year: 2019,
+    title:
+      "Use of Natural Antioxidants from Newfoundland Wild Berries to Improve the Shelf Life of Natural Herbal Soaps",
+    authors:
+      "Oludoyin Adigun, Charles Manful, Natalia Prieto Vidal and colleagues",
+    publication: "Antioxidants · 8(11), 536",
+    doi: "10.3390/antiox8110536",
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6929008/",
+    topic: "Stability",
+    type: "Original study",
+    access:
+      "Open full text reviewed, especially extraction, lipid analysis and microbial methods",
+    methods:
+      "Three soap bases with botanical extracts; antioxidant/oxidant assays, semi-quantitative lipid profiling and a six-month microbial screen.",
+    finding:
+      "Extract performance depended on the soap base; mono-, di- and triglycerides were detected in extracted residual lipids.",
+    limitations:
+      "Extracted-lipid proportions are not percentages of original oil surviving. Antioxidant capacity, oxidant status and surface microbial screening are different endpoints; none supplies a universal expiry date or challenge-test result.",
+    implication:
+      "Retain the residual-oil-equivalent label. Test botanical additives against a matched fragrance-free control and record oxidation observations separately from curing mass loss.",
+    status: "Context only",
+  },
+  {
+    id: "king2011",
+    year: 2011,
+    title:
+      "Using Molecular Dynamics to Study Liquid Phase Behavior: Simulations of the Ternary Sodium Laurate/Sodium Oleate/Water System",
+    authors:
+      "Dylan T. King, Dallas B. Warren, Colin W. Pouton & David K. Chalmers",
+    publication: "Langmuir · 27(18), 11381–11393",
+    doi: "10.1021/la2022903",
+    url: "https://doi.org/10.1021/la2022903",
+    topic: "Modeling",
+    type: "Original simulation study",
+    access:
+      "Author abstract in PubMed and DOI metadata reviewed; full paper not appraised",
+    methods:
+      "GROMOS 53A6 simulations of a three-component liquid system compared with experimental phase behavior.",
+    finding:
+      "Reproduced micellar, hexagonal and lamellar regions for the investigated system.",
+    limitations:
+      "Nonreactive liquid-phase simulation does not model triglyceride hydrolysis, evaporation or a multicomponent solid bar. Its time scale cannot be mapped directly onto weeks of curing.",
+    implication:
+      "Provides a bounded future phase-model benchmark. Keep molecular simulation separate from the current reaction/drying scenario until phase-specific validation is available.",
+    status: "Context only",
+  },
+  {
+    id: "lin2005",
+    year: 2005,
+    title: "Solubility of sodium soaps in aqueous salt solutions",
+    authors: "Bin Lin, Alon V. McCormick, H. Ted Davis & Reinhard Strey",
+    publication: "Journal of Colloid and Interface Science · 291(2), 543–549",
+    doi: "10.1016/j.jcis.2005.05.036",
+    url: "https://www.sciencedirect.com/science/article/pii/S0021979705006089",
+    topic: "Structure",
+    type: "Original study",
+    access:
+      "Publisher-indexed abstract/methods reviewed; full PDF not appraised",
+    methods:
+      "Visual phase-boundary measurements of dilute sodium-soap/salt/water systems, primarily sodium myristate.",
+    finding:
+      "Electrolyte identity changed solubility; NaCl showed salting-out behavior in the investigated systems.",
+    limitations:
+      "Dilute single-soap solutions are not concentrated curing bars. Salt type, composition and temperature matter; neither a bar-hardness coefficient nor a NaCl-to-lactate substitution rule follows.",
+    implication:
+      "Add a salt-dose experiment with fixed oil, water and test conditions. The calculator retains salt mass but does not yet predict precipitation, foam or hardness changes.",
+    status: "Context only",
+  },
+  {
+    id: "dunn2005",
+    year: 2005,
+    title: "The Dreaded Orange Spot",
+    authors: "Kevin M. Dunn",
+    publication:
+      "Journal of the Handcrafted Soapmakers Guild · Winter 2005/2006; web reprint 2019",
+    url: "https://www.soapguild.org/tools-and-resources/resource-center/174/dreaded-orange-spot/",
+    topic: "Stability",
+    type: "Practitioner experiment",
+    reviewed: "2026-10-09",
+    access:
+      "Full author guild article: lye-discount, gas-exposure, vitamin E, citrate, BHT and combination comparisons reviewed",
+    methods:
+      "Accelerated aging at 60°C under oxygen/nitrogen; scanner color measurements of reference soaps and additive combinations.",
+    finding:
+      "Lye discount did not prevent olive-soap discoloration in these tests. Citrate and vitamin E alone did not improve color response; BHT and rosemary oleoresin extract delayed it, and combinations differed.",
+    limitations:
+      "Guild report, not a peer-reviewed kinetic calibration. Limited formulation scope and replication detail; accelerated color change is not a measured room-temperature shelf life or microbial endpoint.",
+    implication:
+      "Screen citrate and antioxidant treatments separately before studying combinations. Record extract identity and color changes without promising DOS prevention or an expiry date.",
+    status: "Context only",
+  },
+  {
+    id: "demul2000",
+    year: 2000,
+    title:
+      "Solution Phase Behavior and Solid Phase Structure of Long-Chain Sodium Soap Mixtures",
+    authors:
+      "Marc N. G. de Mul, H. Ted Davis, D. Fennell Evans, Aparna V. Bhave & James R. Wagner",
+    publication: "Langmuir · 16(22), 8276–8284",
+    doi: "10.1021/la000467n",
+    url: "https://doi.org/10.1021/la000467n",
+    topic: "Structure",
+    type: "Original study",
+    access: "Publisher abstract reviewed; full paper not appraised",
+    methods:
+      "Long-chain sodium-soap mixtures examined with solubility measurements, X-ray scattering, FTIR and DSC.",
+    finding:
+      "Mixture phase behavior was nonlinear; crystal water content increased with environmental humidity rather than a fixed hydrate stoichiometry.",
+    limitations:
+      "Selected C18–C22 salts omit glycerol, residual oils and the broader composition of artisan bars. No transferable sorption curve or drying coefficient was extracted.",
+    implication:
+      "Treat the water floor as an adjustable scenario parameter. Record humidity and conditioning alongside moisture and mechanical observations; do not invent an RH correction.",
+    status: "Context only",
+  },
+  {
+    id: "imani2025",
+    year: 2025,
+    title:
+      "Understanding the Impact of Curing Duration on Characteristics of Durian Extract-Based Solid Soap",
+    authors:
+      "Nadya Alfa Cahaya Imani, Meidwiarta Cahya Pribadi, Muhamad Zakky Irsyada, Maharani Kusumaningrum, Sarwi Asri & Hanif Ardhiansyah",
+    publication: "Indonesian Journal of Chemical Research · 13(1), 15–22",
+    doi: "10.30598/ijcr.2025.13-nad",
+    url: "https://doi.org/10.30598/ijcr.2025.13-nad",
+    reviewed: "2026-10-14",
+    topic: "Curing",
+    type: "Original study",
+    access:
+      "Publisher PDF text opened once; abstract, methods and early results (pp. 15–19) reviewed. Follow-up page requests timed out; no local source bytes archived.",
+    methods:
+      "Cold-process durian-peel ethanolic-extract bars (8%) and a no-extract comparison were assessed at 14, 21, 28 and 35 days. The paper reports pH, oven-loss moisture, free-alkali/FFA titrations, foam and panel texture. The method describes 80 g of ‘NaOH solution’ plus 190 g water, then refers to 30% NaOH; a quantitative hardness method is not given in the reviewed methods.",
+    finding:
+      "Authors report declining oven-loss moisture and free alkali, pH rising to a plateau by days 28–35, and improving firmness and foam. The abstract describes 2–6 weeks, while the listed test days span 14–35 days (2–5 weeks).",
+    limitations:
+      "The NaOH amount/concentration description is ambiguous; the article claims hardness outcomes but the reviewed methods describe only panel texture, not instrumented hardness. Replicate counts, independent-batch structure, and curing temperature/humidity are not reported in the reviewed sections. The abstract's time span conflicts with the methods. pH and one formulation's reported titration do not establish skin safety or a general safe cure date. Only pp. 15–19 were available for appraisal.",
+    implication:
+      "Use only as an example of candidate cure-time measurements. Do not transfer its pH, moisture, hardness or alkali values into the model, infer a generic cure timeline, or adopt a safety claim. A transferable study needs explicit active NaOH mass and assay, complete oil/water formulation, independent batches, conditioning records, and validated analytical/mechanical methods.",
+    status: "Do not transfer",
+  },
+  {
+    id: "nurturehandmadecure",
+    year: null,
+    title: "Cure vs. Saponification: A 30-Day Soap Experiment",
+    authors: "Nurture Handmade; individual author not identified",
+    publication: "Nurture Handmade blog · publication date not displayed",
+    url: "https://nurturehandmade.com/blogs/nurture-handmade-blog/cure-cold-process-soap-properties",
+    reviewed: "2026-10-14",
+    topic: "Curing",
+    type: "Practitioner experiment",
+    access:
+      "Full first-party blog page reviewed: formulation, seven timed sample observations, mass record, conclusions and safety statements",
+    methods:
+      "One palm-free cold-process batch (40% olive, 30% coconut, 20% shea, 10% castor; stated 5% superfat and 30% lye concentration) supplied seven 12 g end pieces, tested at 1, 5, 10, 15, 20, 25 and 30 days. Mass was measured on a 0.1 g scale; hardness by finger pressure; lather and post-use skin feel were subjective. The author describes Florida summer humidity but gives no measured relative humidity or temperature.",
+    finding:
+      "The author reports sample mass declining from 12.0 g to 9.9 g by days 25–30, with a 0.4 g gain at day 10 after rainy, humid weather. Finger firmness, hand-lather and personal skin-feel observations also changed over the month.",
+    limitations:
+      "This is one batch: the seven pieces are subsamples, not independent production replicates. Each piece was tested once, and total mass change is not a water-specific assay. A 0.1 g scale is coarse for 12 g samples; finger indentation, lather and one person's skin impressions are not standardized endpoints. No free-alkali or analytical moisture measurement was reported. A 24-hour use observation cannot establish reaction completion or safety, and the source's general claim that cure is only evaporation is not demonstrated by this experiment.",
+    implication:
+      "The humidity-associated mass gain supports recording sample mass and conditioning environment together. Do not fit a general drying curve, set a cure date, or infer mildness or safety from this single-batch report. Future comparisons should use independent batches, logged temperature/relative humidity, repeatable mass measurements, and separate analytical, mechanical and wash endpoints.",
+    status: "Context only",
+  },
+];

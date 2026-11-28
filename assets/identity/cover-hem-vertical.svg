@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="8" height="24" viewBox="0 0 8 24">
+  <title>Right-edge cover stitches</title>
+  <desc>Fine overcast thread meeting the cover's right boundary and reaching inward to the left. CSS supplies neutral theme color and opacity.</desc>
+  <g fill="none" stroke="#000" stroke-width="0.65" stroke-linecap="round">
+    <path d="M7.675 7q-1.6 2.8-4 3M7.675 19q-1.6 2.8-4 3" opacity="0.85" />
+  </g>
+</svg>

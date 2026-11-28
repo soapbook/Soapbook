@@ -1,0 +1,14 @@
+Soapbook
+Copyright 2026 bluehexagons and contributors.
+
+The Apache License 2.0 applies to original project code.
+
+Soapbook's original artwork is dedicated to the public domain under CC0 1.0
+Universal (https://creativecommons.org/publicdomain/zero/1.0/). This includes
+the editable SVGs, their shipped exports, and original artwork drawn in
+application components and stylesheets.
+
+Third-party research, standards, reference data, bundled dependencies and their
+artwork, fonts and user records remain subject to their respective rights and
+licenses. See docs/RESEARCH_RIGHTS.md and public/third-party-notices.txt for
+project-specific rights information.

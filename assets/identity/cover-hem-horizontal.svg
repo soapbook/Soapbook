@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="8" viewBox="0 0 24 8">
+  <title>Bottom-edge cover stitches</title>
+  <desc>Fine overcast thread meeting the cover's bottom boundary and reaching inward above it. CSS supplies neutral theme color and opacity.</desc>
+  <g fill="none" stroke="#000" stroke-width="0.65" stroke-linecap="round">
+    <path d="M7 7.675q2.8-1.6 3-4M19 7.675q2.8-1.6 3-4" opacity="0.85" />
+  </g>
+</svg>
