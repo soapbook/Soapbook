@@ -14,6 +14,7 @@ import {
 import { browseGlossary } from "../domain/glossary";
 import {
   editorTab,
+  dryingDraft,
   readTabState,
   tabText,
   timelineHours,
@@ -149,6 +150,31 @@ describe("tab locations and browsing settings", () => {
       page: "manual",
       projectId: undefined,
     });
+  });
+  it("round-trips the notebook study with its project and clears it on other pages", () => {
+    const href = viewHref("?preview=local", "notebook", "none", "trial / A");
+    expect(readViewLocation(href)).toEqual({
+      page: "notebook",
+      projectId: "none",
+      studyId: "trial / A",
+    });
+    expect(
+      new URLSearchParams(viewHref(href, "recipes")).get("study"),
+    ).toBeNull();
+    expect(
+      readViewLocation("?page=recipes&study=trial").studyId,
+    ).toBeUndefined();
+    expect(
+      readViewLocation(`?page=notebook&study=${"x".repeat(201)}`).studyId,
+    ).toBeUndefined();
+  });
+  it("round-trips a drying correction with an intentionally cleared day", () => {
+    const store = tabStorage();
+    const draft = { day: null, mass: 435.3, note: "Try again", editing: "m-1" };
+    writeTabState(store, "drying", draft);
+    expect(
+      readTabState(store, "drying", { ...draft, day: 1 }, dryingDraft),
+    ).toEqual(draft);
   });
   it("keeps two tabs' settings independent and restores explicit empty selections", () => {
     const first = tabStorage(),

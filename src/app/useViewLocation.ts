@@ -19,10 +19,15 @@ export default function useViewLocation() {
       window.removeEventListener("hashchange", restore);
     };
   }, []);
-  const navigate = (page: Page, projectId?: string, anchor?: string) => {
+  const navigate = (
+    page: Page,
+    projectId?: string,
+    anchor?: string,
+    studyId?: string,
+  ) => {
     const nextFragment = anchor ? `#${encodeURIComponent(anchor)}` : "";
     const href =
-      viewHref(window.location.search, page, projectId) + nextFragment;
+      viewHref(window.location.search, page, projectId, studyId) + nextFragment;
     if (`${window.location.search}${window.location.hash}` !== href)
       window.history.pushState(null, "", href);
     setLocation(readViewLocation(window.location.search));
@@ -32,11 +37,11 @@ export default function useViewLocation() {
       document.getElementById("main-content")?.focus({ preventScroll: true });
     }
   };
-  const updateProject = (projectId: string) => {
+  const updateScope = (projectId?: string, studyId = location.studyId) => {
     window.history.replaceState(
       null,
       "",
-      viewHref(window.location.search, location.page, projectId),
+      viewHref(window.location.search, location.page, projectId, studyId),
     );
     setLocation(readViewLocation(window.location.search));
     setFragment("");
@@ -50,5 +55,5 @@ export default function useViewLocation() {
       );
     setFragment("");
   };
-  return [location, navigate, updateProject, fragment, clearFragment] as const;
+  return [location, navigate, updateScope, fragment, clearFragment] as const;
 }

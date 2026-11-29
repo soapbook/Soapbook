@@ -119,9 +119,9 @@ export default function App() {
     return () => system.removeEventListener("change", apply);
   }, [ws.preferences.reduceMotion]);
   const [
-    { page, projectId: projectFocusId },
+    { page, projectId: projectFocusId, studyId: studyFocusId },
     navigate,
-    updateProject,
+    updateScope,
     fragment,
     clearFragment,
   ] = useViewLocation();
@@ -166,10 +166,10 @@ export default function App() {
     "",
     tabText,
   );
-  const openNotebook = (id: string, scope = "all") => {
+  const openNotebook = (id: string, scope = "all", studyId?: string) => {
     setNotebookId(id);
     setNotebookQuery("");
-    navigate("notebook", scope);
+    navigate("notebook", scope, undefined, studyId);
   };
   const [loadError, setLoadError] = useState("");
   const [pendingRecipe, setPendingRecipe] = useState<Recipe | null>(null);
@@ -512,6 +512,8 @@ export default function App() {
                           }
                           setWs(incoming);
                           clearTabStateGroup("planner");
+                          clearTabStateGroup("notebook.record");
+                          clearTabStateGroup("notebook.study");
                           workbenchReturn.current = null;
                           setWorkspaceEpoch((x) => x + 1);
                           setPlannerVisited(
@@ -633,7 +635,7 @@ export default function App() {
                       }}
                       initialId={libraryId}
                       initialProjectId={projectFocusId}
-                      onProjectFilterChange={updateProject}
+                      onProjectFilterChange={updateScope}
                       onSelect={setLibraryId}
                       recipes={ws.recipes}
                       projects={ws.projects}
@@ -706,6 +708,7 @@ export default function App() {
                               batch.projectId
                                 ? projectScope(batch.projectId)
                                 : "none",
+                              batch.design?.studyId,
                             );
                           else
                             setToast(
@@ -742,7 +745,11 @@ export default function App() {
                       experiments={ws.experiments}
                       projects={ws.projects}
                       initialProjectId={projectFocusId}
-                      onProjectFilterChange={updateProject}
+                      onProjectFilterChange={updateScope}
+                      studyId={studyFocusId}
+                      onStudyFilterChange={(id) =>
+                        updateScope(projectFocusId, id)
+                      }
                       onSaveRecipe={saveRecipe}
                       onChange={(experiments) => {
                         const next = { ...ws, experiments };

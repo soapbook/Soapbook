@@ -5,6 +5,27 @@ counts, palettes, formats and publication hashes are historical evidence, not
 instructions to reproduce the current setup. Use [AGENTS](../AGENTS.md) for check
 requirements and [STORAGE](STORAGE.md) for current record-handling rules.
 
+## Study reading workflow — 29 November 2026
+
+- Used disposable data in the T3 Chromium preview. On the prior build, loaded a
+  hot-process example from the recipe library, refreshed the planner's older
+  recipe snapshot and corrected a saved batch mass with Enter.
+- On the updated checkout, saved two studies in the same project scope.
+  **Open saved batches** showed three runs out of five and retained the study
+  filter on reload. A zero mass rejected the entire submission and kept the
+  drafts for correction. After correction, Enter saved only entered masses and
+  returned focus to the study day. Clearing a no-results search restored all
+  five batches.
+- A batch draft and fit survived switching runs and reloading. A study draft also
+  survived reload. Saving another reading at study level prompted a refit and
+  left the individual batch draft available as a same-day replicate.
+- Checked desktop light at 1280 × 800 and narrow dark at 390 × 844 and 320 ×
+  800 CSS pixels. The narrow check exposed an overflowing input, then verified
+  the corrected sizing and themed input. **Record a reading** moved focus to
+  the selected batch's day field. No console errors were observed in the
+  exercised views. Other browser engines and screen readers were outside this
+  pass. Lint, formatting, all 183 tests and the production build passed.
+
 ## GitHub Pages preflight — 27 November 2026
 
 - Validated the [release workflow](RELEASING.md#publish-to-github-pages) with

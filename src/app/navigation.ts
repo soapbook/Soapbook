@@ -54,7 +54,7 @@ export function matchesPageSearch(page: Page, section: string, query: string) {
     .every((term) => text.includes(term));
 }
 
-export type ViewLocation = { page: Page; projectId?: string };
+export type ViewLocation = { page: Page; projectId?: string; studyId?: string };
 
 // Filter sentinels share a URL parameter with project IDs. Encode IDs so even
 // imported IDs named "all", "none", or beginning with this prefix remain distinct.
@@ -73,6 +73,7 @@ export function readViewLocation(search: string): ViewLocation {
   const requested = params.get("page");
   const page = pages.find((p) => p === requested) ?? "workbench";
   const projectId = params.get("project") ?? undefined;
+  const studyId = params.get("study");
   return {
     page,
     projectId:
@@ -81,16 +82,26 @@ export function readViewLocation(search: string): ViewLocation {
       projectId.length <= 200
         ? projectId
         : undefined,
+    ...(page === "notebook" && studyId && studyId.length <= 200
+      ? { studyId }
+      : {}),
   };
 }
 
 // Query routing retains relative assets and native manual/skip-link fragments.
-export function viewHref(search: string, page: Page, projectId?: string) {
+export function viewHref(
+  search: string,
+  page: Page,
+  projectId?: string,
+  studyId?: string,
+) {
   const params = new URLSearchParams(search);
   params.set("page", page);
   params.delete("project");
+  params.delete("study");
   if (projectId && (page === "recipes" || page === "notebook"))
     params.set("project", projectId);
+  if (studyId && page === "notebook") params.set("study", studyId);
   return `?${params}`;
 }
 

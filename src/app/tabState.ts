@@ -17,6 +17,30 @@ export const timelineHours = z
 export const editorTab = z.enum(["Oils & alkali", "Process", "Additives"]);
 export type EditorTab = z.infer<typeof editorTab>;
 
+export const dryingDraft = z.object({
+  day: z.number().nullable(),
+  mass: z.number().nullable(),
+  note: z.string().max(1000),
+  editing: tabId.nullable(),
+});
+
+export const studyReadingDraft = z.object({
+  day: z.number().nullable(),
+  masses: z.array(z.tuple([tabId, z.string().max(64)])).max(100),
+});
+
+export const dryingFit = z
+  .object({
+    readings: z.string().max(30000),
+    result: z.object({
+      halfLife: z.number().min(0.5).max(100),
+      rmse: z.number().nonnegative(),
+      n: z.number().int().min(3).max(500),
+      boundary: z.boolean(),
+    }),
+  })
+  .nullable();
+
 type TabStorage = Pick<Storage, "getItem" | "setItem">;
 
 export function readTabState<T>(

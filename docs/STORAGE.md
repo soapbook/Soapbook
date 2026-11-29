@@ -27,11 +27,12 @@ Export it from the original copy and import it into the new copy to move it.
 | State                                                                                      | Storage and lifetime                                         | In workspace backup |
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------ | ------------------- |
 | Workbench, baseline, saved recipes, projects, batches and observations, costs, preferences | Local storage; shared by tabs on the same origin             | Yes                 |
-| Page and library/notebook project scope                                                    | URL query; survives reload, bookmarks and new-tab navigation | No                  |
+| Page and library/notebook project or notebook study scope                                  | URL query; survives reload, bookmarks and new-tab navigation | No                  |
 | Searches, filters, selections, oil comparisons, editor tabs and chart settings             | Session storage; per tab and site path, survives reload      | No                  |
 | Learning practice settings and practice baseline                                           | Session storage; per tab and site path, survives reload      | No                  |
 | Planner design, source recipe snapshot, notes and destination                              | Session storage; per tab and site path, survives reload      | No                  |
-| Unsubmitted observation forms                                                              | Memory for the active record editor                          | No                  |
+| Drying reading drafts, study mass drafts and last successful batch fits                    | Session storage; per tab and site path, survives reload      | No                  |
+| Unsubmitted quality observation forms                                                      | Memory for the active record editor                          | No                  |
 
 Duplicating a tab can copy its initial session settings; subsequent changes are
 independent. Closing a tab normally ends its session, though browser session
@@ -88,8 +89,8 @@ cannot restore a workspace.
 Before sharing an export, check the file itself for identifying names, notes,
 sample and lot identifiers, timestamps and prices. A cost study also includes
 the worksheet settings, including the selected electricity region. Share an
-unfiltered library or notebook URL when you want to omit a project identifier
-from the link.
+unfiltered library or notebook URL when you want to omit project or study
+identifiers from the link.
 
 Open **Backups** and choose **Import backup**. Soapbook validates the incoming
 file and shows the filename and record counts for both workspaces. Cancel to
@@ -122,12 +123,18 @@ Notebook search matches every query term against the saved batch name and planne
 factor, combined with the selected project scope. Editable notes do not determine
 visibility. Search and selected batch remain per-tab. **Record & open notebook** saves an
 independent snapshot and opens that new record. **Open saved batches** in the
-planner opens the first surviving run in its project or the Unassigned scope.
+planner opens the first surviving run with the study and project filters applied.
 Both actions clear notebook search so older search terms cannot hide the saved
 records. These handoffs also work in memory when session storage is unavailable.
-Drying fits and the chart's inspected reading are temporary view state, outside
-backups. Use **Edit** to correct a saved reading. Changing readings clears an
-existing fit and prompts you to refit.
+With a study selected, expand **Study mass readings** to view saved masses and
+enter missing masses for a common day since mixing. The table includes all
+surviving runs in the study, including any moved to a different project. A save
+adds the entered readings together to the notebook. Use the individual batch
+to add notes, correct earlier readings or add same-day replicates.
+Drying drafts and fits stay in the same tab when switching batches or reloading.
+A fit is shown while its day and mass inputs match the saved readings. A change
+to those inputs prompts a refit. Replacing the workspace from a backup clears
+these drafts and fits. Use **Edit** to correct a saved reading.
 
 Loading a recipe replaces the full workbench formulation, including optional
 original temperature entries; it does not merge metadata from the previous

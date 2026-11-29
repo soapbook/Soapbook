@@ -1,0 +1,180 @@
+import { useState } from "react";
+import { studyReadingDraft } from "../../app/tabState";
+import { addStudyReadings } from "../../domain/notebook";
+import type { Experiment } from "../../domain/schema";
+import { Temperature } from "../../shared/PreferencesContext";
+import { Field } from "../../shared/ui";
+import useTabState from "../../shared/useTabState";
+
+export default function StudyReadings({
+  studyId,
+  runs,
+  experiments,
+  onChange,
+}: {
+  studyId: string;
+  runs: Experiment[];
+  experiments: Experiment[];
+  onChange: (experiments: Experiment[]) => void;
+}) {
+  const [draft, setDraft] = useTabState(
+    `notebook.study.${JSON.stringify(studyId)}.readings`,
+    { day: 1, masses: [] },
+    studyReadingDraft,
+  );
+  const day = draft.day ?? NaN;
+  const masses = new Map(draft.masses);
+  const [status, setStatus] = useState("");
+  const [error, setError] = useState("");
+  const save = (form: HTMLFormElement) => {
+    setStatus("");
+    setError("");
+    try {
+      const entered = new Map(
+        runs.map((batch) => [batch.id, masses.get(batch.id) ?? ""]),
+      );
+      const result = addStudyReadings(experiments, studyId, day, entered);
+      if (!result.count) return;
+      onChange(result.experiments);
+      setDraft({ day, masses: [] });
+      form.querySelector("input")?.focus();
+      setStatus(
+        `Added day ${day} readings for ${result.count} ${result.count === 1 ? "batch" : "batches"}.`,
+      );
+    } catch (error) {
+      setError((error as Error).message);
+    }
+  };
+
+  return (
+    <details className="panel study-readings">
+      <summary>Study mass readings · {runs.length} runs</summary>
+      <form
+        aria-label="Study mass readings"
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          save(event.currentTarget);
+        }}
+      >
+        <p className="caption">
+          Compare whole-batch masses at the same age across all runs in this
+          study. Leave unweighed batches blank. Open an individual batch to add
+          a note, make a correction or record a replicate.
+        </p>
+        <Field
+          label="Study day since mixing"
+          value={day}
+          onChange={(value) => {
+            setDraft((current) => ({
+              ...current,
+              day: Number.isFinite(value) ? value : null,
+            }));
+            setStatus("");
+            setError("");
+          }}
+          min={0}
+          max={180}
+          step={0.5}
+        />
+        {status && (
+          <p className="observation-status" role="status">
+            {status}
+          </p>
+        )}
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Run</th>
+              <th scope="col">{runs[0].design!.factor}</th>
+              <th scope="col">Mass (g)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {runs.map((batch) => {
+              const design = batch.design!;
+              const readings = batch.measurements.filter(
+                (reading) => reading.day === day,
+              );
+              const mass = masses.get(batch.id) ?? "";
+              return (
+                <tr key={batch.id}>
+                  <th scope="row">
+                    {design.order}
+                    <small>Block {design.block}</small>
+                  </th>
+                  <td>
+                    {design.unit === "K" || design.unit === "°C" ? (
+                      <Temperature
+                        kelvin={
+                          design.unit === "°C"
+                            ? design.level + 273.15
+                            : design.level
+                        }
+                        entry={batch.recipe.temperatureEntry}
+                      />
+                    ) : (
+                      `${design.level} ${design.unit}`
+                    )}
+                  </td>
+                  <td>
+                    {readings.length > 0 && (
+                      <span className="observation-number">
+                        {readings.map((reading) => reading.mass).join(", ")}
+                      </span>
+                    )}
+                    {!mass && batch.measurements.length >= 500 ? (
+                      <small>Reading limit reached</small>
+                    ) : (
+                      (!readings.length || mass) && (
+                        <div className="field">
+                          <input
+                            type="number"
+                            inputMode="decimal"
+                            min={0.001}
+                            max={200000}
+                            step="any"
+                            aria-label={`Run ${design.order} whole-batch mass`}
+                            value={mass}
+                            onChange={(event) => {
+                              const value = event.target.value.slice(0, 64);
+                              setDraft((current) => {
+                                const entries = new Map(current.masses);
+                                if (value) entries.set(batch.id, value);
+                                else entries.delete(batch.id);
+                                return {
+                                  ...current,
+                                  masses: [...entries].filter(([id]) =>
+                                    runs.some((run) => run.id === id),
+                                  ),
+                                };
+                              });
+                              setStatus("");
+                              setError("");
+                            }}
+                          />
+                        </div>
+                      )
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <button
+          type="submit"
+          className="button primary"
+          disabled={!runs.some((batch) => masses.has(batch.id))}
+        >
+          Save study readings
+        </button>
+        {error && (
+          <p className="error" role="alert">
+            {error}
+          </p>
+        )}
+      </form>
+    </details>
+  );
+}

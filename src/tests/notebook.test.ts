@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { browseBatches, dryingComparison } from "../domain/notebook";
+import {
+  addStudyReadings,
+  batchStudies,
+  browseBatches,
+  dryingComparison,
+} from "../domain/notebook";
 import { calculate, inventory } from "../domain/model";
 import { defaultRecipe, experimentSchema } from "../domain/schema";
 import type { Experiment } from "../domain/schema";
@@ -132,5 +137,102 @@ describe("notebook browsing", () => {
     expect(browseBatches(batches, "", "missing")).toEqual([]);
     expect(browseBatches(batches, " \t ")).toEqual(batches);
     expect(batches).toEqual(original);
+  });
+});
+
+describe("study readings", () => {
+  const run = (id: string, studyId: string, order: number) =>
+    batch(id, `Water trial · B1 · ${27 + order}%`, {
+      design: {
+        studyId,
+        order,
+        block: 1,
+        factor: "Lye concentration",
+        level: 27 + order,
+        unit: "%",
+        seed: 42,
+      },
+    });
+  const other = run("other", "second-study", 1);
+  const first = run("run-1", "first-study", 1);
+  const second = run("run-2", "first-study", 2);
+  const records = [other, second, first];
+
+  it("groups matching study IDs in planned order even when study names repeat", () => {
+    const studies = batchStudies(records);
+    expect(studies.size).toBe(2);
+    expect(studies.get("first-study")).toEqual({
+      name: "Water trial",
+      runs: [first, second],
+    });
+    expect(browseBatches(records, "water", null, "second-study")).toEqual([
+      other,
+    ]);
+  });
+
+  it("adds only entered masses at the exact common age, in day order", () => {
+    const later = { id: "later", day: 28, mass: 380, note: "Rack B" };
+    const existing = { ...second, measurements: [later] };
+    const result = addStudyReadings(
+      [other, existing, first],
+      "first-study",
+      7.125,
+      new Map([
+        [first.id, ""],
+        [second.id, "425.45"],
+      ]),
+    );
+    expect(result.count).toBe(1);
+    expect(result.experiments[0]).toBe(other);
+    expect(result.experiments[2]).toBe(first);
+    expect(result.experiments[1].measurements).toMatchObject([
+      { day: 7.125, mass: 425.45, note: "" },
+      later,
+    ]);
+    expect(experimentSchema.parse(result.experiments[1])).toEqual(
+      result.experiments[1],
+    );
+    expect(existing.measurements).toEqual([later]);
+  });
+
+  it("rejects invalid, moved, duplicate-time and over-limit rows without changing any batch", () => {
+    const before = structuredClone(records);
+    const save = (id: string, value: string, batches = records, day = 7) =>
+      addStudyReadings(
+        batches,
+        "first-study",
+        day,
+        new Map([
+          [first.id, "401.5"],
+          [id, value],
+        ]),
+      );
+    expect(() => save(second.id, "0")).toThrow("Run 2");
+    expect(() => save(second.id, "401.6", records, NaN)).toThrow("0–180");
+    expect(() => save(other.id, "401.6")).toThrow("no longer part");
+    const reading = (day: number, id: string) => ({
+      id,
+      day,
+      mass: 400,
+      note: "",
+    });
+    expect(() =>
+      save(second.id, "401.6", [
+        first,
+        { ...second, measurements: [reading(7, "existing")] },
+      ]),
+    ).toThrow("already has a reading");
+    expect(() =>
+      save(second.id, "401.6", [
+        first,
+        {
+          ...second,
+          measurements: Array.from({ length: 500 }, (_, index) =>
+            reading(1, String(index)),
+          ),
+        },
+      ]),
+    ).toThrow("500-reading limit");
+    expect(records).toEqual(before);
   });
 });

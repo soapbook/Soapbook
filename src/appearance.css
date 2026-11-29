@@ -464,9 +464,53 @@
 /* Batch observations retain their own measured basis beside scenario curves. */
 .notebook-filters {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   gap: 16px;
   margin-bottom: 16px;
+}
+.study-readings {
+  margin-bottom: 16px;
+}
+.study-readings > summary {
+  color: var(--ink);
+  font-weight: 650;
+  cursor: pointer;
+}
+.study-readings form {
+  margin-top: 16px;
+}
+.study-readings form > .field {
+  max-width: 15rem;
+}
+.study-readings table {
+  width: 100%;
+  table-layout: fixed;
+  margin-block: 12px;
+}
+.study-readings :is(th, td) {
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.study-readings thead th:first-child {
+  width: 22%;
+}
+.study-readings thead th:last-child {
+  width: 40%;
+}
+.study-readings td .field {
+  margin: 0;
+  max-width: 12rem;
+}
+.study-readings :is(th, td) small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+}
+.record-reading-shortcut {
+  margin-bottom: 10px;
+}
+.measurement-form input {
+  scroll-margin-block-start: 5rem;
 }
 .drying-comparison {
   margin-top: 24px;

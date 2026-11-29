@@ -1,14 +1,14 @@
 import SectionTitle from "../../shared/SectionTitle";
 import { Temperature } from "../../shared/PreferencesContext";
 import { useEffect, useMemo, useState } from "react";
-import useTabState from "../../shared/useTabState";
-import { tabId } from "../../app/tabState";
+import useTabState, { clearTabStateGroup } from "../../shared/useTabState";
+import { dryingDraft, dryingFit, tabId } from "../../app/tabState";
 import {
   normalizeProjectScope,
   projectScope,
   scopeProjectId,
 } from "../../app/navigation";
-import { browseBatches } from "../../domain/notebook";
+import { batchStudies, browseBatches } from "../../domain/notebook";
 import { FlaskConical, Plus, Trash2, ArrowUpRight } from "lucide-react";
 import type { Experiment, Project, Recipe } from "../../domain/schema";
 import { measurementSchema } from "../../domain/schema";
@@ -19,11 +19,15 @@ import MeasurementGuide from "../../shared/MeasurementGuide";
 import Select from "../../shared/Select";
 import { recordDate } from "../../shared/recordDate";
 import DryingComparison from "./DryingComparison";
+import StudyReadings from "./StudyReadings";
+
 export default function Notebook({
   experiments,
   projects,
   initialProjectId,
   onProjectFilterChange,
+  studyId,
+  onStudyFilterChange,
   onChange,
   onLoad,
   onSaveRecipe,
@@ -41,7 +45,9 @@ export default function Notebook({
   experiments: Experiment[];
   projects: Project[];
   initialProjectId?: string;
-  onProjectFilterChange: (id: string) => void;
+  onProjectFilterChange: (id: string, studyId?: string) => void;
+  studyId?: string;
+  onStudyFilterChange: (id: string) => void;
   onChange: (x: Experiment[]) => void;
   onLoad: (r: Recipe) => void;
   onSaveRecipe: (r: Recipe, notes: string, projectId?: string | null) => void;
@@ -68,10 +74,12 @@ export default function Notebook({
         validProject(initialProjectId) ? initialProjectId : "all",
       );
   }, [initialProjectId, projects, rememberProjectFilter]);
-  const setProjectFilter = (id: string) => {
+  const setProjectFilter = (id: string, nextStudyId?: string) => {
     rememberProjectFilter(id);
-    onProjectFilterChange(id);
+    onProjectFilterChange(id, nextStudyId);
   };
+  const studies = useMemo(() => batchStudies(experiments), [experiments]);
+  const study = studyId ? studies.get(studyId) : undefined;
   const visible = useMemo(
     () =>
       browseBatches(
@@ -82,8 +90,9 @@ export default function Notebook({
           : projectFilter === "none"
             ? null
             : scopeProjectId(projectFilter),
+        studyId,
       ),
-    [experiments, query, projectFilter],
+    [experiments, query, projectFilter, studyId],
   );
   const exp = visible.find((x) => x.id === selectedId) ?? visible[0];
   return (
@@ -128,20 +137,49 @@ export default function Notebook({
             ))}
           </Select>
         </label>
+        {(studies.size > 0 || studyId) && (
+          <label className="field">
+            <span>Show batches in study</span>
+            <Select
+              label="Filter batches by study"
+              value={studyId ?? ""}
+              onValueChange={onStudyFilterChange}
+            >
+              <option value="">All studies</option>
+              {studyId && !study && (
+                <option value={studyId}>Study unavailable</option>
+              )}
+              {[...studies].map(([id, item]) => (
+                <option key={id} value={id}>
+                  {item.name}
+                </option>
+              ))}
+            </Select>
+          </label>
+        )}
       </div>
+      {study && studyId && (
+        <StudyReadings
+          key={studyId}
+          studyId={studyId}
+          runs={study.runs}
+          experiments={experiments}
+          onChange={onChange}
+        />
+      )}
       {!exp ? (
         <div className="empty-state hemmed">
           <FlaskConical size={36} />
           <h2>
             {experiments.length
-              ? query.trim()
+              ? query.trim() || studyId
                 ? "No matching batches"
                 : "No batches in this project"
               : "No batch records"}
           </h2>
           <p>
             {experiments.length
-              ? "Try another search or show all batches."
+              ? "Try another search or change the project or study filter."
               : "Choose Record & open notebook in the workbench, or save batches from the planner."}
           </p>
           <button
@@ -150,7 +188,7 @@ export default function Notebook({
               experiments.length
                 ? () => {
                     onQueryChange("");
-                    setProjectFilter("all");
+                    setProjectFilter("all", "");
                   }
                 : onWorkbench
             }
@@ -172,6 +210,16 @@ export default function Notebook({
                 {visible.length} of {experiments.length}
               </span>
             </div>
+            <button
+              className="button small secondary record-reading-shortcut"
+              onClick={() =>
+                document
+                  .querySelector<HTMLInputElement>("#drying-reading-form input")
+                  ?.focus()
+              }
+            >
+              Record a reading
+            </button>
             {visible.map((e) => (
               <button
                 key={e.id}
@@ -188,7 +236,8 @@ export default function Notebook({
                   {e.projectId
                     ? `${projects.find((p) => p.id === e.projectId)?.name ?? "Project"} · `
                     : ""}
-                  {recordDate(e.created)} · {e.recipe.method} process ·{" "}
+                  {e.design ? "Plan saved" : "Recorded"} {recordDate(e.created)}{" "}
+                  · {e.recipe.method} process ·{" "}
                   {e.measurements.length + e.quality.length} observations
                 </small>
               </button>
@@ -228,22 +277,43 @@ function BatchRecord({
     projectId?: string | null,
   ) => void;
 }) {
-  const [day, setDay] = useState(1),
-    [mass, setMass] = useState(NaN),
-    [note, setNote] = useState(""),
-    [error, setError] = useState("");
+  const tabGroup = `notebook.record.${JSON.stringify(exp.id)}`;
+  const [draft, setDraft] = useTabState(
+    `${tabGroup}.reading`,
+    { day: 1, mass: null, note: "", editing: null },
+    dryingDraft,
+  );
+  const day = draft.day ?? NaN;
+  const mass = draft.mass ?? NaN;
+  const { note, editing } = draft;
+  const [error, setError] = useState("");
   const [added, setAdded] = useState("");
-  const [fit, setFit] = useState<ReturnType<typeof fitDrying> | null>(null);
-  const [fitStale, setFitStale] = useState(false);
+  const [cachedFit, setCachedFit] = useTabState(
+    `${tabGroup}.fit`,
+    null,
+    dryingFit,
+  );
+  const fitReadings = useMemo(
+    () =>
+      JSON.stringify([
+        MODEL_VERSION,
+        exp.measurements.map(({ day, mass }) => [day, mass]),
+      ]),
+    [exp.measurements],
+  );
+  const fit = cachedFit?.readings === fitReadings ? cachedFit.result : null;
+  const fitStale = cachedFit !== null && !fit;
   const [fitError, setFitError] = useState("");
-  const [editing, setEditing] = useState<string | null>(null);
   const sameDay = exp.measurements.some(
     (reading) => reading.id !== editing && reading.day === day,
   );
   const resetReading = () => {
-    setMass(NaN);
-    setNote("");
-    setEditing(null);
+    setDraft((current) => ({
+      ...current,
+      mass: null,
+      note: "",
+      editing: null,
+    }));
   };
   const [deleteError, setDeleteError] = useState("");
   const update = (change: Partial<Experiment>) => {
@@ -252,8 +322,6 @@ function BatchRecord({
         experiments.map((e) => (e.id === exp.id ? { ...e, ...change } : e)),
       );
       if (change.measurements) {
-        if (fit) setFitStale(true);
-        setFit(null);
         setFitError("");
         setAdded("");
       }
@@ -342,6 +410,7 @@ function BatchRecord({
                 return;
               try {
                 onChange(experiments.filter((record) => record.id !== exp.id));
+                clearTabStateGroup(tabGroup);
               } catch (error) {
                 setDeleteError((error as Error).message);
               }
@@ -444,7 +513,12 @@ function BatchRecord({
           <Field
             label="Day since mixing"
             value={day}
-            onChange={setDay}
+            onChange={(day) =>
+              setDraft((current) => ({
+                ...current,
+                day: Number.isNaN(day) ? null : day,
+              }))
+            }
             min={0}
             max={180}
             step={0.5}
@@ -452,7 +526,12 @@ function BatchRecord({
           <Field
             label="Whole-batch mass"
             value={mass}
-            onChange={setMass}
+            onChange={(mass) =>
+              setDraft((current) => ({
+                ...current,
+                mass: Number.isNaN(mass) ? null : mass,
+              }))
+            }
             min={0.001}
             max={200000}
             step={0.1}
@@ -463,7 +542,10 @@ function BatchRecord({
             <input
               aria-label="Measurement note"
               value={note}
-              onChange={(e) => setNote(e.target.value.slice(0, 1000))}
+              onChange={(event) => {
+                const note = event.target.value.slice(0, 1000);
+                setDraft((current) => ({ ...current, note }));
+              }}
               placeholder="Optional note"
             />
           </label>
@@ -529,10 +611,12 @@ function BatchRecord({
                           className="text-button"
                           aria-label={`Edit day ${m.day} reading at ${m.mass} g`}
                           onClick={() => {
-                            setEditing(m.id);
-                            setDay(m.day);
-                            setMass(m.mass);
-                            setNote(m.note);
+                            setDraft({
+                              editing: m.id,
+                              day: m.day,
+                              mass: m.mass,
+                              note: m.note,
+                            });
                             setAdded("");
                             setError("");
                             document
@@ -582,8 +666,10 @@ function BatchRecord({
             className="button primary"
             onClick={() => {
               try {
-                setFit(fitDrying(exp.recipe, exp.measurements));
-                setFitStale(false);
+                setCachedFit({
+                  readings: fitReadings,
+                  result: fitDrying(exp.recipe, exp.measurements),
+                });
                 setFitError("");
               } catch (e) {
                 setFitError((e as Error).message);
