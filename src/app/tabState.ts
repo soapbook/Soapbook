@@ -22,6 +22,13 @@ export const dryingDraft = z.object({
   mass: z.number().nullable(),
   note: z.string().max(1000),
   editing: tabId.nullable(),
+  original: z
+    .object({
+      day: z.number(),
+      mass: z.number(),
+      note: z.string().max(1000),
+    })
+    .optional(),
 });
 
 export const studyReadingDraft = z.object({

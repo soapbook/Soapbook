@@ -1,25 +1,42 @@
 import SectionTitle from "../../shared/SectionTitle";
 import { useState } from "react";
+import { z } from "zod";
 import { Plus, Trash2 } from "lucide-react";
 import { qualityMetrics, qualitySchema } from "../../domain/schema";
 import type { QualityObservation } from "../../domain/schema";
 import { Field, Note } from "../../shared/ui";
 import Select from "../../shared/Select";
 import { fmt } from "../../domain/model";
+import useTabState from "../../shared/useTabState";
+
+const qualityDraft = z.object({
+  metric: qualitySchema.shape.metric,
+  day: z.number().nullable(),
+  value: z.number().nullable(),
+  sample: z.string().max(100),
+  method: z.string().max(2000),
+});
+
 export default function QualityMeasurements({
+  tabGroup,
   observations,
   onChange,
 }: {
+  tabGroup: string;
   observations: QualityObservation[];
-  onChange: (x: QualityObservation[]) => boolean;
+  onChange: (x: QualityObservation[]) => void;
 }) {
-  const [metric, setMetric] =
-      useState<QualityObservation["metric"]>("penetration"),
-    [day, setDay] = useState(28),
-    [value, setValue] = useState(0),
-    [sample, setSample] = useState(""),
-    [method, setMethod] = useState(""),
-    [error, setError] = useState("");
+  const [draft, setDraft] = useTabState(
+    `${tabGroup}.quality`,
+    { metric: "penetration", day: 28, value: 0, sample: "", method: "" },
+    qualityDraft,
+  );
+  const { metric, sample, method } = draft;
+  const day = draft.day ?? NaN;
+  const value = draft.value ?? NaN;
+  const updateDraft = (patch: Partial<typeof draft>) =>
+    setDraft((current) => ({ ...current, ...patch }));
+  const [error, setError] = useState("");
   const [added, setAdded] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const missingSample = submitted && !sample.trim();
@@ -54,13 +71,14 @@ export default function QualityMeasurements({
   };
   const commit = (next: QualityObservation[]) => {
     setAdded("");
-    const saved = onChange(next);
-    setError(
-      saved
-        ? ""
-        : "Could not save quality observations. Check invalid workbench fields and the workspace size limit; your entries remain here.",
-    );
-    return saved;
+    try {
+      onChange(next);
+      setError("");
+      return true;
+    } catch (error) {
+      setError((error as Error).message);
+      return false;
+    }
   };
   return (
     <section className="panel sheet">
@@ -87,7 +105,7 @@ export default function QualityMeasurements({
             label="Measurement type"
             value={metric}
             onValueChange={(value) => {
-              setMetric(value as QualityObservation["metric"]);
+              updateDraft({ metric: value as QualityObservation["metric"] });
               setError("");
             }}
           >
@@ -123,7 +141,9 @@ export default function QualityMeasurements({
             validate={submitted}
             label="Quality measurement day"
             value={day}
-            onChange={setDay}
+            onChange={(day) =>
+              updateDraft({ day: Number.isFinite(day) ? day : null })
+            }
             min={0}
             max={180}
             step={0.5}
@@ -132,7 +152,9 @@ export default function QualityMeasurements({
             validate={submitted}
             label="Measured value"
             value={value}
-            onChange={setValue}
+            onChange={(value) =>
+              updateDraft({ value: Number.isFinite(value) ? value : null })
+            }
             min={0}
             max={qualityMetrics[metric].max}
             step={0.01}
@@ -148,7 +170,7 @@ export default function QualityMeasurements({
               missingSample ? "quality-sample-error" : undefined
             }
             value={sample}
-            onChange={(e) => setSample(e.target.value)}
+            onChange={(event) => updateDraft({ sample: event.target.value })}
             maxLength={100}
             placeholder="Batch/bar or laboratory sample identifier"
           />
@@ -171,7 +193,7 @@ export default function QualityMeasurements({
               missingMethod ? "quality-method-error" : undefined
             }
             value={method}
-            onChange={(e) => setMethod(e.target.value)}
+            onChange={(event) => updateDraft({ method: event.target.value })}
             maxLength={2000}
             placeholder="Probe, load, dwell time; or water hardness, dilution, temperature, agitation, reporting basis, lab method…"
           />

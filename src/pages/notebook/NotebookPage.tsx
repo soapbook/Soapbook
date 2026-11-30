@@ -20,6 +20,9 @@ import Select from "../../shared/Select";
 import { recordDate } from "../../shared/recordDate";
 import DryingComparison from "./DryingComparison";
 import StudyReadings from "./StudyReadings";
+import ProductionDate from "./ProductionDate";
+
+type UpdateBatches = (experiments: Experiment[], timing?: "autosave") => void;
 
 export default function Notebook({
   experiments,
@@ -48,7 +51,7 @@ export default function Notebook({
   onProjectFilterChange: (id: string, studyId?: string) => void;
   studyId?: string;
   onStudyFilterChange: (id: string) => void;
-  onChange: (x: Experiment[]) => void;
+  onChange: UpdateBatches;
   onLoad: (r: Recipe) => void;
   onSaveRecipe: (r: Recipe, notes: string, projectId?: string | null) => void;
 }) {
@@ -220,28 +223,33 @@ export default function Notebook({
             >
               Record a reading
             </button>
-            {visible.map((e) => (
-              <button
-                key={e.id}
-                className={`experiment-item ${e.id === exp.id ? "active" : ""}`}
-                aria-pressed={e.id === exp.id}
-                onClick={() => {
-                  onSelect(e.id);
-                }}
-              >
-                <span>{e.recipe.name}</span>
-                <small>
-                  {e.design &&
-                    `Planned run ${e.design.order} · block ${e.design.block} · `}
-                  {e.projectId
-                    ? `${projects.find((p) => p.id === e.projectId)?.name ?? "Project"} · `
-                    : ""}
-                  {e.design ? "Plan saved" : "Recorded"} {recordDate(e.created)}{" "}
-                  · {e.recipe.method} process ·{" "}
-                  {e.measurements.length + e.quality.length} observations
-                </small>
-              </button>
-            ))}
+            {visible.map((e) => {
+              const observations = e.measurements.length + e.quality.length;
+              return (
+                <button
+                  key={e.id}
+                  className={`experiment-item ${e.id === exp.id ? "active" : ""}`}
+                  aria-pressed={e.id === exp.id}
+                  onClick={() => {
+                    onSelect(e.id);
+                  }}
+                >
+                  <span>{e.recipe.name}</span>
+                  <small>
+                    {e.design &&
+                      `Planned run ${e.design.order} · block ${e.design.block} · `}
+                    {e.projectId
+                      ? `${projects.find((p) => p.id === e.projectId)?.name ?? "Project"} · `
+                      : ""}
+                    {e.madeOn
+                      ? `Made ${recordDate(e.madeOn)}`
+                      : `${e.design ? "Plan saved" : "Recorded"} ${recordDate(e.created)}`}{" "}
+                    · {e.recipe.method} process · {observations}{" "}
+                    {observations === 1 ? "observation" : "observations"}
+                  </small>
+                </button>
+              );
+            })}
           </aside>
           <BatchRecord
             key={exp.id}
@@ -269,7 +277,7 @@ function BatchRecord({
   exp: Experiment;
   projects: Project[];
   experiments: Experiment[];
-  onChange: (experiments: Experiment[]) => void;
+  onChange: UpdateBatches;
   onLoad: (recipe: Recipe, details?: string) => void;
   onSaveRecipe: (
     recipe: Recipe,
@@ -313,14 +321,26 @@ function BatchRecord({
       mass: null,
       note: "",
       editing: null,
+      original: undefined,
     }));
   };
-  const [deleteError, setDeleteError] = useState("");
+  const [recordError, setRecordError] = useState("");
+  const write = (change: Partial<Experiment>, timing?: "autosave") =>
+    onChange(
+      experiments.map((e) => (e.id === exp.id ? { ...e, ...change } : e)),
+      timing,
+    );
+  const updateRecord = (change: Partial<Experiment>, timing?: "autosave") => {
+    try {
+      write(change, timing);
+      setRecordError("");
+    } catch (error) {
+      setRecordError((error as Error).message);
+    }
+  };
   const update = (change: Partial<Experiment>) => {
     try {
-      onChange(
-        experiments.map((e) => (e.id === exp.id ? { ...e, ...change } : e)),
-      );
+      write(change);
       if (change.measurements) {
         setFitError("");
         setAdded("");
@@ -339,6 +359,24 @@ function BatchRecord({
         "This experiment has reached the 500-measurement limit. Export a backup before removing observations.",
       );
       return;
+    }
+    if (editing) {
+      const current = exp.measurements.find(
+        (reading) => reading.id === editing,
+      );
+      const original = draft.original;
+      if (
+        !current ||
+        (original &&
+          (current.day !== original.day ||
+            current.mass !== original.mass ||
+            current.note !== original.note))
+      ) {
+        setError(
+          "The saved reading changed or was removed. Copy your draft values, cancel this correction and reopen the current reading if you need to edit it.",
+        );
+        return;
+      }
     }
     const parsed = measurementSchema.safeParse({
       id: editing ?? crypto.randomUUID(),
@@ -412,16 +450,16 @@ function BatchRecord({
                 onChange(experiments.filter((record) => record.id !== exp.id));
                 clearTabStateGroup(tabGroup);
               } catch (error) {
-                setDeleteError((error as Error).message);
+                setRecordError((error as Error).message);
               }
             }}
           >
             <Trash2 size={15} aria-hidden="true" /> Delete batch
           </button>
         </div>
-        {deleteError && (
+        {recordError && (
           <div className="error" role="alert">
-            {deleteError}
+            {recordError}
           </div>
         )}
         <p className="caption">
@@ -433,7 +471,9 @@ function BatchRecord({
           <Select
             label="Batch project"
             value={exp.projectId ?? ""}
-            onValueChange={(value) => update({ projectId: value || null })}
+            onValueChange={(value) =>
+              updateRecord({ projectId: value || null })
+            }
           >
             <option value="">Unassigned</option>
             {projects.map((p) => (
@@ -443,6 +483,11 @@ function BatchRecord({
             ))}
           </Select>
         </label>
+        <ProductionDate
+          tabGroup={tabGroup}
+          madeOn={exp.madeOn}
+          onSave={(madeOn) => write({ madeOn })}
+        />
         {exp.design && (
           <p className="caption">
             Planned run {exp.design.order} · Block {exp.design.block} ·{" "}
@@ -487,7 +532,12 @@ function BatchRecord({
             aria-label="Batch notes and conditions"
             placeholder="Record oil lots, actual temperature, mixing, humidity, airflow, bar geometry, and any material lost…"
             value={exp.notes}
-            onChange={(e) => update({ notes: e.target.value.slice(0, 10000) })}
+            onChange={(e) =>
+              updateRecord(
+                { notes: e.target.value.slice(0, 10000) },
+                "autosave",
+              )
+            }
           />
         </label>
       </section>
@@ -616,6 +666,7 @@ function BatchRecord({
                               day: m.day,
                               mass: m.mass,
                               note: m.note,
+                              original: m,
                             });
                             setAdded("");
                             setError("");
@@ -724,9 +775,9 @@ function BatchRecord({
         />
       </section>
       <QualityMeasurements
-        key={exp.id}
+        tabGroup={tabGroup}
         observations={exp.quality}
-        onChange={(quality) => update({ quality })}
+        onChange={(quality) => write({ quality })}
       />
       <details className="measurement-reference">
         <summary>Measurement reference</summary>

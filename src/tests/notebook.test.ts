@@ -6,8 +6,13 @@ import {
   dryingComparison,
 } from "../domain/notebook";
 import { calculate, inventory } from "../domain/model";
-import { defaultRecipe, experimentSchema } from "../domain/schema";
+import {
+  defaultRecipe,
+  experimentSchema,
+  freshWorkspace,
+} from "../domain/schema";
 import type { Experiment } from "../domain/schema";
+import { parseBackup, serializeBackup } from "../domain/storage";
 
 describe("notebook drying comparison", () => {
   it("compares fractional-day readings with the same whole-batch inventory as the workbench", () => {
@@ -96,6 +101,32 @@ const batch = (
     notes: "Unrelated notebook note",
     ...patch,
   });
+
+it("round-trips a production date independently of the record date and preserves undated batches", () => {
+  const dated = batch("dated", "Dated batch", {
+    madeOn: "2024-02-29",
+    measurements: [{ id: "mass", day: 1.5, mass: 1000, note: "Rack A" }],
+  });
+  const undated = batch("legacy", "Legacy batch", {
+    notes: "Made on 2026-10-23 (notes only)",
+  });
+  const ws = { ...freshWorkspace(), experiments: [dated, undated] };
+  const restored = parseBackup(serializeBackup(ws));
+  expect(restored).toEqual(ws);
+  expect(restored.experiments[0].created).toBe("2026-10-24T12:00:00.000Z");
+  expect(restored.experiments[1]).not.toHaveProperty("madeOn");
+  for (const invalid of [
+    "",
+    "0000-12-25",
+    "2026-02-29",
+    "2026-10-32",
+    "2026-10-24T00:00:00Z",
+  ]) {
+    expect(
+      experimentSchema.safeParse({ ...dated, madeOn: invalid }).success,
+    ).toBe(false);
+  }
+});
 
 describe("notebook browsing", () => {
   const batches = [

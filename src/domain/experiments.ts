@@ -288,7 +288,7 @@ export function planExperiments(
         seed: d.seed,
       },
       notes: [
-        `Created as a planned batch; record actual production date and results. Run ${run.order}; block ${run.block}; seed ${d.seed}.`,
+        `Created as a planned batch. Run ${run.order}; block ${run.block}; seed ${d.seed}.`,
         d.factor === "replacement"
           ? `Substitution: ${d.donor} → ${d.recipient}; ${run.level}% of total oil mass.`
           : `${factors[d.factor].label}: ${levelLabel(run)}.`,

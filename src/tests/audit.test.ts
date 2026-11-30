@@ -233,6 +233,20 @@ it("returns the saved storage revision for the next write", () => {
   expect(parseBackup(raw)).toEqual(freshWorkspace());
   expect(setItem).toHaveBeenCalledWith("soapwork.workspace.v1", raw);
 });
+it("checks the revision but skips a duplicate write of already-saved bytes", () => {
+  const prepared = preparedWorkspaceSchema.parse(freshWorkspace());
+  const getItem = vi.fn(() => prepared.text);
+  const setItem = vi.fn();
+  vi.stubGlobal("localStorage", { getItem, setItem });
+  expect(savePreparedWorkspace(prepared, prepared.text)).toBe(prepared.text);
+  expect(getItem).toHaveBeenCalledOnce();
+  expect(setItem).not.toHaveBeenCalled();
+  getItem.mockReturnValue("newer revision");
+  expect(() => savePreparedWorkspace(prepared, prepared.text)).toThrow(
+    StorageConflictError,
+  );
+  expect(setItem).not.toHaveBeenCalled();
+});
 it("uses a configured namespace without loading or overwriting the default workspace", () => {
   vi.stubEnv("VITE_SOAPBOOK_WORKSPACE_NAMESPACE", "  test-preview  ");
   const existing = serializeBackup({

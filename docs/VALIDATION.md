@@ -5,6 +5,27 @@ counts, palettes, formats and publication hashes are historical evidence, not
 instructions to reproduce the current setup. Use [AGENTS](../AGENTS.md) for check
 requirements and [STORAGE](STORAGE.md) for current record-handling rules.
 
+## Notebook production dates and save recovery — 29 November 2026
+
+- In the T3 Chromium preview, the previous hosted build reported that study
+  readings were added after a simulated concurrent write, although the stored
+  record had rejected the save. On the updated checkout the study form showed
+  the error and retained both masses. Reloading and retrying saved both and
+  preserved the newer batch note.
+- Reopened a drying correction after simulating a change to its saved reading.
+  The correction kept its draft and the newer mass stayed in storage.
+  Simulated a write-quota failure for quality entry, planner save and workbench
+  batch creation. Each reported failure and remained available for retry.
+  Retried successfully after restoring writes. A quality draft survived
+  switching batches. An unreadable workspace accepted a disposable reading
+  in the recovery session and kept the original unreadable bytes intact.
+- Set a production date by keyboard and verified it after reload. Cleared the
+  date with the keyboard while retaining the drying and quality observations.
+  Checked the batch list and date editor in desktop light and at 320 CSS
+  pixels in dark mode. No page-wide overflow or console errors were observed
+  in these views. Other browser engines and screen readers were outside this
+  pass. Lint, formatting, all 185 tests and the production build passed.
+
 ## Study reading workflow — 29 November 2026
 
 - Used disposable data in the T3 Chromium preview. On the prior build, loaded a

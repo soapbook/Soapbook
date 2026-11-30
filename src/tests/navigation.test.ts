@@ -170,7 +170,13 @@ describe("tab locations and browsing settings", () => {
   });
   it("round-trips a drying correction with an intentionally cleared day", () => {
     const store = tabStorage();
-    const draft = { day: null, mass: 435.3, note: "Try again", editing: "m-1" };
+    const draft = {
+      day: null,
+      mass: 435.3,
+      note: "Try again",
+      editing: "m-1",
+      original: { day: 7, mass: 435, note: "" },
+    };
     writeTabState(store, "drying", draft);
     expect(
       readTabState(store, "drying", { ...draft, day: 1 }, dryingDraft),

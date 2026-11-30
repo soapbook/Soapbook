@@ -8,7 +8,7 @@ import {
   useState,
 } from "react";
 import { ArrowDownToLine, Upload, Check, X } from "lucide-react";
-import type { Recipe, Workspace } from "../domain/schema";
+import type { PreparedWorkspace, Recipe, Workspace } from "../domain/schema";
 import {
   preparedWorkspaceSchema,
   recipeSchema,
@@ -356,6 +356,22 @@ export default function App() {
     change({
       oils: recipe.oils.map((o, i) => (i === index ? { ...o, ...patch } : o)),
     });
+  const persistNotebook = (prepared: PreparedWorkspace) => {
+    // The recovery session can still collect records for export.
+    if (blocked) return;
+    try {
+      storedRawRef.current = savePreparedWorkspace(
+        prepared,
+        storedRawRef.current,
+      );
+    } catch (error) {
+      throw new Error(
+        error instanceof StorageConflictError
+          ? "Another tab changed this workspace. Export any unsaved session records, then reload this tab before trying again."
+          : "Could not save to browser storage. Check storage permissions or available space, then try again.",
+      );
+    }
+  };
   const saveExperiment = () => {
     if (!result.calc) return;
     if (ws.experiments.length >= 100) {
@@ -364,30 +380,36 @@ export default function App() {
       );
       return;
     }
+    const prepared = preparedWorkspaceSchema.safeParse({
+      ...ws,
+      experiments: [
+        {
+          id: crypto.randomUUID(),
+          created: new Date().toISOString(),
+          recipe: structuredClone(recipe),
+          notes: "",
+          measurements: [],
+          quality: [],
+          modelVersion: MODEL_VERSION,
+        },
+        ...ws.experiments,
+      ],
+    });
+    if (!prepared.success) {
+      setToast(
+        "Could not save: check recipe fields and the 20 MiB workspace limit.",
+      );
+      return;
+    }
     try {
-      const next = workspaceSchema.parse({
-        ...ws,
-        experiments: [
-          {
-            id: crypto.randomUUID(),
-            created: new Date().toISOString(),
-            recipe: structuredClone(recipe),
-            notes: "",
-            measurements: [],
-            quality: [],
-            modelVersion: MODEL_VERSION,
-          },
-          ...ws.experiments,
-        ],
-      });
+      persistNotebook(prepared.data);
+      const next = prepared.data.data;
       setWs(next);
       workbenchReturn.current = window.scrollY;
       openNotebook(next.experiments[0].id);
       setToast("Batch snapshot saved to the notebook.");
-    } catch {
-      setToast(
-        "Could not save: check recipe fields and the 20 MiB workspace limit.",
-      );
+    } catch (error) {
+      setToast((error as Error).message);
     }
   };
   const applyRecipe = (r: Recipe) => {
@@ -722,11 +744,16 @@ export default function App() {
                             throw new Error(
                               "Complete valid workbench fields before saving the plan.",
                             );
-                          const next = workspaceSchema.parse({
+                          const next = preparedWorkspaceSchema.safeParse({
                             ...ws,
                             experiments: [...experiments, ...ws.experiments],
                           });
-                          setWs(next);
+                          if (!next.success)
+                            throw new Error(
+                              "Plan not saved. Check the recipe fields and the 20 MiB workspace limit.",
+                            );
+                          persistNotebook(next.data);
+                          setWs(next.data.data);
                           setToast(
                             `${experiments.length} planned batches saved to the notebook.`,
                           );
@@ -751,12 +778,16 @@ export default function App() {
                         updateScope(projectFocusId, id)
                       }
                       onSaveRecipe={saveRecipe}
-                      onChange={(experiments) => {
+                      onChange={(experiments, timing) => {
                         const next = { ...ws, experiments };
-                        if (!workspaceSchema.safeParse(next).success)
+                        const prepared =
+                          preparedWorkspaceSchema.safeParse(next);
+                        if (!prepared.success)
                           throw new Error(
                             "Record not saved. Complete valid workbench fields and check the 20 MiB workspace limit.",
                           );
+                        if (timing !== "autosave")
+                          persistNotebook(prepared.data);
                         setWs(next);
                       }}
                       onLoad={loadRecipe}

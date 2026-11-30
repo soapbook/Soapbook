@@ -165,10 +165,17 @@ export const qualitySchema = z
     "Value exceeds the range for this measurement.",
   );
 export type QualityObservation = z.infer<typeof qualitySchema>;
+export const productionDateSchema = z.iso
+  .date()
+  .refine(
+    (date) => !date.startsWith("0000"),
+    "Use a year from 0001 through 9999.",
+  );
 export const experimentSchema = z.object({
   id: recordId,
   projectId: recordId.nullable().default(null),
   created: z.string().max(100),
+  madeOn: productionDateSchema.optional(),
   modelVersion: z.string().min(1).max(50).optional(),
   recipe: recipeSchema,
   notes: z.string().max(10000),

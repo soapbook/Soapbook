@@ -512,6 +512,20 @@
 .measurement-form input {
   scroll-margin-block-start: 5rem;
 }
+.production-date {
+  margin-block: 16px;
+}
+.production-date-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px 12px;
+  margin-bottom: 6px;
+}
+.production-date-fields .field {
+  flex: 0 1 12rem;
+  margin: 0;
+}
 .drying-comparison {
   margin-top: 24px;
   padding-top: 20px;

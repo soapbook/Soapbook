@@ -24,15 +24,14 @@ Export it from the original copy and import it into the new copy to move it.
 
 ## What is stored
 
-| State                                                                                      | Storage and lifetime                                         | In workspace backup |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------ | ------------------- |
-| Workbench, baseline, saved recipes, projects, batches and observations, costs, preferences | Local storage; shared by tabs on the same origin             | Yes                 |
-| Page and library/notebook project or notebook study scope                                  | URL query; survives reload, bookmarks and new-tab navigation | No                  |
-| Searches, filters, selections, oil comparisons, editor tabs and chart settings             | Session storage; per tab and site path, survives reload      | No                  |
-| Learning practice settings and practice baseline                                           | Session storage; per tab and site path, survives reload      | No                  |
-| Planner design, source recipe snapshot, notes and destination                              | Session storage; per tab and site path, survives reload      | No                  |
-| Drying reading drafts, study mass drafts and last successful batch fits                    | Session storage; per tab and site path, survives reload      | No                  |
-| Unsubmitted quality observation forms                                                      | Memory for the active record editor                          | No                  |
+| State                                                                                       | Storage and lifetime                                         | In workspace backup |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------- |
+| Workbench, baseline, saved recipes, projects, batches and observations, costs, preferences  | Local storage; shared by tabs on the same origin             | Yes                 |
+| Page and library/notebook project or notebook study scope                                   | URL query; survives reload, bookmarks and new-tab navigation | No                  |
+| Searches, filters, selections, oil comparisons, editor tabs and chart settings              | Session storage; per tab and site path, survives reload      | No                  |
+| Learning practice settings and practice baseline                                            | Session storage; per tab and site path, survives reload      | No                  |
+| Planner design, source recipe snapshot, notes and destination                               | Session storage; per tab and site path, survives reload      | No                  |
+| Drying and quality reading drafts, study mass drafts, date drafts and successful batch fits | Session storage; per tab and site path, survives reload      | No                  |
 
 Duplicating a tab can copy its initial session settings; subsequent changes are
 independent. Closing a tab normally ends its session, though browser session
@@ -126,15 +125,23 @@ independent snapshot and opens that new record. **Open saved batches** in the
 planner opens the first surviving run with the study and project filters applied.
 Both actions clear notebook search so older search terms cannot hide the saved
 records. These handoffs also work in memory when session storage is unavailable.
+**Date made** is an optional calendar date for mixing (day 0), stored
+separately from the day the record or plan was saved. It travels in workspace
+backups. Adding, correcting or removing that date leaves the recorded
+measurement ages and recipe snapshot intact. Older batches keep their notes
+and can be dated when the mixing date is known.
 With a study selected, expand **Study mass readings** to view saved masses and
 enter missing masses for a common day since mixing. The table includes all
 surviving runs in the study, including any moved to a different project. A save
 adds the entered readings together to the notebook. Use the individual batch
 to add notes, correct earlier readings or add same-day replicates.
-Drying drafts and fits stay in the same tab when switching batches or reloading.
+Notebook drafts and drying fits stay in the same tab when switching batches
+or reloading, when session storage is available.
 A fit is shown while its day and mass inputs match the saved readings. A change
 to those inputs prompts a refit. Replacing the workspace from a backup clears
-these drafts and fits. Use **Edit** to correct a saved reading.
+these drafts and fits. Use **Edit** to correct a saved reading. If a reading
+changed since you opened a correction, reopen the current reading before
+applying the correction.
 
 Loading a recipe replaces the full workbench formulation, including optional
 original temperature entries; it does not merge metadata from the previous
@@ -146,9 +153,11 @@ batch deletion cannot be undone in the app. Observation removal asks for confirm
 and its note or test conditions. Quality-entry failures appear beside the form
 and retain its inputs for correction. Both observation editors support Enter
 from single-line inputs and an explicit add button; Enter in method/conditions
-textareas keeps its normal newline behavior. After an accepted update, temporary
-feedback identifies the added reading. This feedback confirms the session update;
-the workspace save/error status still determines persistence.
+textareas keeps its normal newline behavior. Explicit notebook saves check
+browser storage before reporting success. When a write fails, retry from the
+retained draft after fixing the cause. If another tab changed the workspace,
+export any unsaved session records before reloading. An unreadable workspace
+still opens a recovery session and can collect records for export.
 
 Limits are 100 projects, 200 saved recipes, 100 batches, and 500 drying plus 500
 quality observations per batch. IDs must be unique within their collections,

@@ -57,7 +57,7 @@ export function savePreparedWorkspace(
   const key = workspaceKey();
   if (localStorage.getItem(key) !== expectedRaw)
     throw new StorageConflictError();
-  localStorage.setItem(key, text);
+  if (text !== expectedRaw) localStorage.setItem(key, text);
   return text;
 }
 export function parseBackup(text: string) {
