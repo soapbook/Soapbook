@@ -749,7 +749,7 @@ function BatchRecord({
             <p>
               RMSE {fmt(fit.rmse, 2)} g · {fit.n} observations ·{" "}
               {fit.boundary
-                ? "Fit reaches a search boundary; revise assumptions."
+                ? "Fit is at or near a search boundary. Check the assumptions."
                 : "Fit describes these observations; it is not independent validation."}
             </p>
             <button
@@ -758,7 +758,7 @@ function BatchRecord({
                 onLoad(
                   {
                     ...exp.recipe,
-                    halfLife: Number(fit.halfLife.toFixed(3)),
+                    halfLife: fit.halfLife,
                   },
                   `Batch snapshot with a fitted drying half-life of ${fmt(fit.halfLife, 2)} days · floor stays at ${exp.recipe.waterFloor}%`,
                 )

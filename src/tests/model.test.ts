@@ -288,6 +288,50 @@ describe("scenario behavior", () => {
       ),
     ).toThrow("whole-batch");
   });
+  it("fits inventory readings even when the summed components round below the water floor", () => {
+    for (const oil of oils) {
+      const r = recipe({
+        oils: [{ id: oil.id, grams: 1000, sap: null }],
+        waterFloor: 0,
+        halfLife: 0.5,
+      });
+      const c = calculate(r);
+      const rows = [1, 3, 7, 180].map((day) => ({
+        id: String(day),
+        day,
+        mass: inventory(c, day * 24).mass,
+        note: "",
+      }));
+      expect(fitDrying(r, rows).halfLife, oil.id).toBe(0.5);
+      rows[3].mass -= 0.000001;
+      expect(() => fitDrying(r, rows), oil.id).toThrow(
+        "whole-batch mass range",
+      );
+    }
+  });
+  it.each([
+    [0.09, 2.16, 2.09],
+    [0.15, 3.6, 2.15],
+    [0.01, 0.24, 2.01],
+  ])(
+    "accepts day %s at unmolding and an exact two-day span",
+    (first, unmoldHours, last) => {
+      const r = recipe({ unmoldHours });
+      const c = calculate(r);
+      const rows = [first, 1, last].map((day) => ({
+        id: String(day),
+        day,
+        mass: inventory(c, day * 24).mass,
+        note: "",
+      }));
+      expect(fitDrying(r, rows).n).toBe(3);
+      expect(() =>
+        fitDrying(r, [{ ...rows[0], day: first - 1e-6 }, ...rows.slice(1)]),
+      ).toThrow("distinct times");
+      rows[2].day -= 1e-6;
+      expect(() => fitDrying(r, rows)).toThrow("span at least two days");
+    },
+  );
   it("does not fit a half-life when modeled water is below mass precision", () => {
     const r = recipe({
       lyeMode: "manual",
@@ -343,7 +387,7 @@ describe("data contracts", () => {
   it("exports consistent columns and identifies hypothetical output", () => {
     const lines = exportCSV(calculate(recipe())).split("\n");
     expect(lines).toHaveLength(114);
-    for (const line of lines) expect(line.split(",")).toHaveLength(16);
+    for (const line of lines) expect(line.split(",")).toHaveLength(21);
     expect(lines[0].split(",")).toContain("modeled_unreacted_NaOH_g");
     expect(lines[0].split(",")).not.toContain("free_NaOH_g");
     expect(lines[1]).toContain("true");
@@ -352,6 +396,50 @@ describe("data contracts", () => {
         (component) => component.name,
       ),
     ).toContain("Modeled unreacted NaOH");
+  });
+  it("exports a complete retained inventory and temperature for each scenario", () => {
+    const current = calculate(
+      recipe({
+        name: "Current",
+        citric: 4,
+        sodiumCitrate: 5,
+        lactate: 10,
+        salt: 8,
+        sorbitol: 6,
+        sorbitolConcentration: 70,
+        purity: 93,
+        temperatureK: 321,
+      }),
+    );
+    const baseline = calculate(recipe({ name: "Baseline", purity: 100 }));
+    const [header, ...rows] = exportCSV(current, "curing", baseline).split(
+      "\n",
+    );
+    const columns = header.split(",");
+    for (const row of rows) {
+      const fields = row.split(",");
+      const number = (name: string) => Number(fields[columns.indexOf(name)]);
+      const c =
+        fields[columns.indexOf("scenario")] === "current" ? current : baseline;
+      const sum = [
+        "soap_g",
+        "water_g",
+        "glycerol_g",
+        "sorbitol_g",
+        "residual_oil_equivalents_g",
+        "modeled_unreacted_NaOH_g",
+        "sodium_citrate_g",
+        "retained_additives_g",
+        "reagent_impurities_g",
+      ].reduce((n, key) => n + number(key), 0);
+      expect(sum).toBeCloseTo(number("batch_mass_g"), 9);
+      expect(number("sodium_citrate_g")).toBe(c.citrate);
+      expect(number("retained_additives_g")).toBe(c.additives);
+      expect(number("reagent_impurities_g")).toBe(c.impurities);
+      expect(number("initial_mass_g")).toBe(c.initialMass);
+      expect(sum + number("evaporated_water_g")).toBeCloseTo(c.initialMass, 9);
+      expect(number("temperature_K")).toBe(temperatureAt(c.r, number("hour")));
+    }
   });
   it("exports the displayed making time grid in explicit hours and days", () => {
     const c = calculate(recipe());

@@ -3,7 +3,9 @@
 This completes the catalog review begun with [eight appraisals](RESEARCH_LOG.md#findings-and-measurement-review--26-december-2026).
 Search Research by the identifiers below to see the individual methods, links
 and model implications. We revised 22 appraisals. Those entries and
-the first eight carry the new review date. We left the other 36 records unchanged.
+the first eight carry the new review date. We left the other 36 records unchanged
+in that pass. A [subsequent check](RESEARCH_LOG.md#evidence-and-measurement-follow-up--26-december-2026)
+revisited eight of those records that lacked individual review dates.
 
 We checked selected evidence for all 58 records, including standards scopes,
 abstracts and indexed text where that was the extent of access. The two

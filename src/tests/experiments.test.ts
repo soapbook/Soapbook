@@ -349,6 +349,34 @@ describe("controlled recipe experiments", () => {
     expect(csv).toContain(`"${MODEL_VERSION}"`);
     expect(csv).toContain('""oils""');
   });
+  it("carries source applicability and the separate alkali and water bases into exported plans", () => {
+    const d = design({
+      factor: "temperature",
+      levels: [303.15, 313.15],
+      blocks: 1,
+    });
+    const runs = makePlan(
+      { ...defaultRecipe, purity: 85, citric: 5, lactate: 12 },
+      d,
+    );
+    const c = calculate(runs[0].recipe);
+    const notes = planExperiments(runs, d, "Heat", "")[0].notes;
+    const [header, row] = planCSV(runs, d).split("\r\n");
+    for (const record of [notes, row]) {
+      expect(record).toContain("hussaini2026 (Do not transfer, checked");
+      expect(record).toContain("apparent activation energies");
+    }
+    expect(header).toContain(
+      '"active_NaOH_g","acid_NaOH_demand_g","NaOH_available_for_oils_g","total_water_g"',
+    );
+    expect(
+      row.endsWith(
+        [c.activeLye, c.acidDemand, c.available, c.totalWater]
+          .map((n) => `"${n}"`)
+          .join(","),
+      ),
+    ).toBe(true);
+  });
   it("preserves plan context and escapes spreadsheet formulas and CSV text", () => {
     const d = design({ blocks: 1 });
     const csv = planCSV(

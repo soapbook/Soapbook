@@ -134,13 +134,14 @@ energy. A user-entered start state is a simplifying boundary condition; a
 thermostat may start in either state and change its cycling as the pot warms.
 
 [Karunanithy and Shafer (2016)](https://www.sciencedirect.com/science/article/abs/pii/S1359431115011084)
-compared saucepans and electric-coil, gas and induction cooktops. Publisher
-abstract only was available; water-load times and efficiencies vary across
-pairings, but cannot be copied into a soap setup. [Cabeza-Gil et al.
+measured temperatures on the base and wall of seven pans across electric
+coil, gas and induction cooktops. The publisher abstract also describes a
+water-heating cost example. The pan temperature alone cannot establish the
+temperature of the contents. [Cabeza-Gil et al.
 (2020)](https://www.sciencedirect.com/science/article/pii/S1359431120332713)
-fit heat-transfer coefficients for a controlled induction pan and validated a
-numerical model against tests. Its pan/food/induction system differs from this
-user's electric element/steel pot/soap batch. Neither paper reports a usable
+used tests to estimate heat-transfer parameters and modeled a multilayer pan
+on two induction hobs. Their abstract and methods summary do not establish
+independent validation for a viscous soap batch. Neither paper supplies a
 soap-batch duty-cycle coefficient. [Stănescu et al.
 (2025)](https://www.mdpi.com/2076-3417/15/7/3821) used plain single-oil
 controls alongside olive/coconut laundry-soap formulations made by cold and

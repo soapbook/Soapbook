@@ -26,6 +26,15 @@ Baseline review: **28 September 2026**; targeted additions checked **7 and 8 Oct
 
 [Crossref guidance on DOI links](https://www.crossref.org/documentation/reference-linking/)
 
+## Appraisal dates and study plans — 26 December 2026
+
+The follow-up on eight previously undated appraisals adds original summaries,
+bibliographic links and distinctions between measurements. The research
+export includes Soapbook's experiment guidance. New study plans identify
+the source records and their model use. Neither export contains source text,
+data tables, figures or standards procedures. Individual reuse decisions and
+their dates are unchanged by this follow-up.
+
 ## Catalog follow-up — 26 December 2026
 
 Four article-specific reuse records changed in the second pass.

@@ -247,6 +247,21 @@ export function makePlan(source: Recipe, d: Design): PlannedRun[] {
   }
   return runs;
 }
+
+function planEvidence(factor: Factor) {
+  const guidance = factorEvidence[factor];
+  const sources = guidance.sources.map((id) =>
+    research.find((s) => s.id === id)!,
+  );
+  return {
+    ...guidance,
+    links: sources.map((s) => s.url).join(" "),
+    scope: sources
+      .map((s) => `${s.id} (${s.status}, checked ${s.reviewed})`)
+      .join(" · "),
+  };
+}
+
 export function planExperiments(
   runs: PlannedRun[],
   d: Design,
@@ -256,6 +271,7 @@ export function planExperiments(
 ): Experiment[] {
   const studyId = crypto.randomUUID(),
     created = new Date().toISOString();
+  const evidence = planEvidence(d.factor);
   const levelLabel = (run: PlannedRun) =>
     d.factor === "temperature"
       ? formatTemperature(
@@ -293,7 +309,7 @@ export function planExperiments(
           ? `Substitution: ${d.donor} → ${d.recipient}; ${run.level}% of total oil mass.`
           : `${factors[d.factor].label}: ${levelLabel(run)}.`,
         "Record actual masses, oil/alkali lots, mixing, temperature history, humidity, airflow, geometry, and unmolding time. Keep wash-test water hardness and method constant. Different bars from this batch are subsamples, not independent batches.",
-        `Evidence-informed controls: ${factorEvidence[d.factor].controls}\nSuggested observations: ${factorEvidence[d.factor].measurements}\nSources: ${factorEvidence[d.factor].sources.map((id) => research.find((s) => s.id === id)!.url).join(" ")}`,
+        `${evidence.rationale}\nEvidence-informed controls: ${evidence.controls}\nSuggested observations: ${evidence.measurements}\nModel use: ${evidence.scope}\nSources: ${evidence.links}`,
         notes,
       ].join("\n\n"),
       measurements: [],
@@ -307,6 +323,7 @@ export function planCSV(
   studyName = "",
   notes = "",
 ) {
+  const evidence = planEvidence(d.factor);
   return [
     [
       "model_version",
@@ -327,6 +344,12 @@ export function planCSV(
       "suggested_controls",
       "suggested_observations",
       "research_sources",
+      "study_rationale",
+      "source_model_use",
+      "active_NaOH_g",
+      "acid_NaOH_demand_g",
+      "NaOH_available_for_oils_g",
+      "total_water_g",
     ],
     ...runs.map((run) => {
       const c = calculate(run.recipe);
@@ -346,11 +369,15 @@ export function planCSV(
         notes,
         d.factor === "replacement" ? d.donor : "",
         d.factor === "replacement" ? d.recipient : "",
-        factorEvidence[d.factor].controls,
-        factorEvidence[d.factor].measurements,
-        factorEvidence[d.factor].sources
-          .map((id) => research.find((s) => s.id === id)!.url)
-          .join(" "),
+        evidence.controls,
+        evidence.measurements,
+        evidence.links,
+        evidence.rationale,
+        evidence.scope,
+        c.activeLye,
+        c.acidDemand,
+        c.available,
+        c.totalWater,
       ];
     }),
   ]

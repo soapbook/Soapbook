@@ -474,8 +474,9 @@ export default function Planner({
             </dl>
             <EvidenceLinks ids={factorEvidence[d.factor].sources} />
             <p className="caption">
-              These controls and source links are included in saved plans and
-              CSV exports.
+              Saved plans and CSV exports include the rationale, controls,
+              source links and each source’s model use. “Do not transfer” marks
+              results that cannot supply model inputs.
             </p>
           </details>
           <section className="panel sheet">

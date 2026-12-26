@@ -105,6 +105,22 @@ describe("measured study comparisons", () => {
     expect(() => compareStudy(runs, 7, 7)).toThrow("earlier");
     expect(() => compareStudy(runs, 0, 7)).toThrow("earlier");
   });
+  it("accepts incomplete blocks but never counts conflicting assignments as independent runs", () => {
+    expect(compareStudy([runs[0], runs[3]], 7.125, 0)?.included).toBe(2);
+    const other = run(2, 3, [
+      [0, 100],
+      [7.125, 90],
+    ]);
+    for (const patch of [{ seed: 11 }, { order: 1 }, { level: 7 }]) {
+      expect(
+        compareStudy(
+          [runs[0], { ...other, design: { ...other.design!, ...patch } }],
+          7.125,
+          0,
+        ),
+      ).toBeNull();
+    }
+  });
 
   it("exports run and block identifiers, counts, blanks, literal names and signed numbers", () => {
     const named = {

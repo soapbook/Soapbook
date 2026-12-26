@@ -251,8 +251,9 @@ export default function StudyComparison({
   if (!data)
     return (
       <p className="note">
-        These runs have different factors or units. Review them individually
-        before comparing.
+        These runs have conflicting study settings or repeated assignments.
+        Check the factor, unit and seed, then check for duplicate run numbers or
+        repeated levels within a block. Individual records remain available.
       </p>
     );
   return (

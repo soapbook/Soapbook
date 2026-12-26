@@ -235,8 +235,10 @@ export default function ManualPage({
           <p>
             The CSV button beside the timeline exports the selected Making or
             Curing grid. When comparing, it includes both recipes with names,
-            current/baseline labels and elapsed hours and days. These are
-            scenario inventories, not recorded measurements.
+            current/baseline labels, elapsed hours and days, and modeled
+            temperature in kelvin. The nine retained components sum to batch
+            mass. Add evaporated water to check the initial mass. These are
+            scenario inventories.
           </p>
           <EvidenceLinks ids={["antonic2021", "codex211", "stanescu2025"]} />
           <OpenPage page="recipes" onNavigate={onNavigate}>
@@ -317,7 +319,9 @@ export default function ManualPage({
               For physical or chemical tests, record sample ID, day, method and
               conditions. Keep force at fixed penetration separate from
               indentation depth under fixed load. State wash-water hardness for
-              foam or dissolution comparisons.
+              foam or dissolution comparisons. Switching tests keeps a separate
+              draft for each measurement type. Enter each result explicitly,
+              including a measured zero.
             </li>
           </ol>
           <h3>Compare runs in a study</h3>
@@ -355,10 +359,10 @@ export default function ManualPage({
           </p>
           <p>
             Free caustic alkali, total alkali, pH and total fatty matter are
-            different endpoints. ISO 456&apos;s public preview also warns that
-            sample preparation can affect a free-caustic result. Use an
-            applicable complete laboratory method and record its reporting
-            basis; the app does not assign a pass/fail threshold.
+            different endpoints. The ISO 456 scope describes a method that
+            reports free KOH. Keep KOH results in batch notes. The two
+            free-alkali fields record % NaOH and % Na₂O equivalent separately.
+            Use the basis reported by the laboratory.
           </p>
           <h3>Conditioning and mechanical tests</h3>
           <p>
@@ -520,12 +524,13 @@ export default function ManualPage({
           </SectionTitle>
           <p>
             Search across citations and appraisals with an author, DOI, year or
-            finding; separate words can match different fields. Narrow by topic,
-            study set or model use, then sort by year or title. Study sets
-            connect sources to specific research decisions. On small screens,
-            More filters opens study set, model use and sorting. Browsing
-            settings stay in this tab after reload; Clear filters keeps your
-            chosen sort order.
+            finding. Separate words can match different fields. Paste a source
+            ID from a plan to select its exact record. Narrow by topic, study
+            set or model use, then sort by year or title. Study sets connect
+            sources to specific research decisions. On small screens, More
+            filters opens study set, model use and sorting. Browsing settings
+            stay in this tab after reload; Clear filters keeps your chosen sort
+            order.
           </p>
           <p>
             Skim the reported finding and actual access scope on each card, then

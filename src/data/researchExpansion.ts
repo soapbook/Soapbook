@@ -112,6 +112,7 @@ export const researchExpansion: Source[] = [
   },
   {
     id: "karunanithy2016",
+    reviewed: "2026-12-26",
     year: 2016,
     title:
       "Heat transfer characteristics and cooking efficiency of different sauce pans on various cooktops",
@@ -123,17 +124,18 @@ export const researchExpansion: Source[] = [
     type: "Original study",
     access: "Publisher abstract and metadata reviewed; full article restricted",
     methods:
-      "Compared saucepans on electric-coil, natural-gas and induction cooktops using water-heating tests.",
+      "Seven pans were tested on electric coil, gas and induction cooktops. The authors tracked pan temperatures at the base and wall. Their energy-cost example concerns heating a liter of water.",
     finding:
-      "Heating and cooling time and measured efficiency differed across cooktop and saucepan combinations.",
+      "The authors report that heating time, cooling time and cooking efficiency depend on the pan, the cooktop and their interaction.",
     limitations:
-      "Abstract-level appraisal; reported efficiencies are for water and selected pans, not soap in a steel pot. Utility prices are historical and location-specific.",
+      "The time to reach a pan-base temperature cannot be read as the time for the contents to reach that temperature. The utility charges are historical and location-specific.",
     implication:
       "Log pot and burner geometry and measured input alongside batch temperature; do not transfer a published efficiency into the cost worksheet.",
     status: "Context only",
   },
   {
     id: "cabezagil2020",
+    reviewed: "2026-12-26",
     year: 2020,
     title:
       "Thermal analysis of a cooking pan with a power control induction system",
@@ -146,11 +148,11 @@ export const researchExpansion: Source[] = [
     access:
       "Publisher abstract, methods summary and metadata reviewed; full article restricted",
     methods:
-      "Measured a controlled induction pan system, fitted heat-transfer coefficients, and checked a finite-element pan model against experiments.",
+      "The authors modeled a multilayer pan on two induction hobs. Tests informed heat-transfer parameters and characterized heat transfer to food. Simulations varied the size and position of the load.",
     finding:
-      "Pan temperature distribution and response depend on applied power and the coupled pan/load heat-transfer path.",
+      "Under the modeled conditions the authors found that the power distribution and load placement mattered for temperature uniformity across the pan surface.",
     limitations:
-      "An induction frying pan with food is unlike a resistance burner and viscous soap batch. The abstract provides no cycle period or transferable soap-temperature parameter.",
+      "An induction frying pan with food is unlike a resistance burner and viscous soap batch. The abstract supplies no independent validation for a soap batch, cycle period or transferable temperature parameter.",
     implication:
       "Represent an on/off input schedule without deriving soap temperature or reaction speed. Measure both power and batch temperature before fitting thermal response.",
     status: "Context only",
@@ -203,6 +205,7 @@ export const researchExpansion: Source[] = [
   },
   {
     id: "doe2023induction",
+    reviewed: "2026-12-26",
     year: 2023,
     title: "Making the Switch to Induction Stoves or Cooktops",
     authors: "U.S. Department of Energy",
@@ -210,12 +213,13 @@ export const researchExpansion: Source[] = [
     url: "https://www.energy.gov/articles/making-switch-induction-stoves-or-cooktops",
     topic: "Heating & costs",
     type: "Technical guidance",
-    access: "Agency page inspected",
+    access:
+      "DOE consumer guidance on how induction heats cookware and how to check compatibility reviewed.",
     methods: "Consumer technology overview, not a soap experiment.",
     finding:
       "Induction compatibility depends on a suitable magnetic, flat cookware base.",
     limitations:
-      "General comparisons do not describe this user's steel pot or recipe.",
+      "A compatible base does not determine the energy drawn or the heat delivered to a particular batch.",
     implication:
       "Record vessel construction and check the actual base before treating induction as a usable alternative.",
     status: "Context only",
@@ -243,6 +247,7 @@ export const researchExpansion: Source[] = [
   },
   {
     id: "mijaljica2022",
+    reviewed: "2026-12-26",
     year: 2022,
     title: "Skin Cleansing without or with Compromise: Soaps and Syndets",
     authors: "Dalibor Mijaljica, Fabrizio Spada & Ian P. Harrison",
@@ -255,7 +260,7 @@ export const researchExpansion: Source[] = [
       "PMC full-text chemistry sections and license inspected; not every cited experiment reappraised",
     methods: "Narrative synthesis of cleanser chemistry and skin literature.",
     finding:
-      "Distinguishes fatty-acid soaps from non-soap surfactant formulations.",
+      "The review distinguishes fatty-acid salts from syndet formulations, which can contain blends of synthetic surfactants. An ingredient name alone does not describe the complete cleanser.",
     limitations:
       "Authors are affiliated with a cleanser manufacturer. Review-level statements do not predict the performance of our recipes.",
     implication:
@@ -426,6 +431,12 @@ export const researchExpansion: Source[] = [
     publication: "Antioxidants · 8(11), 536",
     doi: "10.3390/antiox8110536",
     url: "https://www.mdpi.com/2076-3921/8/11/536",
+    related: [
+      {
+        label: "PubMed Central · earlier citation",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6929008/",
+      },
+    ],
     reviewed: "2026-12-26",
     topic: "Stability",
     type: "Original study",
@@ -443,6 +454,7 @@ export const researchExpansion: Source[] = [
   },
   {
     id: "king2011",
+    reviewed: "2026-12-26",
     year: 2011,
     title:
       "Using Molecular Dynamics to Study Liquid Phase Behavior: Simulations of the Ternary Sodium Laurate/Sodium Oleate/Water System",
@@ -451,14 +463,20 @@ export const researchExpansion: Source[] = [
     publication: "Langmuir · 27(18), 11381–11393",
     doi: "10.1021/la2022903",
     url: "https://doi.org/10.1021/la2022903",
+    related: [
+      {
+        label: "PubMed · author abstract",
+        url: "https://pubmed.ncbi.nlm.nih.gov/21838286/",
+      },
+    ],
     topic: "Modeling",
     type: "Original simulation study",
     access:
       "Author abstract in PubMed and DOI metadata reviewed; full paper not appraised",
     methods:
-      "GROMOS 53A6 simulations of a three-component liquid system compared with experimental phase behavior.",
+      "The authors compared 33 molecular dynamics simulations of sodium laurate, sodium oleate and water with experimental liquid phase behavior. The reported 4.4 microseconds is the combined simulation time.",
     finding:
-      "Reproduced micellar, hexagonal and lamellar regions for the investigated system.",
+      "The model reproduced micellar, hexagonal and lamellar phases in the investigated system.",
     limitations:
       "Nonreactive liquid-phase simulation does not model triglyceride hydrolysis, evaporation or a multicomponent solid bar. Its time scale cannot be mapped directly onto weeks of curing.",
     implication:
@@ -467,6 +485,7 @@ export const researchExpansion: Source[] = [
   },
   {
     id: "lin2005",
+    reviewed: "2026-12-26",
     year: 2005,
     title: "Solubility of sodium soaps in aqueous salt solutions",
     authors: "Bin Lin, Alon V. McCormick, H. Ted Davis & Reinhard Strey",
@@ -480,11 +499,11 @@ export const researchExpansion: Source[] = [
     methods:
       "Visual phase-boundary measurements of dilute sodium-soap/salt/water systems, primarily sodium myristate.",
     finding:
-      "Electrolyte identity changed solubility; NaCl showed salting-out behavior in the investigated systems.",
+      "NaCl reduced soap solubility in these tests. The authors observed the opposite effect for several organic salts. The direction depends on the electrolyte.",
     limitations:
       "Dilute single-soap solutions are not concentrated curing bars. Salt type, composition and temperature matter; neither a bar-hardness coefficient nor a NaCl-to-lactate substitution rule follows.",
     implication:
-      "Add a salt-dose experiment with fixed oil, water and test conditions. The calculator retains salt mass but does not yet predict precipitation, foam or hardness changes.",
+      "Use a zero-dose control and fix oil, water and wash conditions. The calculator retains the salt mass without predicting precipitation, foam or hardness changes.",
     status: "Context only",
   },
   {
@@ -512,6 +531,7 @@ export const researchExpansion: Source[] = [
   },
   {
     id: "demul2000",
+    reviewed: "2026-12-26",
     year: 2000,
     title:
       "Solution Phase Behavior and Solid Phase Structure of Long-Chain Sodium Soap Mixtures",
@@ -524,9 +544,9 @@ export const researchExpansion: Source[] = [
     type: "Original study",
     access: "Publisher abstract reviewed; full paper not appraised",
     methods:
-      "Long-chain sodium-soap mixtures examined with solubility measurements, X-ray scattering, FTIR and DSC.",
+      "The authors measured solubility boundaries at low soap fractions and used scattering, spectroscopy and calorimetry to examine the solid phases of sodium stearate, arachidate and behenate mixtures.",
     finding:
-      "Mixture phase behavior was nonlinear; crystal water content increased with environmental humidity rather than a fixed hydrate stoichiometry.",
+      "The authors found a mixed crystalline phase over much of the composition range and greater disorder near equal proportions. Crystal water content increased continuously with humidity.",
     limitations:
       "Selected C18–C22 salts omit glycerol, residual oils and the broader composition of artisan bars. No transferable sorption curve or drying coefficient was extracted.",
     implication:

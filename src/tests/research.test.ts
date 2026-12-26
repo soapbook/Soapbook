@@ -153,6 +153,9 @@ describe("measurement meaning and research provenance", () => {
     expect(new Set(dois).size).toBe(dois.length);
     for (const group of [...evidenceThemes, ...Object.values(factorEvidence)])
       for (const id of group.sources) expect(ids).toContain(id);
+    expect(new Set(evidenceThemes.flatMap((group) => group.sources))).toEqual(
+      new Set(ids),
+    );
     for (const s of research) {
       expect(new URL(s.url).protocol).toBe("https:");
       expect(s.access.length).toBeGreaterThan(10);
@@ -174,7 +177,7 @@ describe("measurement meaning and research provenance", () => {
         "status",
       ] as const)
         expect(s[field].trim().length, `${s.id}.${field}`).toBeGreaterThan(0);
-      if (s.reviewed) expect(s.reviewed).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(s.reviewed).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       for (const link of s.related ?? []) {
         expect(new URL(link.url).protocol).toBe("https:");
         expect(link.label.length).toBeGreaterThan(0);
@@ -187,10 +190,8 @@ describe("measurement meaning and research provenance", () => {
     );
     expect(researchReviewDates).toContain("2026-09-27");
     expect(researchReviewDates).toContain("2026-11-03");
-    for (const source of research) {
-      if (source.reviewed)
-        expect(researchReviewDates, source.id).toContain(source.reviewed);
-    }
+    for (const source of research)
+      expect(researchReviewDates, source.id).toContain(source.reviewed);
   });
   it("keeps the calibration candidate's units distinct from the recipe's active NaOH basis", () => {
     const source = research.find((s) => s.id === "jaravelez2025")!;

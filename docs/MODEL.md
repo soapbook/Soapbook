@@ -118,7 +118,27 @@ or reaction-enthalpy term has been inferred from cooking studies. See
 
 After unmolding, W = Wfloor + (W₀−Wfloor) × 2^(−days/halfLife). Before unmolding, W = W₀. Wfloor = W₀ × floorPercent/100, not a percent of finished-soap mass. All modeled mass loss is assigned to water; volatile-additive loss and hot-cook evaporation are not represented. Changing ambient temperature affects reaction exposure, not the drying coefficient; environment/geometry must be represented through a measured or chosen half-life and floor.
 
-The notebook requires at least three distinct whole-batch measurements at/after unmolding spanning at least two days. It searches 1,501 logarithmically spaced half-lives from 0.5–100 days minimizing squared mass residuals with a fixed floor and theoretical initial mass. It reports RMSE, n and boundary fits. Masses below dry mass plus floor or above initial mass (0.1% tolerance) are rejected. If modeled water loss is too small relative to batch mass to be represented numerically, fitting is rejected. A reading equal to dry mass plus floor is accepted; late scenario values can round to that floor in floating-point arithmetic. This is a descriptive one-parameter fit without parameter confidence intervals or held-out validation. It is sensitive to handling losses, incorrect starting water and floor selection. Applying a fit loads a new workbench scenario; it does not rewrite the original experiment's recipe snapshot.
+The notebook requires measurements at three or more distinct ages at or
+after unmolding, spanning at least two days. It checks those boundaries
+with a floating-point rounding allowance for fractional ages. The fit
+searches 1,501 logarithmically spaced half-lives from 0.5 to 100 days. It
+minimizes squared mass residuals at a fixed water floor and theoretical
+initial mass. Each eligible reading contributes one residual, including
+repeat weighings. The output reports RMSE, reading count and proximity to
+a search boundary.
+
+Readings above 100.1% of initial mass or below dry mass plus the water floor
+are rejected. At the lower boundary, the check allows roundoff of
+`16 × Number.EPSILON × initial mass` because summing retained components
+and subtracting water from the input total can round differently. This
+allowance is only for arithmetic. It does not estimate weighing uncertainty.
+The fit rejects a modeled water change too small to distinguish at the
+precision of the batch mass.
+
+The fitted half-life depends on handling losses, starting water and the
+chosen floor. It has no confidence interval or held-out validation. Applying
+it passes the unrounded estimate to the workbench and preserves the original
+batch snapshot.
 
 The notebook comparison plots whole-batch mass from the same inventory function
 as the workbench, using the saved recipe and, after fitting, a second scenario
@@ -143,9 +163,18 @@ water; citrate dihydrate adds crystal water. These editable trial levels are
 design inputs, not recommended doses. None adds an empirical performance or
 kinetic coefficient.
 
+Plan CSV distinguishes weighed NaOH reagent, active NaOH, acid demand and
+NaOH available to the oils. Added water refers to the lye solution. Total
+water includes the modeled carrier, hydrate and neutralization water. Use
+the recipe JSON for form, grade assumptions and purity. The study rationale
+and source applicability accompany the links in both CSV and saved notes.
+
 ### Comparing study measurements
 
 The notebook groups runs from a selected study by their planned factor level.
+The study ID, factor, unit and seed must agree. Each run number must be
+unique and a block may contain a level only once. Missing runs are allowed.
+Conflicting records remain individually accessible without a pooled result.
 For each batch and exact day since mixing, it takes the arithmetic mean of
 whole-batch masses recorded at that age. The single-day view uses this mass
 in grams. For two ages, each batch contributes
@@ -251,9 +280,12 @@ Timeline CSV uses the selected Making (0–72 hours, half-hour steps) or Curing
 (0–56 days, half-day steps) grid. Comparisons include separate current and
 baseline rows with recipe names, mode and explicit elapsed-hour/day columns.
 Inventories use each recipe's own mass and the same inventory function as the
-chart; `scenario_not_validated` remains true. User-entered recipe names are
-quoted and spreadsheet formula prefixes escaped. This reporting change adds no
-scientific parameters or measurement claims.
+chart. The nine component columns include sodium citrate, retained additives
+and reagent impurities. Their sum gives retained batch mass, which plus
+evaporated water recovers initial mass to floating-point precision. The
+temperature column is the prescribed scenario in kelvin.
+`scenario_not_validated` remains true. User-entered recipe names are quoted
+and spreadsheet formula prefixes escaped.
 
 Composition percentages use each recipe's own retained batch mass. The separate
 mass-accounting bars use retained plus evaporated water (the conserved initial

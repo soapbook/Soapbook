@@ -1,6 +1,38 @@
 import type { Experiment, Measurement, Recipe } from "./schema";
-import { measurementSchema } from "./schema";
+import { z } from "zod";
+import { measurementSchema, qualitySchema } from "./schema";
 import { calculate, inventory } from "./model";
+
+const testDraft = z.object({
+  day: z.number().nullable(),
+  value: z.number().nullable(),
+  sample: z.string().max(100),
+  method: z.string().max(2000),
+});
+const metric = qualitySchema.shape.metric;
+export const qualityDraft = testDraft.extend({
+  metric,
+  // Older session drafts contain only the selected test.
+  otherTests: z.partialRecord(metric, testDraft).optional(),
+});
+type QualityDraft = z.infer<typeof qualityDraft>;
+
+export function selectQualityTest(
+  draft: QualityDraft,
+  next: QualityDraft["metric"],
+): QualityDraft {
+  if (draft.metric === next) return draft;
+  const { metric: previous, otherTests, ...reading } = draft;
+  const saved = { ...otherTests, [previous]: reading };
+  const selected = saved[next] ?? {
+    day: reading.day,
+    sample: reading.sample,
+    value: null,
+    method: "",
+  };
+  delete saved[next];
+  return { ...selected, metric: next, otherTests: saved };
+}
 
 export function browseBatches(
   experiments: Experiment[],

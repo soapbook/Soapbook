@@ -20,7 +20,7 @@ export type Source = {
   topic: string;
   type: string;
   access: string;
-  reviewed?: string;
+  reviewed: string;
   related?: { label: string; url: string; doi?: string }[];
   finding: string;
   methods: string;
@@ -293,6 +293,12 @@ export const research: Source[] = [
     publication: "Molecules · 23(9), 2356",
     doi: "10.3390/molecules23092356",
     url: "https://www.mdpi.com/1420-3049/23/9/2356",
+    related: [
+      {
+        label: "PubMed Central · earlier citation",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6225244/",
+      },
+    ],
     reviewed: "2026-12-26",
     topic: "Additives",
     type: "Original study",
@@ -474,6 +480,7 @@ export const research: Source[] = [
   },
   {
     id: "iso685",
+    reviewed: "2026-12-26",
     year: 2020,
     title:
       "Analysis of soaps — Determination of total alkali content and total fatty matter content · ISO 685",
@@ -486,7 +493,7 @@ export const research: Source[] = [
     methods:
       "Defines total alkali and total fatty matter (TFM) measurements; scope includes liquid soaps but excludes compounded products.",
     finding:
-      "TFM and total alkali are distinct analytical quantities, with a defined scope of applicability.",
+      "ISO 685 covers simultaneous determination of total alkali and total fatty matter. Its public scope does not specify a measurement of free caustic alkali.",
     limitations:
       "The catalog is insufficient to reproduce a procedure. Applicability must be checked for additive-containing formulations.",
     implication:
@@ -495,7 +502,7 @@ export const research: Source[] = [
   },
 ];
 export const researchMethod =
-  "This is a targeted collection of soap studies, methods, specifications and handling references. The review dates include searches and individual appraisal checks. Each dated entry shows its latest appraisal check. Reuse checks are recorded separately. Calibration candidates require independent validation before use in the model.";
+  "This is a targeted collection of soap studies, methods, specifications and handling references. The review dates include searches and individual appraisal checks. Each entry shows its latest appraisal check. Reuse checks are recorded separately. Calibration candidates require independent validation before use in the model.";
 
 // Preserve past review rounds when a later appraisal replaces a source's date.
 const reviewRounds = [
@@ -512,8 +519,5 @@ const reviewRounds = [
   "2026-11-26",
 ];
 export const researchReviewDates = [
-  ...new Set([
-    ...reviewRounds,
-    ...research.flatMap((source) => (source.reviewed ? [source.reviewed] : [])),
-  ]),
+  ...new Set([...reviewRounds, ...research.map((source) => source.reviewed)]),
 ].sort();

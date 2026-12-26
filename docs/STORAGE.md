@@ -33,6 +33,12 @@ Export it from the original copy and import it into the new copy to move it.
 | Planner design, source recipe snapshot, notes and destination                               | Session storage; per tab and site path, survives reload      | No                  |
 | Drying and quality reading drafts, study mass drafts, date drafts and successful batch fits | Session storage; per tab and site path, survives reload      | No                  |
 
+Quality drafts are specific to the batch and measurement type. On first use
+a new type starts with the selected sample and day, an empty result and
+an empty method. Switching back restores that test's own draft, including
+any explicit zero. Saving clears the value for the next reading. Existing
+single-test drafts are retained under their selected type.
+
 Duplicating a tab can copy its initial session settings; subsequent changes are
 independent. Closing a tab normally ends its session, though browser session
 restore can retain it. With session storage unavailable, URL destinations still

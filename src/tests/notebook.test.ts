@@ -4,6 +4,8 @@ import {
   batchStudies,
   browseBatches,
   dryingComparison,
+  qualityDraft,
+  selectQualityTest,
 } from "../domain/notebook";
 import { calculate, inventory } from "../domain/model";
 import {
@@ -13,6 +15,33 @@ import {
 } from "../domain/schema";
 import type { Experiment } from "../domain/schema";
 import { parseBackup, serializeBackup } from "../domain/storage";
+
+it("keeps typed quality drafts with their method, sample, age and reporting basis", () => {
+  const original = qualityDraft.parse({
+    metric: "freeAlkali",
+    day: 14,
+    sample: "A",
+    value: 0,
+    method: "Lab A as NaOH",
+  });
+  const next = selectQualityTest(original, "freeAlkaliNa2O");
+  expect(next).toMatchObject({ day: 14, sample: "A", value: null, method: "" });
+  const edited = {
+    ...next,
+    day: 21,
+    sample: "B",
+    method: "Lab B as Na₂O",
+    value: 0.12,
+  };
+  const restored = qualityDraft.parse(JSON.parse(JSON.stringify(edited)));
+  const previous = selectQualityTest(restored, "freeAlkali");
+  expect(previous).toMatchObject(original);
+  expect(selectQualityTest(previous, "freeAlkaliNa2O")).toEqual(edited);
+  expect(selectQualityTest(previous, "ph")).toMatchObject({
+    value: null,
+    method: "",
+  });
+});
 
 describe("notebook drying comparison", () => {
   it("compares fractional-day readings with the same whole-batch inventory as the workbench", () => {

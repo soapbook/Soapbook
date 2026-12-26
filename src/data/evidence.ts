@@ -12,6 +12,65 @@ export const evidenceThemes = [
     sources: ["karunanithy2016", "cabezagil2020", "frontier2020"],
   },
   {
+    id: "oil-references",
+    title: "Oil identity and SAP ranges",
+    decision:
+      "The calculation uses the oil grade and its SAP range in mg KOH per gram of oil. A category midpoint cannot establish the SAP of a particular lot.",
+    action:
+      "Match the oil, refining history and grade to the source. Keep measured lot values with the recipe and check the endpoint range at the same weighed alkali.",
+    sources: [
+      "codex210",
+      "codex210-2015",
+      "codex33",
+      "codex211",
+      "codexshea",
+      "jecfacastor",
+      "heesscocoa2026",
+      "hallstarmango",
+      "vera2025",
+      "glevitzky2026",
+    ],
+  },
+  {
+    id: "energy-inputs",
+    title: "Equipment and purchased energy",
+    decision:
+      "Meter readings, appliance ratings and regional electricity rates describe different parts of a cost estimate.",
+    action:
+      "Check cookware compatibility and record the appliance, energy unit and metered input. Use a local price for the billing period when available.",
+    sources: ["doe2023induction", "eiaretail2026", "eiaunits", "frontier2020"],
+  },
+  {
+    id: "recipe-materials",
+    title: "Reagent handling and additive grades",
+    decision:
+      "Ingredient names and supplier examples identify materials. They cannot establish an appropriate dose or the safety of a finished bar.",
+    action:
+      "Read the NaOH safety data sheet before handling it. Check each additive’s grade, water content and dose basis. Compare powders separately from gels and solutions.",
+    sources: [
+      "nioshnaoh",
+      "fdaoatidentity",
+      "circlays2023",
+      "jblsoap2021",
+      "andualem2026",
+    ],
+  },
+  {
+    id: "cleanser-comparisons",
+    title: "Comparing cleanser formulations",
+    decision:
+      "Sodium soap, potassium soap and blends with synthetic surfactants differ in composition. Total fatty matter alone cannot establish equivalent performance.",
+    action:
+      "Identify the alkali and surfactants in each formula. Compare measured performance under matched wash conditions. Use the calculator only for the supported NaOH formulations.",
+    sources: [
+      "mijaljica2022",
+      "scigrade",
+      "veloso2026",
+      "dastidar2023",
+      "iso685",
+    ],
+  },
+  {
     id: "plain-controls",
     title: "Matched controls and completion claims",
     decision:
@@ -35,6 +94,7 @@ export const evidenceThemes = [
       "demul2000",
       "zayed2024",
       "cardenas2024",
+      "imani2025",
     ],
   },
   {
@@ -52,7 +112,7 @@ export const evidenceThemes = [
     decision:
       "A NaOH concentration in grams per 100 mL of solution cannot be entered directly as Soapbook’s percentage by mass. A pH reading cannot quantify free caustic alkali.",
     action:
-      "Record free caustic alkali method and NaOH/Na₂O reporting basis; distinguish penetration force from indentation depth and analytical drying loss from batch evaporation.",
+      "Record the free caustic alkali method and reporting basis. Keep KOH results in notes. Distinguish penetration force from indentation depth and analytical drying loss from batch evaporation.",
     sources: [
       "glevitzky2026",
       "antonic2021",

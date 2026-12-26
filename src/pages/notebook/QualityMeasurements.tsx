@@ -1,20 +1,12 @@
 import SectionTitle from "../../shared/SectionTitle";
 import { useState } from "react";
-import { z } from "zod";
+import { qualityDraft, selectQualityTest } from "../../domain/notebook";
 import { Plus, Trash2 } from "lucide-react";
 import { qualityMetrics, qualitySchema } from "../../domain/schema";
 import type { QualityObservation } from "../../domain/schema";
 import { Field, Note } from "../../shared/ui";
 import Select from "../../shared/Select";
 import useTabState from "../../shared/useTabState";
-
-const qualityDraft = z.object({
-  metric: qualitySchema.shape.metric,
-  day: z.number().nullable(),
-  value: z.number().nullable(),
-  sample: z.string().max(100),
-  method: z.string().max(2000),
-});
 
 export default function QualityMeasurements({
   tabGroup,
@@ -27,7 +19,7 @@ export default function QualityMeasurements({
 }) {
   const [draft, setDraft] = useTabState(
     `${tabGroup}.quality`,
-    { metric: "penetration", day: 28, value: 0, sample: "", method: "" },
+    { metric: "penetration", day: 28, value: null, sample: "", method: "" },
     qualityDraft,
   );
   const { metric, sample, method } = draft;
@@ -62,6 +54,7 @@ export default function QualityMeasurements({
       return;
     }
     if (commit([...observations, parsed.data].sort((a, b) => a.day - b.day))) {
+      updateDraft({ value: null });
       setSubmitted(false);
       setAdded(
         `Added day ${parsed.data.day} ${qualityMetrics[metric].label} observation for ${parsed.data.sample}: ${parsed.data.value} ${qualityMetrics[metric].unit}.`,
@@ -104,7 +97,14 @@ export default function QualityMeasurements({
             label="Measurement type"
             value={metric}
             onValueChange={(value) => {
-              updateDraft({ metric: value as QualityObservation["metric"] });
+              setDraft((current) =>
+                selectQualityTest(
+                  current,
+                  qualitySchema.shape.metric.parse(value),
+                ),
+              );
+              setSubmitted(false);
+              setAdded("");
               setError("");
             }}
           >
@@ -115,11 +115,18 @@ export default function QualityMeasurements({
             ))}
           </Select>
         </label>
+        {metric === "penetration" && (
+          <p className="caption">
+            Enter depth in mm under a fixed load. Record the probe, load and
+            dwell time. Keep impression diameters and hardness numbers in batch
+            notes.
+          </p>
+        )}
         {metric === "force" && (
           <p className="caption">
-            Enter N at a stated depth; record probe, speed and sample
-            temperature. Gram-force is different: 1 gf = 0.00980665 N. Keep
-            fixed-load indentation readings separate.
+            Enter newtons at a stated depth. Record probe, speed and sample
+            temperature. Verify any reading labeled g before converting it. Keep
+            peak force and penetration work in batch notes.
           </p>
         )}
         {metric === "dryingLoss" && (
@@ -131,8 +138,9 @@ export default function QualityMeasurements({
         )}
         {(metric === "freeAlkali" || metric === "freeAlkaliNa2O") && (
           <p className="caption">
-            Keep the lab’s basis: % NaOH or % Na₂O equivalent. They differ and
-            are stored without conversion. Neither is pH or total alkali.
+            Use the lab’s reporting basis. Soapbook stores % NaOH and % Na₂O
+            equivalent separately without conversion. Keep KOH results and total
+            alkali in batch notes. Record pH separately.
           </p>
         )}
         <div className="two-fields">

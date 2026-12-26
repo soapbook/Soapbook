@@ -31,16 +31,27 @@ export function compareStudy(
   if (fromDay !== null && fromDay >= day)
     throw new Error("Choose an earlier starting day.");
   const design = runs[0]?.design;
-  if (
-    !design ||
-    runs.some(
-      (run) =>
-        run.design?.studyId !== design.studyId ||
-        run.design.factor !== design.factor ||
-        run.design.unit !== design.unit,
+  if (!design) return null;
+  // Imported batches may have distinct record IDs but duplicate planned runs.
+  // Deletions can leave gaps, so check uniqueness without requiring full blocks.
+  const orders = new Set<number>();
+  const assignments = new Set<string>();
+  for (const run of runs) {
+    const d = run.design;
+    if (
+      !d ||
+      d.studyId !== design.studyId ||
+      d.factor !== design.factor ||
+      d.unit !== design.unit ||
+      d.seed !== design.seed ||
+      orders.has(d.order)
     )
-  )
-    return null;
+      return null;
+    const assignment = `${d.block}/${d.level}`;
+    if (assignments.has(assignment)) return null;
+    orders.add(d.order);
+    assignments.add(assignment);
+  }
 
   const rows = runs.map((run) => {
     const from = fromDay === null ? null : massAt(run, fromDay);

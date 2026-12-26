@@ -12,6 +12,45 @@ model implications are in `src/data/research.ts`,
 the application's Research library.
 Export the catalog from the app as JSON.
 
+## Evidence and measurement follow-up — 26 December 2026
+
+The review found eight entries without individual appraisal dates. We
+rechecked the following material and added dates to those entries only.
+The catalog now has 38 appraisals dated 26 December. Each of the 66 records
+belongs to at least one study set. Dates of publication and reuse checks
+remain separate.
+
+- The publisher abstract for [Karunanithy and Shafer](https://www.sciencedirect.com/science/article/pii/S1359431115011084)
+  distinguishes the seven pans' surface temperature measurements from a
+  water-heating cost example. The [Cabeza-Gil abstract and methods summary](https://www.sciencedirect.com/science/article/pii/S1359431120332713)
+  describe two induction hobs, pan modeling and food loads. Removed the
+  implication of independent validation. [DOE guidance](https://www.energy.gov/articles/making-switch-induction-stoves-or-cooktops)
+  supports checking the pan base for compatibility. None establishes the
+  temperature of a soap batch or calibrates electrical cycling.
+- The [Mijaljica review](https://pmc.ncbi.nlm.nih.gov/articles/PMC8954092/)
+  chemistry sections describe fatty-acid salts and syndet mixtures. We
+  checked the authors' affiliation and retained the limits on extrapolating
+  from a review to a particular formula.
+- The [King abstract](https://pubmed.ncbi.nlm.nih.gov/21838286/) reports
+  combined time over 33 liquid-system simulations. The [Lin abstract](https://www.sciencedirect.com/science/article/pii/S0021979705006089)
+  distinguishes the effects of different electrolytes in dilute soap.
+  The [de Mul abstract](https://doi.org/10.1021/la000467n) distinguishes
+  solution measurements from solid-phase structure and water uptake. These
+  results support separate records of composition, humidity and conditions.
+  We did not review the complete papers or infer a drying parameter.
+- The [ISO 685 scope](https://www.iso.org/standard/69675.html) includes
+  liquid soaps and excludes compounded products. Total alkali and total
+  fatty matter do not measure free caustic alkali. No full procedure was
+  accessed.
+
+Restored lookup by the earlier PubMed Central citations in saved records.
+Short citations now distinguish JECFA from Codex and identify the Codex
+standard. New plans record each source ID, model use and appraisal date.
+The [measurement checks](VALIDATION.md#evidence-and-measurement-follow-up--26-december-2026)
+cover exports, drying fits and keeping observations with their test methods.
+The [previous access limits](RESEARCH_REVIEW_2026-12-26.md#where-earlier-evidence-still-matters)
+still apply. We did not retry restricted source downloads.
+
 ## Catalog review completed — 26 December 2026
 
 The [remaining 58 sources](RESEARCH_REVIEW_2026-12-26.md) now have a record

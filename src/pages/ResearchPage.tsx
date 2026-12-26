@@ -28,7 +28,7 @@ import {
   researchReviewDates,
 } from "../data/research";
 import { researchExpansion } from "../data/researchExpansion";
-import { evidenceThemes } from "../data/evidence";
+import { evidenceThemes, factorEvidence } from "../data/evidence";
 import EvidenceLinks from "../shared/EvidenceLinks";
 import { External } from "../shared/ui";
 import { download } from "../domain/storage";
@@ -126,6 +126,7 @@ export default function Research() {
                   exportedAt: new Date().toISOString(),
                   method: researchMethod,
                   decisions: evidenceThemes,
+                  experimentGuidance: factorEvidence,
                   rightsReviewBaseline: rightsReviewed,
                   content:
                     "Citations, factual findings and original commentary; no paper full text or figures. Source rights do not license the app code.",
@@ -436,14 +437,10 @@ function ResearchResults({ results }: { results: typeof research }) {
                   <Eye size={15} aria-hidden="true" /> Access & review scope
                 </dt>
                 <dd>{s.access}</dd>
-                {s.reviewed && (
-                  <>
-                    <dt>Appraisal checked</dt>
-                    <dd>
-                      <time dateTime={s.reviewed}>{s.reviewed}</time>
-                    </dd>
-                  </>
-                )}
+                <dt>Appraisal checked</dt>
+                <dd>
+                  <time dateTime={s.reviewed}>{s.reviewed}</time>
+                </dd>
               </dl>
               <details>
                 <summary>Methods, limitations & interpretation</summary>

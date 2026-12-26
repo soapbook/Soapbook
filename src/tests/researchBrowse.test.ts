@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { browseResearch } from "../domain/researchBrowse";
+import { browseResearch, citationLabel } from "../domain/researchBrowse";
 import type { ResearchSort } from "../domain/researchBrowse";
 import { research } from "../data/research";
 import { evidenceThemes } from "../data/evidence";
@@ -56,7 +56,10 @@ describe("research browsing", () => {
   });
   it("finds the cited record from a pasted primary link, DOI link or exported ID", () => {
     for (const source of research) {
-      const queries = [source.id, source.url];
+      expect(browseResearch(research, { ...all, query: source.id })).toEqual([
+        source,
+      ]);
+      const queries = [source.url, citationLabel(source)];
       if (source.doi) queries.push(`https://doi.org/${source.doi}`);
       for (const query of queries) {
         expect(browseResearch(research, { ...all, query }), query).toContain(
@@ -64,6 +67,23 @@ describe("research browsing", () => {
         );
       }
     }
+  });
+  it("distinguishes agency labels and finds earlier links from saved plans", () => {
+    const find = (query: string) => browseResearch(research, { ...all, query });
+    expect(
+      find("https://pmc.ncbi.nlm.nih.gov/articles/PMC6929008/").map(
+        (s) => s.id,
+      ),
+    ).toEqual(["adigun2019"]);
+    expect(find("PMC6225244").map((s) => s.id)).toEqual(["vidal2018"]);
+    for (const s of research.filter((s) => s.id.startsWith("jecfa")))
+      expect(citationLabel(s)).toMatch(/^JECFA /);
+    expect(citationLabel(find("codex211")[0])).not.toEqual(
+      citationLabel(find("codex33")[0]),
+    );
+    expect(find("Codex CXS 210").map((s) => s.id)).toEqual(
+      expect.arrayContaining(["codex210", "codex210-2015"]),
+    );
   });
   it("finds an author without diacritics and keeps the correction with its article", () => {
     expect(
@@ -91,6 +111,7 @@ describe("research browsing", () => {
     expect(reviewed.map((s) => s.id)).toEqual([
       "lusiak2024",
       "ezaki1957",
+      "demul2000",
       "faruk2021",
     ]);
     expect(

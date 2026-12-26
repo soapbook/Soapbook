@@ -5,6 +5,39 @@ counts, palettes, formats and publication hashes are historical evidence, not
 instructions to reproduce the current setup. Use [AGENTS](../AGENTS.md) for check
 requirements and [STORAGE](STORAGE.md) for current record-handling rules.
 
+## Evidence and measurement follow-up — 26 December 2026
+
+- Reviewed the catalog and research changes through `0a7dd7b` along with
+  existing planner, measurement and inventory behavior. See the
+  [source checks](RESEARCH_LOG.md#evidence-and-measurement-follow-up--26-december-2026)
+  and [model](MODEL.md). No experimental calibration was performed.
+- Reproduced lower-bound rejection on 38 of 138 synthetic scenarios using
+  each reference oil at 1,000 g with water floors of 0%, 10% and 50%,
+  half-lives of 0.5 and 1 day, and readings at days 1, 3, 7 and 180.
+  All 138 now fit. Tests distinguish roundoff from a reading one microgram
+  below the floor and cover exact fractional-day boundaries.
+- Regression tests check the nine retained components and evaporated water
+  against initial mass for current and baseline timelines, including a
+  compensated acid and several additives. Tests also cover plan provenance,
+  quality drafts, conflicting run assignments, citation lookup and coverage
+  of the catalog by the study sets.
+- In isolated managed Chromium 160 contexts on loopback, checked the
+  production build at 1360 × 860 in light mode and 320 × 780 in dark mode.
+  Used the keyboard to open the eight revised appraisals, follow four new
+  study sets, check result focus and find earlier links and a specific
+  Codex edition. Verified 66 dated entries, 15 study sets and nine factors
+  in the JSON download. Checked the manual and all 113 rows of a curing CSV.
+- Saved a temperature study and checked its CSV and notes. A blank reading
+  was rejected. Separate NaOH and Na₂O drafts retained their sample, method
+  and values across switches and reload. Saved an explicit zero and a
+  nonzero result. Checked force and depth guidance and the narrow table.
+- In an isolated synthetic workspace, a duplicate run number prevented a
+  comparison and CSV export. A consistent study exported both runs. Fitted
+  a boundary case and applied an interior fit without rounding the estimate
+  or changing the saved snapshots. No page overflow, console errors or
+  page errors were observed. Other engines, physical devices and assistive
+  technology were not tested.
+
 ## Remaining research and source checks — 26 December 2026
 
 - Compared the [review record](RESEARCH_REVIEW_2026-12-26.md) with the catalog.

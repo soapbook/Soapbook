@@ -304,7 +304,11 @@ export function fitDrying(recipe: Recipe, measurements: Measurement[]) {
       "Add at least three whole-batch measurements to fit drying.",
     );
   const c = calculate(recipe),
-    points = measurements.filter((p) => p.day * 24 >= recipe.unmoldHours);
+    unmoldDay = recipe.unmoldHours / 24;
+  // Hours and fractional days can represent the same age one rounding step apart.
+  const points = measurements.filter(
+    (p) => p.day >= unmoldDay - Number.EPSILON * unmoldDay,
+  );
   if (c.totalWater <= 0)
     throw new Error("There is no modeled water to fit a drying rate.");
   if (points.length < 3 || new Set(points.map((p) => p.day)).size < 3)
@@ -315,17 +319,20 @@ export function fitDrying(recipe: Recipe, measurements: Measurement[]) {
     throw new Error(
       "Modeled water is too small relative to batch mass to fit a drying rate at numerical precision.",
     );
+  // Inventory sums nine retained components. Subtracting water from the
+  // independently summed input mass can put the same floor a few ulps higher.
+  const roundoff = 16 * Number.EPSILON * c.initialMass;
   if (
-    points.some((p) => p.mass < dry + floor || p.mass > c.initialMass * 1.001)
+    points.some(
+      (p) => p.mass < dry + floor - roundoff || p.mass > c.initialMass * 1.001,
+    )
   )
     throw new Error(
       "These masses fall outside the model’s whole-batch mass range. Use the whole batch, account for material losses, and check the water floor.",
     );
-  if (
-    Math.max(...points.map((p) => p.day)) -
-      Math.min(...points.map((p) => p.day)) <
-    2
-  )
+  const days = points.map((p) => p.day);
+  const last = Math.max(...days);
+  if (last - Math.min(...days) < 2 - Number.EPSILON * last)
     throw new Error("Measurements must span at least two days.");
   let best = 14,
     score = Infinity;
@@ -338,7 +345,7 @@ export function fitDrying(recipe: Recipe, measurements: Measurement[]) {
           dry +
             floor +
             (c.totalWater - floor) *
-              Math.exp((-Math.LN2 / half) * (p.day - recipe.unmoldHours / 24)) -
+              Math.exp((-Math.LN2 / half) * Math.max(0, p.day - unmoldDay)) -
             p.mass,
           2,
         ),
@@ -364,7 +371,7 @@ export function exportCSV(
   const scenarios = [{ role: "current", calculation: c }];
   if (baseline) scenarios.push({ role: "baseline", calculation: baseline });
   return [
-    "model_version,scenario,recipe_name,mode,hour,day,conversion_pct,soap_g,water_g,glycerol_g,sorbitol_g,residual_oil_equivalents_g,modeled_unreacted_NaOH_g,batch_mass_g,evaporated_water_g,scenario_not_validated",
+    "model_version,scenario,recipe_name,mode,hour,day,conversion_pct,soap_g,water_g,glycerol_g,sorbitol_g,residual_oil_equivalents_g,modeled_unreacted_NaOH_g,batch_mass_g,evaporated_water_g,scenario_not_validated,sodium_citrate_g,retained_additives_g,reagent_impurities_g,initial_mass_g,temperature_K",
     ...scenarios.flatMap(({ role, calculation }) =>
       timeline(calculation, mode).map((p) =>
         [
@@ -384,6 +391,11 @@ export function exportCSV(
           p.mass,
           p.evaporated,
           "true",
+          calculation.citrate,
+          calculation.additives,
+          calculation.impurities,
+          calculation.initialMass,
+          p.temperatureK,
         ].join(","),
       ),
     ),
