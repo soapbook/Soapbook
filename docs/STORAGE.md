@@ -159,6 +159,12 @@ retained draft after fixing the cause. If another tab changed the workspace,
 export any unsaved session records before reloading. An unreadable workspace
 still opens a recovery session and can collect records for export.
 
+Library and project actions also check browser storage before applying a save,
+rename, assignment or deletion. **Save current & load** keeps the current
+workbench and the load dialog open if saving the previous recipe fails. Notes
+autosave and remain in the session if storage rejects a write. Export a backup
+to keep session records, including edits made during recovery.
+
 Limits are 100 projects, 200 saved recipes, 100 batches, and 500 drying plus 500
 quality observations per batch. IDs must be unique within their collections,
 project assignments must exist, and backup size is at most 20 MiB of UTF-8 text.

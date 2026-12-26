@@ -193,8 +193,10 @@ describe("backup and numerical audit boundaries", () => {
 import {
   savePreparedWorkspace,
   saveWorkspace,
+  saveWorkspaceEdit,
   StorageConflictError,
 } from "../domain/storage";
+import { createSavedRecipe } from "../domain/recipes";
 it("commits the same normalized bytes checked by workspace validation", () => {
   const setItem = vi.fn();
   vi.stubGlobal("localStorage", { getItem: () => null, setItem });
@@ -245,6 +247,53 @@ it("checks the revision but skips a duplicate write of already-saved bytes", () 
   expect(() => savePreparedWorkspace(prepared, prepared.text)).toThrow(
     StorageConflictError,
   );
+  expect(setItem).not.toHaveBeenCalled();
+});
+it("rejects a failed library save and can retry against the same revision", () => {
+  const current = freshWorkspace();
+  const expectedRaw = serializeBackup(current);
+  let raw = expectedRaw;
+  const setItem = vi.fn((_key: string, value: string) => {
+    raw = value;
+  });
+  setItem.mockImplementationOnce(() => {
+    throw new DOMException("Test quota", "QuotaExceededError");
+  });
+  vi.stubGlobal("localStorage", { getItem: () => raw, setItem });
+  const entry = createSavedRecipe(current.recipe, "Test notes");
+  const next = { ...current, recipes: [entry] };
+  const commit = () =>
+    saveWorkspaceEdit(next, expectedRaw, {
+      writeToStorage: true,
+      invalidMessage: "Invalid recipe edit",
+    });
+
+  expect(commit).toThrow(/space/);
+  expect(raw).toBe(expectedRaw);
+  expect(commit()).toEqual({ data: next, storedRaw: raw });
+  expect(parseBackup(raw).recipes).toEqual([entry]);
+  expect(commit).toThrow(StorageConflictError);
+  expect(setItem).toHaveBeenCalledTimes(2);
+});
+it("accepts validated session edits without touching unreadable storage", () => {
+  const raw = "{unreadable original";
+  const getItem = vi.fn(() => raw);
+  const setItem = vi.fn();
+  vi.stubGlobal("localStorage", { getItem, setItem });
+  const current = freshWorkspace();
+  const entry = createSavedRecipe(current.recipe);
+  const apply = (recipes: typeof current.recipes) =>
+    saveWorkspaceEdit({ ...current, recipes }, raw, {
+      writeToStorage: false,
+      invalidMessage: "Invalid recipe edit",
+    });
+
+  expect(apply([entry])).toEqual({
+    data: { ...current, recipes: [entry] },
+    storedRaw: raw,
+  });
+  expect(() => apply([entry, entry])).toThrow("Invalid recipe edit");
+  expect(getItem).not.toHaveBeenCalled();
   expect(setItem).not.toHaveBeenCalled();
 });
 it("uses a configured namespace without loading or overwriting the default workspace", () => {

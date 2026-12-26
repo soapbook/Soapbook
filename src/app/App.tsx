@@ -7,19 +7,16 @@ import {
   useRef,
   useState,
 } from "react";
-import { ArrowDownToLine, Upload, Check, X } from "lucide-react";
-import type { PreparedWorkspace, Recipe, Workspace } from "../domain/schema";
-import {
-  preparedWorkspaceSchema,
-  recipeSchema,
-  workspaceSchema,
-} from "../domain/schema";
+import { ArrowDownToLine, Upload, Check, TriangleAlert, X } from "lucide-react";
+import type { Recipe, Workspace } from "../domain/schema";
+import { preparedWorkspaceSchema, recipeSchema } from "../domain/schema";
 import { calculate, MODEL_VERSION } from "../domain/model";
 import {
   download,
   loadWorkspace,
   savePreparedWorkspace,
   saveWorkspace,
+  saveWorkspaceEdit,
   StorageConflictError,
 } from "../domain/storage";
 import { createBackupImporter } from "./backupImport";
@@ -80,6 +77,20 @@ export default function App() {
   const [ws, setWs] = useState<Workspace>(loaded.data),
     [storageError, setStorageError] = useState(loaded.error),
     [blocked, setBlocked] = useState(!!loaded.error);
+  const storedRawRef = useRef(loaded.storedRaw);
+  const commitWorkspace = (
+    next: Workspace,
+    invalidMessage: string,
+    timing?: "autosave",
+  ) => {
+    const edit = saveWorkspaceEdit(next, storedRawRef.current, {
+      // Notes remain editable on write failure, as do records in a recovery session.
+      writeToStorage: !blocked && timing !== "autosave",
+      invalidMessage,
+    });
+    storedRawRef.current = edit.storedRaw;
+    setWs(timing === "autosave" ? next : edit.data);
+  };
   useEffect(() => {
     const system = window.matchMedia("(prefers-color-scheme: dark)");
     const apply = () => {
@@ -139,7 +150,7 @@ export default function App() {
     mode === "making" ? 24 : 28 * 24,
     timelineHours.max(mode === "making" ? 72 : 56 * 24),
   );
-  const [toast, setToast] = useState("");
+  const [toast, setToast] = useState<string | { error: string }>("");
   const [libraryId, setLibraryId] = useTabState("recipes.selected", "", tabId);
   const [recipeQuery, setRecipeQuery] = useTabState(
     "recipes.query",
@@ -196,22 +207,24 @@ export default function App() {
     try {
       const entry = createSavedRecipe(source, notes);
       entry.projectId = projectId;
-      const next = workspaceSchema.parse({
-        ...ws,
-        recipes: [entry, ...ws.recipes],
-      });
-      setWs(next);
+      commitWorkspace(
+        { ...ws, recipes: [entry, ...ws.recipes] },
+        "Could not save recipe. Check the formulation, 200-recipe limit, and workspace size.",
+      );
+      if (page === "workbench") workbenchReturn.current = window.scrollY;
       setLibraryId(entry.id);
       // A previous browsing filter must not hide the just-saved copy.
       setRecipeQuery("");
       setRecipeFilter("active");
       setRecipeCategory("");
       navigate("recipes", projectId === null ? "all" : projectScope(projectId));
-      setToast("Recipe saved to your library.");
-    } catch {
       setToast(
-        "Could not save recipe. Check the formulation, 200-recipe limit, and workspace size.",
+        blocked
+          ? "Recipe added to this session's library. Export a backup to keep it."
+          : "Recipe saved to your library.",
       );
+    } catch (error) {
+      setToast({ error: (error as Error).message });
     }
   };
   const fileRef = useRef<HTMLInputElement>(null);
@@ -256,7 +269,6 @@ export default function App() {
     importPreview?.finish(accepted);
     setImportPreview(null);
   };
-  const storedRawRef = useRef(loaded.storedRaw);
   const [workspaceEpoch, setWorkspaceEpoch] = useState(0);
   const [plannerVisited, setPlannerVisited] = useState(false);
   const [backupImporter] = useState(createBackupImporter);
@@ -356,22 +368,6 @@ export default function App() {
     change({
       oils: recipe.oils.map((o, i) => (i === index ? { ...o, ...patch } : o)),
     });
-  const persistNotebook = (prepared: PreparedWorkspace) => {
-    // The recovery session can still collect records for export.
-    if (blocked) return;
-    try {
-      storedRawRef.current = savePreparedWorkspace(
-        prepared,
-        storedRawRef.current,
-      );
-    } catch (error) {
-      throw new Error(
-        error instanceof StorageConflictError
-          ? "Another tab changed this workspace. Export any unsaved session records, then reload this tab before trying again."
-          : "Could not save to browser storage. Check storage permissions or available space, then try again.",
-      );
-    }
-  };
   const saveExperiment = () => {
     if (!result.calc) return;
     if (ws.experiments.length >= 100) {
@@ -380,36 +376,26 @@ export default function App() {
       );
       return;
     }
-    const prepared = preparedWorkspaceSchema.safeParse({
-      ...ws,
-      experiments: [
-        {
-          id: crypto.randomUUID(),
-          created: new Date().toISOString(),
-          recipe: structuredClone(recipe),
-          notes: "",
-          measurements: [],
-          quality: [],
-          modelVersion: MODEL_VERSION,
-        },
-        ...ws.experiments,
-      ],
-    });
-    if (!prepared.success) {
-      setToast(
+    const experiment = {
+      id: crypto.randomUUID(),
+      created: new Date().toISOString(),
+      recipe: structuredClone(recipe),
+      notes: "",
+      measurements: [],
+      quality: [],
+      projectId: null,
+      modelVersion: MODEL_VERSION,
+    };
+    try {
+      commitWorkspace(
+        { ...ws, experiments: [experiment, ...ws.experiments] },
         "Could not save: check recipe fields and the 20 MiB workspace limit.",
       );
-      return;
-    }
-    try {
-      persistNotebook(prepared.data);
-      const next = prepared.data.data;
-      setWs(next);
       workbenchReturn.current = window.scrollY;
-      openNotebook(next.experiments[0].id);
+      openNotebook(experiment.id);
       setToast("Batch snapshot saved to the notebook.");
     } catch (error) {
-      setToast((error as Error).message);
+      setToast({ error: (error as Error).message });
     }
   };
   const applyRecipe = (r: Recipe) => {
@@ -622,16 +608,15 @@ export default function App() {
                           ...x,
                           baseline: structuredClone(recipe),
                         }));
-                        setToast("Baseline saved. Edit the recipe to compare.");
+                        setToast(
+                          "Baseline pinned. Edit the recipe to compare.",
+                        );
                       }}
                       onClearBaseline={() =>
                         setWs((x) => ({ ...x, baseline: null }))
                       }
                       onSaveExperiment={saveExperiment}
-                      onSaveRecipe={() => {
-                        workbenchReturn.current = window.scrollY;
-                        saveRecipe();
-                      }}
+                      onSaveRecipe={() => saveRecipe()}
                       onNavigate={navigate}
                       showPractice={
                         !loaded.storedRaw ||
@@ -662,17 +647,13 @@ export default function App() {
                       recipes={ws.recipes}
                       projects={ws.projects}
                       current={recipe}
-                      onChange={(recipes) => {
-                        const parsed = workspaceSchema.safeParse({
-                          ...ws,
-                          recipes,
-                        });
-                        if (!parsed.success)
-                          throw new Error(
-                            "Recipe changes could not be saved. Check the workbench fields, recipe name, 200-recipe limit, and 20 MiB workspace limit.",
-                          );
-                        setWs(parsed.data);
-                      }}
+                      onChange={(recipes, timing) =>
+                        commitWorkspace(
+                          { ...ws, recipes },
+                          "Recipe changes could not be saved. Check the workbench fields, recipe name, 200-recipe limit, and 20 MiB workspace limit.",
+                          timing,
+                        )
+                      }
                       onLoad={loadRecipe}
                       onWorkbench={returnToWorkbench}
                     />
@@ -681,7 +662,13 @@ export default function App() {
                     <ProjectsPage
                       key={workspaceEpoch}
                       workspace={ws}
-                      onChange={(next) => setWs(workspaceSchema.parse(next))}
+                      onChange={(next, timing) =>
+                        commitWorkspace(
+                          next,
+                          "Project changes could not be saved. Check the workbench fields, project name, 100-project limit, and 20 MiB workspace limit.",
+                          timing,
+                        )
+                      }
                       onOpenRecipes={(id) => {
                         setRecipeQuery("");
                         setRecipeFilter("all");
@@ -744,16 +731,13 @@ export default function App() {
                             throw new Error(
                               "Complete valid workbench fields before saving the plan.",
                             );
-                          const next = preparedWorkspaceSchema.safeParse({
-                            ...ws,
-                            experiments: [...experiments, ...ws.experiments],
-                          });
-                          if (!next.success)
-                            throw new Error(
-                              "Plan not saved. Check the recipe fields and the 20 MiB workspace limit.",
-                            );
-                          persistNotebook(next.data);
-                          setWs(next.data.data);
+                          commitWorkspace(
+                            {
+                              ...ws,
+                              experiments: [...experiments, ...ws.experiments],
+                            },
+                            "Plan not saved. Check the recipe fields and the 20 MiB workspace limit.",
+                          );
                           setToast(
                             `${experiments.length} planned batches saved to the notebook.`,
                           );
@@ -778,18 +762,13 @@ export default function App() {
                         updateScope(projectFocusId, id)
                       }
                       onSaveRecipe={saveRecipe}
-                      onChange={(experiments, timing) => {
-                        const next = { ...ws, experiments };
-                        const prepared =
-                          preparedWorkspaceSchema.safeParse(next);
-                        if (!prepared.success)
-                          throw new Error(
-                            "Record not saved. Complete valid workbench fields and check the 20 MiB workspace limit.",
-                          );
-                        if (timing !== "autosave")
-                          persistNotebook(prepared.data);
-                        setWs(next);
-                      }}
+                      onChange={(experiments, timing) =>
+                        commitWorkspace(
+                          { ...ws, experiments },
+                          "Record not saved. Complete valid workbench fields and check the 20 MiB workspace limit.",
+                          timing,
+                        )
+                      }
                       onLoad={loadRecipe}
                     />
                   )}
@@ -910,21 +889,21 @@ export default function App() {
                   if (!pendingRecipe) return;
                   try {
                     const entry = createSavedRecipe(recipe);
-                    const next = workspaceSchema.parse({
-                      ...ws,
-                      recipes: [entry, ...ws.recipes],
-                      recipe: pendingRecipe,
-                    });
-                    setWs(next);
+                    commitWorkspace(
+                      {
+                        ...ws,
+                        recipes: [entry, ...ws.recipes],
+                        recipe: pendingRecipe,
+                      },
+                      "Could not save the current recipe. Check its fields, the 200-recipe limit, and workspace size.",
+                    );
                     setPendingRecipe(null);
                     navigate("workbench");
                     setToast(
                       "Previous workbench recipe saved to the library. Selected recipe loaded.",
                     );
-                  } catch {
-                    setLoadError(
-                      "Could not save the current recipe. Check its fields, the 200-recipe limit, and workspace size.",
-                    );
+                  } catch (error) {
+                    setLoadError((error as Error).message);
                   }
                 }}
               >
@@ -945,9 +924,16 @@ export default function App() {
             </div>
           </dialog>
           {toast && (
-            <div className="toast" role="status">
-              <Check size={17} />
-              <span>{toast}</span>
+            <div
+              className="toast"
+              role={typeof toast === "string" ? "status" : "alert"}
+            >
+              {typeof toast === "string" ? (
+                <Check size={17} aria-hidden="true" />
+              ) : (
+                <TriangleAlert size={17} aria-hidden="true" />
+              )}
+              <span>{typeof toast === "string" ? toast : toast.error}</span>
               <button
                 className="icon-button"
                 aria-label="Dismiss notification"

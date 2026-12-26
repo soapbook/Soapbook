@@ -60,6 +60,30 @@ export function savePreparedWorkspace(
   if (text !== expectedRaw) localStorage.setItem(key, text);
   return text;
 }
+export function saveWorkspaceEdit(
+  next: Workspace,
+  expectedRaw: string | null,
+  {
+    writeToStorage,
+    invalidMessage,
+  }: { writeToStorage: boolean; invalidMessage: string },
+) {
+  const prepared = preparedWorkspaceSchema.safeParse(next);
+  if (!prepared.success) throw new Error(invalidMessage);
+
+  let storedRaw = expectedRaw;
+  if (writeToStorage) {
+    try {
+      storedRaw = savePreparedWorkspace(prepared.data, expectedRaw);
+    } catch (error) {
+      if (error instanceof StorageConflictError) throw error;
+      throw new Error(
+        "Could not save to browser storage. Check storage permissions or available space, then try again.",
+      );
+    }
+  }
+  return { data: prepared.data.data, storedRaw };
+}
 export function parseBackup(text: string) {
   assertBackupSize(text);
   const data = JSON.parse(text);

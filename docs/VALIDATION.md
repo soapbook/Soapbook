@@ -5,6 +5,28 @@ counts, palettes, formats and publication hashes are historical evidence, not
 instructions to reproduce the current setup. Use [AGENTS](../AGENTS.md) for check
 requirements and [STORAGE](STORAGE.md) for current record-handling rules.
 
+## Dependency refresh and record saves — 25 December 2026
+
+- Clean installs on Node 24.22.3 and 26.15.1 passed lint, formatting, all 187
+  tests, the production build and `npm audit`. The generated notices matched
+  across both builds.
+- On the previous build, a simulated full browser store still opened the
+  library with a save confirmation and zero saved copies in storage. In the
+  updated build, keyboard saves reported the failure and stayed on the
+  workbench. Retrying saved one copy. Library duplication and renaming,
+  **Save current & load**, and project creation also supported retry after
+  failed writes. Project notes remained editable during the failure.
+- In a second tab, renamed a disposable project before attempting to delete
+  it from the stale tab. The delete kept its confirmation open, and reload
+  showed the newer name and notes. Retried a notebook snapshot, drying reading
+  and six planned batches after write failures. A downloaded backup matched
+  the saved workspace.
+- Managed Chromium 160 exercised the loopback production build with isolated
+  workspaces at 1280 × 800 in light mode and 320 × 800 in dark mode. DM Sans
+  loaded in both layouts. The checked flows had no page-wide overflow or
+  console errors. Other browser engines and assistive technologies were
+  outside this pass.
+
 ## Notebook production dates and save recovery — 29 November 2026
 
 - In the T3 Chromium preview, the previous hosted build reported that study

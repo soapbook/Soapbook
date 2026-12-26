@@ -38,7 +38,7 @@ type Props = {
   initialProjectId?: string;
   onProjectFilterChange: (id: string) => void;
   onSelect: (id: string) => void;
-  onChange: (recipes: SavedRecipe[]) => void;
+  onChange: (recipes: SavedRecipe[], timing?: "autosave") => void;
   onLoad: (recipe: Recipe) => void;
   onWorkbench: () => void;
 };
@@ -181,18 +181,19 @@ export default function RecipeLibraryPage({
       return { calc: null, error: (e as Error).message };
     }
   }, [comparison?.recipe]);
-  const commit = (next: SavedRecipe[], message = "") => {
+  const commit = (next: SavedRecipe[], message = "", timing?: "autosave") => {
     try {
-      onChange(next);
+      onChange(next, timing);
       setError("");
       setNotice(message);
       return true;
     } catch (e) {
       setError((e as Error).message);
+      setNotice("");
       return false;
     }
   };
-  const update = (patch: Partial<SavedRecipe>) =>
+  const update = (patch: Partial<SavedRecipe>, timing?: "autosave") =>
     selected &&
     commit(
       recipes.map((r) =>
@@ -200,6 +201,8 @@ export default function RecipeLibraryPage({
           ? { ...r, ...patch, updated: new Date().toISOString() }
           : r,
       ),
+      "",
+      timing,
     );
   const add = (
     source: Recipe,
@@ -897,7 +900,10 @@ function RecipeNotes({
   onSave,
 }: {
   entry: SavedRecipe;
-  onSave: (patch: Partial<SavedRecipe>) => boolean | undefined;
+  onSave: (
+    patch: Partial<SavedRecipe>,
+    timing?: "autosave",
+  ) => boolean | undefined;
 }) {
   const [name, setName] = useState(entry.recipe.name);
   const [editing, setEditing] = useState(false);
@@ -951,7 +957,7 @@ function RecipeNotes({
           maxLength={10000}
           value={entry.notes}
           placeholder="What worked? What would you change? Keep formulation ideas and observations here…"
-          onChange={(e) => onSave({ notes: e.target.value })}
+          onChange={(e) => onSave({ notes: e.target.value }, "autosave")}
         />
       </label>
       <small className="caption">

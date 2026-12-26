@@ -12,7 +12,7 @@ export default function ProjectsPage({
   onOpenExperiments,
 }: {
   workspace: Workspace;
-  onChange: (next: Workspace) => void;
+  onChange: (next: Workspace, timing?: "autosave") => void;
   onOpenRecipes: (projectId: string) => void;
   onOpenExperiments: (projectId: string) => void;
 }) {
@@ -27,9 +27,9 @@ export default function ProjectsPage({
   const selected =
     workspace.projects.find((p) => p.id === selectedId) ??
     workspace.projects[0];
-  const save = (next: Workspace) => {
+  const save = (next: Workspace, timing?: "autosave") => {
     try {
-      onChange(next);
+      onChange(next, timing);
       setError("");
       return true;
     } catch (e) {
@@ -37,16 +37,19 @@ export default function ProjectsPage({
       return false;
     }
   };
-  const update = (patch: Partial<Project>) => {
+  const update = (patch: Partial<Project>, timing?: "autosave") => {
     if (!selected) return;
-    save({
-      ...workspace,
-      projects: workspace.projects.map((p) =>
-        p.id === selected.id
-          ? { ...p, ...patch, updated: new Date().toISOString() }
-          : p,
-      ),
-    });
+    save(
+      {
+        ...workspace,
+        projects: workspace.projects.map((p) =>
+          p.id === selected.id
+            ? { ...p, ...patch, updated: new Date().toISOString() }
+            : p,
+        ),
+      },
+      timing,
+    );
   };
   const recipeCount = (id: string) =>
     workspace.recipes.filter((r) => r.projectId === id).length;
@@ -149,7 +152,9 @@ export default function ProjectsPage({
                 <textarea
                   maxLength={10000}
                   value={selected.notes}
-                  onChange={(e) => update({ notes: e.target.value })}
+                  onChange={(e) =>
+                    update({ notes: e.target.value }, "autosave")
+                  }
                   placeholder="Question, planned comparisons, observations, and next steps…"
                 />
               </label>
@@ -260,7 +265,7 @@ function ProjectName({
         onChange={(e) => setDraft(e.target.value)}
         onBlur={() => {
           const value = draft.trim();
-          if (value) onSave(value);
+          if (value && value !== project.name) onSave(value);
           else setDraft(project.name);
         }}
       />
