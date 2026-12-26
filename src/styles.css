@@ -1173,6 +1173,12 @@ details[open] > summary {
   font-size: 12px;
   line-height: 1.7;
 }
+.workspace-save-error {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
 .error-state {
   padding: 45px 28px;
   color: var(--danger);

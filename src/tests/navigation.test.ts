@@ -16,6 +16,7 @@ import {
   editorTab,
   dryingDraft,
   readTabState,
+  studyReadingDraft,
   tabText,
   timelineHours,
   writeTabState,
@@ -32,6 +33,32 @@ function tabStorage() {
 }
 
 describe("tab locations and browsing settings", () => {
+  it("preserves the age of study masses when another day is selected or the tab reloads", () => {
+    const store = tabStorage();
+    const masses: [string, string][] = [["run-1", "422.4"]];
+    const fallback = { day: 1, massDay: null, masses: [] };
+
+    writeTabState(store, "study", { day: 7, masses });
+    expect(readTabState(store, "study", fallback, studyReadingDraft)).toEqual({
+      day: 7,
+      massDay: 7,
+      masses,
+    });
+
+    writeTabState(store, "study", { day: 14, massDay: 7, masses });
+    expect(readTabState(store, "study", fallback, studyReadingDraft)).toEqual({
+      day: 14,
+      massDay: 7,
+      masses,
+    });
+
+    writeTabState(store, "study", { day: null, masses });
+    expect(readTabState(store, "study", fallback, studyReadingDraft)).toEqual({
+      day: null,
+      massDay: null,
+      masses,
+    });
+  });
   it("finds pages by all search words, independent of order and spacing", () => {
     expect(matchesPageSearch("notebook", "Observe", "batch measurements")).toBe(
       true,

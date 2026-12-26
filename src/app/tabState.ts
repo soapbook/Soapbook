@@ -31,10 +31,21 @@ export const dryingDraft = z.object({
     .optional(),
 });
 
-export const studyReadingDraft = z.object({
-  day: z.number().nullable(),
-  masses: z.array(z.tuple([tabId, z.string().max(64)])).max(100),
-});
+export const studyReadingDraft = z
+  .object({
+    day: z.number().nullable(),
+    massDay: z.number().min(0).max(180).nullable().optional(),
+    masses: z.array(z.tuple([tabId, z.string().max(64)])).max(100),
+  })
+  .transform(({ day, massDay, masses }) => ({
+    day,
+    // Earlier tab drafts kept just one day. Keep their entries at that age.
+    massDay:
+      massDay === undefined && day !== null && day >= 0 && day <= 180
+        ? day
+        : (massDay ?? null),
+    masses,
+  }));
 
 export const dryingFit = z
   .object({

@@ -1,6 +1,7 @@
 import {
   lazy,
   Suspense,
+  useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -74,9 +75,13 @@ function workspaceCounts(workspace: Workspace) {
 
 export default function App() {
   const [loaded] = useState(loadWorkspace);
-  const [ws, setWs] = useState<Workspace>(loaded.data),
-    [storageError, setStorageError] = useState(loaded.error),
-    [blocked, setBlocked] = useState(!!loaded.error);
+  const [ws, setWs] = useState<Workspace>(loaded.data);
+  const [blocked, setBlocked] = useState(!!loaded.error);
+  const [saveFailure, setSaveFailure] = useState<{
+    message: string;
+    retryable: boolean;
+  } | null>(null);
+  const storageError = blocked ? loaded.error : saveFailure?.message;
   const storedRawRef = useRef(loaded.storedRaw);
   const commitWorkspace = (
     next: Workspace,
@@ -340,22 +345,31 @@ export default function App() {
       return null;
     }
   }, [ws.baseline]);
-  useEffect(() => {
-    if (blocked || !preparedWorkspace.success) return;
+  const saveCurrentWorkspace = useCallback(() => {
+    if (blocked || !preparedWorkspace.success) return false;
     try {
       storedRawRef.current = savePreparedWorkspace(
         preparedWorkspace.data,
         storedRawRef.current,
       );
-      setStorageError(null);
+      setSaveFailure(null);
+      return true;
     } catch (e) {
-      setStorageError(
+      setSaveFailure(
         e instanceof StorageConflictError
-          ? e.message
-          : "Browser storage is unavailable or full. Export a backup to preserve this session.",
+          ? { message: e.message, retryable: false }
+          : {
+              message:
+                "Browser storage is unavailable or full. Export a backup to preserve this session.",
+              retryable: true,
+            },
       );
+      return false;
     }
   }, [blocked, preparedWorkspace]);
+  useEffect(() => {
+    saveCurrentWorkspace();
+  }, [saveCurrentWorkspace]);
   useEffect(() => {
     if (toast) {
       const timer = setTimeout(() => setToast(""), 4500);
@@ -410,12 +424,26 @@ export default function App() {
     if (JSON.stringify(r) === JSON.stringify(recipe)) applyRecipe(r);
     else setPendingRecipe(structuredClone(r));
   };
+  const downloadWorkspace = (name: string, text: string) => {
+    try {
+      download(name, text);
+    } catch {
+      setToast({
+        error:
+          "Could not prepare the backup download. Check browser downloads and try again.",
+      });
+    }
+  };
   const backup = () => {
     if (!preparedWorkspace.success) {
-      setToast("Correct invalid recipe fields before exporting.");
+      setToast({
+        error: result.invalidTab
+          ? "Correct the marked workbench input before exporting a backup."
+          : "The workspace exceeds its record or size limits and could not be exported.",
+      });
       return;
     }
-    download("soapbook-backup.json", preparedWorkspace.data.text);
+    downloadWorkspace("soapbook-backup.json", preparedWorkspace.data.text);
   };
   return (
     <PreferencesContext.Provider value={ws.preferences}>
@@ -530,7 +558,7 @@ export default function App() {
                           setPendingRecipe(null);
                           setLoadError("");
                           setBlocked(false);
-                          setStorageError(null);
+                          setSaveFailure(null);
                         },
                       });
                       if (replaced)
@@ -557,8 +585,25 @@ export default function App() {
                 </div>
               )}
               {storageError && (
-                <div className="error" role="alert">
-                  {storageError}
+                <div className="error workspace-save-error">
+                  <div role="alert">{storageError}</div>
+                  {saveFailure?.retryable &&
+                    preparedWorkspace.success &&
+                    !blocked && (
+                      <button
+                        className="button small secondary"
+                        onClick={() => {
+                          if (saveCurrentWorkspace()) {
+                            document
+                              .getElementById("main-content")
+                              ?.focus({ preventScroll: true });
+                            setToast("Workspace saved in this browser.");
+                          }
+                        }}
+                      >
+                        Retry save
+                      </button>
+                    )}
                 </div>
               )}
               {!preparedWorkspace.success && (
@@ -572,7 +617,7 @@ export default function App() {
                 <button
                   className="button secondary"
                   onClick={() =>
-                    download(
+                    downloadWorkspace(
                       "soapbook-unreadable-original.json",
                       loaded.unreadable!,
                     )
@@ -619,7 +664,6 @@ export default function App() {
                       onSaveRecipe={() => saveRecipe()}
                       onNavigate={navigate}
                       showPractice={
-                        !loaded.storedRaw ||
                         ws.recipes.length + ws.experiments.length === 0
                       }
                     />

@@ -19,14 +19,19 @@ export default function StudyReadings({
 }) {
   const [draft, setDraft] = useTabState(
     `notebook.study.${JSON.stringify(studyId)}.readings`,
-    { day: 1, masses: [] },
+    { day: 1, massDay: null, masses: [] },
     studyReadingDraft,
   );
   const day = draft.day ?? NaN;
   const masses = new Map(draft.masses);
+  const hasMasses = runs.some((batch) => Boolean(masses.get(batch.id)));
+  const validDay = day >= 0 && day <= 180;
+  const differentDay = hasMasses && draft.day !== draft.massDay;
+  const canEnterMass = validDay && !differentDay;
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
   const save = (form: HTMLFormElement) => {
+    if (!canEnterMass || !hasMasses) return;
     setStatus("");
     setError("");
     try {
@@ -36,7 +41,7 @@ export default function StudyReadings({
       const result = addStudyReadings(experiments, studyId, day, entered);
       if (!result.count) return;
       onChange(result.experiments);
-      setDraft({ day, masses: [] });
+      setDraft({ day, massDay: null, masses: [] });
       form.querySelector("input")?.focus();
       setStatus(
         `Added day ${day} readings for ${result.count} ${result.count === 1 ? "batch" : "batches"}.`,
@@ -76,7 +81,48 @@ export default function StudyReadings({
           min={0}
           max={180}
           step={0.5}
+          validate
         />
+        {differentDay && (
+          <div className="note">
+            <div>
+              <p role="status">
+                {draft.massDay === null
+                  ? "The entered masses need a day since mixing."
+                  : `Unsaved masses are assigned to day ${draft.massDay}.`}
+              </p>
+              <div className="recipe-actions">
+                {draft.massDay !== null && (
+                  <button
+                    type="button"
+                    className="button small secondary"
+                    onClick={(event) => {
+                      setDraft((current) => ({
+                        ...current,
+                        day: current.massDay,
+                      }));
+                      event.currentTarget.form?.querySelector("input")?.focus();
+                    }}
+                  >
+                    Return to day {draft.massDay}
+                  </button>
+                )}
+                {validDay && (
+                  <button
+                    type="button"
+                    className="button small secondary"
+                    onClick={(event) => {
+                      setDraft((current) => ({ ...current, massDay: day }));
+                      event.currentTarget.form?.querySelector("input")?.focus();
+                    }}
+                  >
+                    Use entered masses for day {day}
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
         {status && (
           <p className="observation-status" role="status">
             {status}
@@ -96,7 +142,7 @@ export default function StudyReadings({
               const readings = batch.measurements.filter(
                 (reading) => reading.day === day,
               );
-              const mass = masses.get(batch.id) ?? "";
+              const mass = canEnterMass ? (masses.get(batch.id) ?? "") : "";
               return (
                 <tr key={batch.id}>
                   <th scope="row">
@@ -135,6 +181,7 @@ export default function StudyReadings({
                             max={200000}
                             step="any"
                             aria-label={`Run ${design.order} whole-batch mass`}
+                            disabled={!canEnterMass}
                             value={mass}
                             onChange={(event) => {
                               const value = event.target.value.slice(0, 64);
@@ -144,6 +191,7 @@ export default function StudyReadings({
                                 else entries.delete(batch.id);
                                 return {
                                   ...current,
+                                  massDay: day,
                                   masses: [...entries].filter(([id]) =>
                                     runs.some((run) => run.id === id),
                                   ),
@@ -165,7 +213,7 @@ export default function StudyReadings({
         <button
           type="submit"
           className="button primary"
-          disabled={!runs.some((batch) => masses.has(batch.id))}
+          disabled={!canEnterMass || !hasMasses}
         >
           Save study readings
         </button>

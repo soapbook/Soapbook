@@ -5,6 +5,26 @@ counts, palettes, formats and publication hashes are historical evidence, not
 instructions to reproduce the current setup. Use [AGENTS](../AGENTS.md) for check
 requirements and [STORAGE](STORAGE.md) for current record-handling rules.
 
+## Save recovery and study reading ages — 25 December 2026
+
+- The previous build saved a draft mass under a different age after the study
+  day changed. The updated build blocked that submission, retained day 7.125
+  and its mass across reload, and let the user return to that day by keyboard.
+  Explicitly assigning a second mass to day 22 retained that age and mass
+  through a rejected write and successful retry. Only those two readings were
+  saved.
+- Checked **Retry save** with a simulated quota failure. It saved the retained
+  workbench edit after writes resumed and refused to replace a newer record
+  from a second tab. A simulated backup preparation failure showed an error.
+  Retrying the download preserved the unsaved draft in the exported JSON.
+  The first-use workbench prompt disappeared after recording a batch, while
+  the practice link remained available.
+- Managed Chromium 160 exercised the loopback production build with isolated
+  workspaces at 1280 × 800 in light mode and 320 × 800 in dark mode. The checked
+  flows had no page-wide overflow or console errors. Other browser engines and
+  assistive technologies were outside this pass. Lint, formatting, all 188
+  tests and the production build passed.
+
 ## Dependency refresh and record saves — 25 December 2026
 
 - Clean installs on Node 24.22.3 and 26.15.1 passed lint, formatting, all 187

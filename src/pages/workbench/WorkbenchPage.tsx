@@ -171,10 +171,7 @@ export default function WorkbenchPage({
           Try a practice recipe
         </ReferenceLink>
         {showPractice && (
-          <span className="caption">
-            Practice uses a separate recipe. Workbench edits are saved in this
-            browser.
-          </span>
+          <span className="caption">Practice uses a separate recipe.</span>
         )}
       </div>
       <details className="workflow-help">

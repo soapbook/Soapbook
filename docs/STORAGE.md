@@ -135,6 +135,9 @@ enter missing masses for a common day since mixing. The table includes all
 surviving runs in the study, including any moved to a different project. A save
 adds the entered readings together to the notebook. Use the individual batch
 to add notes, correct earlier readings or add same-day replicates.
+Unsaved study masses stay with the day entered. If you switch days, return to
+the draft's day to save it. Use **Use entered masses for day …** if the masses
+were entered under the wrong age.
 Notebook drafts and drying fits stay in the same tab when switching batches
 or reloading, when session storage is available.
 A fit is shown while its day and mass inputs match the saved readings. A change
@@ -179,7 +182,9 @@ before-import backup cannot be made; complete those fields first.
   NaOH amount or heated hold remains editable after switching modes. Complete
   indicated fields before relying on persistence or export.
 - **Session only / storage error:** export this session before leaving and
-  check the displayed reason. The alert takes priority over ordinary save status.
+  check the displayed reason. After restoring space or write access, choose
+  **Retry save** to save the session as entered. The retry checks for a newer
+  workspace before writing.
 - **Unreadable stored data:** a fresh session opens without overwriting the
   original. Use the recovery action to download its exact contents. Import a
   valid backup to restore persistence; import first prepares a single
