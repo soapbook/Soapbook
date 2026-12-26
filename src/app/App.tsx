@@ -8,7 +8,17 @@ import {
   useRef,
   useState,
 } from "react";
-import { ArrowDownToLine, Upload, Check, TriangleAlert, X } from "lucide-react";
+import {
+  ArrowDownToLine,
+  Upload,
+  Check,
+  TriangleAlert,
+  X,
+  ChevronDown,
+  ChevronRight,
+  HardDrive,
+  BookOpen,
+} from "lucide-react";
 import type { Recipe, Workspace } from "../domain/schema";
 import { preparedWorkspaceSchema, recipeSchema } from "../domain/schema";
 import { calculate, MODEL_VERSION } from "../domain/model";
@@ -461,17 +471,19 @@ export default function App() {
           />
           <div className="main-shell">
             <header className="topbar">
-              <span
-                className={page === "workbench" ? "workbench-crumb" : undefined}
-              >
-                <span className="topbar-context">
-                  Notebook <span className="crumb">/</span>
-                </span>{" "}
+              <span className="topbar-context">
+                <BookOpen size={17} aria-hidden="true" />
+                Notebook
+                <ChevronRight size={14} aria-hidden="true" />
                 <strong>{pageLabels[page]}</strong>
               </span>
               <div className="top-actions">
                 <span className="local-status">
-                  <i />
+                  {storageError || !preparedWorkspace.success ? (
+                    <TriangleAlert size={16} aria-hidden="true" />
+                  ) : (
+                    <Check size={16} aria-hidden="true" />
+                  )}
                   {storageError
                     ? "Session only"
                     : !preparedWorkspace.success
@@ -489,7 +501,9 @@ export default function App() {
                   }}
                 >
                   <summary className="button secondary" ref={backupTrigger}>
+                    <HardDrive size={16} aria-hidden="true" />
                     Backups
+                    <ChevronDown size={14} aria-hidden="true" />
                   </summary>
                   <div className="panel backup-options">
                     <button
@@ -639,7 +653,6 @@ export default function App() {
                       recipe={recipe}
                       result={result}
                       baseline={baseline}
-                      baselineName={ws.baseline?.name}
                       tab={tab}
                       setTab={setTab}
                       mode={mode}

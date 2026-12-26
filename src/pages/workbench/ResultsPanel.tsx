@@ -24,7 +24,7 @@ import { download } from "../../domain/storage";
 export default function ResultsPanel({
   calc,
   baseline,
-  baselineName,
+  baselineName = "Pinned baseline",
   currentName,
   clearBaseline,
   mode,
@@ -83,7 +83,13 @@ export default function ResultsPanel({
         <div className="baseline-banner">
           <GitCompareArrows size={17} />
           <span>
-            Comparing with <strong>{baselineName}</strong>
+            Comparing with <strong>{baseline.r.name}</strong>
+            <span className="baseline-conditions">
+              {baseline.r.lyeMode === "manual"
+                ? "Manual NaOH"
+                : `${baseline.r.discount}% discount`}
+              , {fmt(baseline.totalOil)} g oils
+            </span>
           </span>
           <button
             className="icon-button"
@@ -166,10 +172,20 @@ export default function ResultsPanel({
           whether a bar is safe to use.
         </Note>
       )}
-      <section className="panel timeline-panel">
+      <section
+        className="panel timeline-panel"
+        id="recipe-timeline"
+        tabIndex={-1}
+      >
         <div className="panel-heading">
           <div>
             <SectionTitle icon="timeline">Making & drying</SectionTitle>
+            <p className="chart-label">
+              {mode === "making"
+                ? "Oil conversion (%)"
+                : "Remaining batch mass (g)"}
+              <span className="assumption">Example curve</span>
+            </p>
           </div>
           <div className="segmented">
             <button
@@ -187,14 +203,6 @@ export default function ResultsPanel({
               Curing · 56 d
             </button>
           </div>
-        </div>
-        <div className="chart-label">
-          <strong>
-            {mode === "making"
-              ? "Oil conversion / %"
-              : "Remaining batch mass / g"}
-          </strong>
-          <span className="assumption">Example curve</span>
         </div>
         <TimelineChart
           stateKey={stateKey}

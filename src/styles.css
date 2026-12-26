@@ -304,12 +304,6 @@ strong {
   align-items: center;
   gap: 7px;
 }
-.local-status i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--primary);
-}
 .button {
   border: 1px solid transparent;
   border-radius: 5px;
@@ -404,33 +398,6 @@ main {
 .heading-actions {
   display: flex;
   gap: 8px;
-}
-.scope-banner {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 14px 18px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--soft);
-  color: var(--muted);
-  font-size: 11px;
-  margin-bottom: 25px;
-}
-.scope-banner strong {
-  color: var(--ink);
-  font-weight: 550;
-}
-.scope-banner button {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: auto;
-  border: 0;
-  background: transparent;
-  font-size: 10px;
-  color: var(--ink);
-  white-space: nowrap;
 }
 .workbench-grid {
   display: grid;
@@ -853,25 +820,13 @@ main {
 .recipe-panel > .segmented {
   margin-bottom: 20px;
 }
-.timeline-panel .panel-heading {
-  margin-bottom: 24px;
-}
-.chart-label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.chart-label strong {
-  font-size: 10px;
-  font-weight: 500;
-  color: var(--muted);
-}
 .assumption {
   font-size: 9px;
   color: var(--gold);
 }
 .chart-legend {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 16px;
   font-size: 9px;
@@ -915,9 +870,6 @@ main {
   fill: var(--muted);
   font-size: 10px;
   font-family: "DM Sans", sans-serif;
-}
-.interactive-timeline .axis {
-  font-size: 19px;
 }
 .scrubber-head {
   display: flex;
@@ -1738,12 +1690,6 @@ td {
   .top-actions {
     gap: 9px;
   }
-  .scope-banner {
-    align-items: flex-start;
-  }
-  .scope-banner button {
-    margin-top: 2px;
-  }
   .toast {
     left: calc(50% + 97px);
   }
@@ -1812,14 +1758,8 @@ td {
     font-size: 10px;
     padding: 0 22px;
   }
-  .topbar .local-status {
-    display: none;
-  }
   main {
     padding: 26px 22px;
-  }
-  .scope-banner button {
-    display: none;
   }
   .research-grid,
   .model-grid {
@@ -1939,9 +1879,6 @@ td {
   }
   .page-heading p {
     font-size: 13px;
-  }
-  .scope-banner {
-    font-size: 10px;
   }
   .panel {
     padding: 23px;
@@ -2558,9 +2495,6 @@ button:disabled {
 .recipe-library-content .panel-heading h2 {
   overflow-wrap: anywhere;
 }
-.chart-legend {
-  flex-wrap: wrap;
-}
 @media (max-width: 1150px) {
   .recipe-library-grid {
     grid-template-columns: 240px minmax(0, 1fr);
@@ -2627,28 +2561,6 @@ td,
 }
 .sidebar {
   overflow-y: auto;
-}
-.workflow-help {
-  margin: -8px 0 22px;
-  padding: 12px 16px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--paper);
-  font-size: 13px;
-}
-.workflow-help summary {
-  color: var(--green);
-  cursor: pointer;
-  font-weight: 600;
-}
-.workflow-help ol {
-  max-width: 900px;
-  padding-left: 22px;
-  margin-bottom: 0;
-  line-height: 1.7;
-}
-.workflow-help li + li {
-  margin-top: 6px;
 }
 .about-grid {
   display: grid;
@@ -2996,20 +2908,6 @@ summary:hover {
 .chart-wrap {
   container-type: inline-size;
 }
-@container (max-width: 460px) {
-  .chart-wrap .axis {
-    font-size: 20px;
-  }
-  .chart-wrap .interactive-timeline .axis {
-    font-size: 26px;
-  }
-}
-@container (max-width: 340px) {
-  .chart-wrap .interactive-timeline .axis {
-    font-size: 33px;
-  }
-}
-
 /* Explicit theme tokens keep page colors independent of native widget styling. */
 .sidebar nav :is(button, .nav-link).active,
 .sidebar nav :is(button, .nav-link).active:not(:disabled):hover,
@@ -3038,8 +2936,7 @@ summary:hover {
 }
 
 .profile-line i,
-.status-dot,
-.local-status i {
+.status-dot {
   background: var(--green);
 }
 
@@ -3074,27 +2971,6 @@ h1 {
 .brand {
   letter-spacing: -0.8px;
 }
-.scope-banner {
-  background: transparent;
-  border: 0;
-  border-left: 2px solid var(--line);
-  border-radius: 0;
-  padding: 3px 0 3px 12px;
-  margin-bottom: 14px;
-  line-height: 1.6;
-}
-.workflow-help {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  padding: 0 0 14px;
-  margin: 0 0 22px;
-  border-bottom: 1px solid var(--line);
-}
-.workflow-help summary {
-  font-weight: 500;
-  font-size: 12px;
-}
 .recipe-panel {
   border-top: 2px solid var(--green);
 }
@@ -3116,15 +2992,15 @@ h1 {
   margin: 0;
 }
 .results-sheet > .metrics {
-  margin: 0 0 23px;
+  margin: 0 0 8px;
   gap: 0;
 }
 .results-sheet .metric {
   background: transparent;
   border: 0;
   border-radius: 0;
-  padding: 0 15px;
-  gap: 8px;
+  padding: 0 14px;
+  gap: 6px;
 }
 .results-sheet .metric:first-child {
   padding-left: 0;
@@ -3614,7 +3490,8 @@ tbody tr:hover {
   color: var(--ink);
   font-size: 11px;
   line-height: 18px;
-  min-width: 16px;
+  text-align: center;
+  min-width: 18px;
   border-radius: 2px;
 }
 .blend-segment.is-active {

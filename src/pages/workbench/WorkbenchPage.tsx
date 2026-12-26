@@ -1,10 +1,14 @@
 import {
+  ArrowDown,
   ArrowRight,
+  Droplet,
+  FlaskConical,
   Beaker,
   BookOpen,
   GitCompareArrows,
   Info,
 } from "lucide-react";
+import soapBars from "../../../assets/identity/workbench-soap.svg?no-inline";
 import type { Recipe } from "../../domain/schema";
 import { fmt } from "../../domain/model";
 import type { Calculation } from "../../domain/model";
@@ -24,7 +28,6 @@ type WorkbenchPageProps = {
     invalidTab: EditorTab | null;
   };
   baseline: Calculation | null;
-  baselineName?: string;
   tab: EditorTab;
   setTab: (tab: EditorTab) => void;
   mode: "making" | "curing";
@@ -45,7 +48,6 @@ export default function WorkbenchPage({
   recipe,
   result,
   baseline,
-  baselineName,
   tab,
   setTab,
   mode,
@@ -87,11 +89,8 @@ export default function WorkbenchPage({
 
   return (
     <>
-      <div className="page-heading">
-        <div>
-          <h1>Recipe workbench</h1>
-          <p>Build a recipe, compare changes, and record a batch.</p>
-        </div>
+      <div className="page-heading workbench-heading">
+        <h1>Recipe workbench</h1>
         <div className="heading-actions">
           <button
             className="button secondary"
@@ -102,107 +101,127 @@ export default function WorkbenchPage({
             {baseline ? "Replace baseline" : "Pin baseline"}
           </button>
           <button
-            className="button primary"
-            disabled={!result.calc}
-            onClick={onSaveRecipe}
-          >
-            <WorkspaceIcon name="recipes" size={17} /> Save & open library
-          </button>
-          <button
-            className="button secondary batch-action"
+            className="button secondary"
             disabled={!result.calc}
             onClick={onSaveExperiment}
           >
             <WorkspaceIcon name="notebook" size={17} />
             Record & open notebook
           </button>
+          <button
+            className="button primary"
+            disabled={!result.calc}
+            onClick={onSaveRecipe}
+          >
+            <WorkspaceIcon name="recipes" size={17} /> Save & open library
+          </button>
         </div>
       </div>
-      <div className="scope-banner">
-        <Info size={16} aria-hidden="true" />
-        <span>
-          <strong>Calculated amounts; example time curves.</strong> Charts do
-          not tell you when soap is ready to use.
-        </span>
-        <button onClick={() => onNavigate("model")}>
-          Assumptions <ArrowRight size={15} aria-hidden="true" />
-        </button>
-      </div>
-      <div className="workbench-readout" aria-label="Calculated lye and water">
-        {result.calc ? (
-          <div className="workbench-amounts">
-            {baseline && <span className="readout-label">Current recipe</span>}
-            <strong>NaOH reagent {fmt(result.calc.lye)} g</strong>
-            <strong>Added water {fmt(result.calc.water)} g</strong>
-            {baseline && (
-              <span className="readout-baseline">
-                Pinned baseline · {fmt(baseline.lye)} g NaOH ·{" "}
-                {fmt(baseline.water)} g water
-              </span>
-            )}
+      <div className="workbench-summary">
+        <div className="workbench-readout">
+          {result.calc ? (
+            <div
+              className="workbench-amounts"
+              role="group"
+              aria-label="Calculated lye and water"
+            >
+              <div>
+                <span>
+                  <FlaskConical size={16} aria-hidden="true" /> NaOH reagent
+                </span>
+                <strong>
+                  {fmt(result.calc.lye)} <small>g</small>
+                </strong>
+                {baseline && <span>Baseline {fmt(baseline.lye)} g</span>}
+              </div>
+              <div>
+                <span>
+                  <Droplet size={16} aria-hidden="true" /> Added water
+                </span>
+                <strong>
+                  {fmt(result.calc.water)} <small>g</small>
+                </strong>
+                {baseline && <span>Baseline {fmt(baseline.water)} g</span>}
+              </div>
+            </div>
+          ) : (
+            <span role="status">Calculated amounts paused</span>
+          )}
+          {result.invalidTab ? (
+            <button
+              className="text-button"
+              onClick={() => {
+                if (result.invalidTab === tab) focusInput();
+                else if (result.invalidTab) {
+                  focusInvalid.current = true;
+                  setTab(result.invalidTab);
+                }
+              }}
+            >
+              Go to {result.invalidTab}
+            </button>
+          ) : (
+            <a
+              href={result.calc ? "#recipe-timeline" : "#workbench-results"}
+              className="text-button"
+            >
+              {result.calc ? "Timeline" : "View details"}{" "}
+              <ArrowDown size={15} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+        <div className="scope-banner">
+          <div>
+            <Info size={17} aria-hidden="true" />
+            <strong>Calculated amounts and example curves</strong>
+            <p>Time curves cannot tell you when soap is ready to use.</p>
+            <ReferenceLink page="model">
+              Model assumptions <ArrowRight size={14} aria-hidden="true" />
+            </ReferenceLink>
           </div>
-        ) : (
-          <span role="status">Calculated amounts paused</span>
-        )}
-        {result.invalidTab ? (
-          <button
-            className="text-button"
-            onClick={() => {
-              if (result.invalidTab === tab) focusInput();
-              else if (result.invalidTab) {
-                focusInvalid.current = true;
-                setTab(result.invalidTab);
-              }
-            }}
-          >
-            Go to {result.invalidTab}
-          </button>
-        ) : (
-          <a href="#workbench-results" className="text-button">
-            {result.calc ? "Timeline ↓" : "View details ↓"}
-          </a>
-        )}
+          <img src={soapBars} width="176" height="97" alt="" />
+        </div>
       </div>
-      <div
-        className={`workbench-learning-link${showPractice ? " practice-entry" : ""}`}
-      >
-        <ReferenceLink page="learn" fragment="learn-recipe">
-          <WorkspaceIcon name="learn" size={18} />
-          Try a practice recipe
-        </ReferenceLink>
-        {showPractice && (
-          <span className="caption">Practice uses a separate recipe.</span>
-        )}
+      <div className="workbench-tools">
+        <div className="workbench-learning-link">
+          <ReferenceLink page="learn" fragment="learn-recipe">
+            <WorkspaceIcon name="learn" size={18} />
+            Try a practice recipe
+          </ReferenceLink>
+          {showPractice && (
+            <span className="caption">Practice uses a separate recipe.</span>
+          )}
+        </div>
+        <details className="workflow-help">
+          <summary>Quick guide</summary>
+          <ol className="workflow-steps">
+            <li>
+              <WorkspaceIcon name="oils" />
+              <div>
+                <strong>Enter inputs</strong>
+                <p>Enter oil weights and check your supplier’s lye data.</p>
+              </div>
+            </li>
+            <li>
+              <WorkspaceIcon name="preferences" />
+              <div>
+                <strong>Set conditions</strong>
+                <p>Set water, additives and making conditions.</p>
+              </div>
+            </li>
+            <li>
+              <WorkspaceIcon name="notebook" />
+              <div>
+                <strong>Compare & record</strong>
+                <p>
+                  Pin a recipe to compare changes. Save it to reuse, or record a
+                  batch to add measurements.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </details>
       </div>
-      <details className="workflow-help">
-        <summary>Quick guide</summary>
-        <ol className="workflow-steps">
-          <li>
-            <WorkspaceIcon name="oils" />
-            <div>
-              <strong>Enter inputs</strong>
-              <p>Enter oil weights and check your supplier’s lye data.</p>
-            </div>
-          </li>
-          <li>
-            <WorkspaceIcon name="preferences" />
-            <div>
-              <strong>Set conditions</strong>
-              <p>Set water, additives and making conditions.</p>
-            </div>
-          </li>
-          <li>
-            <WorkspaceIcon name="notebook" />
-            <div>
-              <strong>Compare & record</strong>
-              <p>
-                Pin a recipe to compare changes. Save it to reuse, or record a
-                batch to add measurements.
-              </p>
-            </div>
-          </li>
-        </ol>
-      </details>
       <div className="workbench-grid">
         <div ref={inputs} tabIndex={-1}>
           <RecipeEditor
@@ -219,11 +238,6 @@ export default function WorkbenchPage({
             <ResultsPanel
               calc={result.calc}
               baseline={baseline}
-              baselineName={
-                (baseline &&
-                  `Pinned baseline · ${baselineName} · ${baseline.r.lyeMode === "manual" ? "manual NaOH" : `${baseline.r.discount}% discount`} · ${fmt(baseline.totalOil)} g oils`) ||
-                undefined
-              }
               clearBaseline={onClearBaseline}
               mode={mode}
               hours={hours}

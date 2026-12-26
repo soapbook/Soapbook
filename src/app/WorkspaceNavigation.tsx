@@ -131,7 +131,7 @@ export default function WorkspaceNavigation({
           alt=""
         />
         <div className="brand-wordmark">
-          soapbook<span>SOAP RESEARCH NOTEBOOK</span>
+          soapbook<span>Research notebook</span>
         </div>
       </a>
       <button
@@ -146,7 +146,6 @@ export default function WorkspaceNavigation({
       </button>
       <nav aria-label="Main navigation">{renderLinks(groups)}</nav>
       <div className="mobile-navigation">
-        <span>{pageLabels[page]}</span>
         <button
           type="button"
           className="button secondary"
@@ -225,8 +224,7 @@ export default function WorkspaceNavigation({
         <nav aria-label="All pages">{renderLinks(matchingGroups)}</nav>
       </dialog>
       <div className="sidebar-bottom">
-        <span className="sidebar-records">Records saved in this browser</span>
-        <span className="version">RESEARCH PREVIEW · v{version}</span>
+        <span className="version">Research preview v{version}</span>
       </div>
     </aside>
   );

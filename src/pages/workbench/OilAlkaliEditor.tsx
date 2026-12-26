@@ -44,8 +44,8 @@ export default function OilAlkaliEditor({
   return (
     <>
       <div className="section-label">
-        <span>OIL BLEND</span>
-        <span>WEIGHT / g</span>
+        <span>Oil blend</span>
+        <span>Weight (g)</span>
       </div>
       {noOilMass && (
         <small
@@ -97,20 +97,23 @@ export default function OilAlkaliEditor({
             />
           </div>
           <p className="caption blend-drag-hint">
-            Drag dividers to rebalance. ← →: 0.1 g · Shift: 1 g. Oil total stays
-            fixed.
+            Drag dividers to rebalance at a fixed total. Use ← → for 0.1 g or
+            Shift + ← → for 1 g.
           </p>
           <p className="blend-readout">
-            <span>
-              {activeOil
-                ? `${(active ?? 0) + 1}. ${oilById(activeOil.id).name}`
-                : "Select an oil number below"}
-            </span>
-            <span>
-              {activeOil
-                ? `${fmt(activeOil.grams)} g · ${fmt((activeOil.grams / calculation.totalOil) * 100)}%`
-                : "to inspect its share"}
-            </span>
+            {activeOil && active !== null ? (
+              <>
+                <span>
+                  {active + 1}. {oilById(activeOil.id).name}
+                </span>
+                <span>
+                  {fmt(activeOil.grams)} g ·{" "}
+                  {fmt((activeOil.grams / calculation.totalOil) * 100)}%
+                </span>
+              </>
+            ) : (
+              "Select a number to inspect an oil."
+            )}
           </p>
           <BarDetailsToggle
             expanded={showBars}
@@ -313,7 +316,7 @@ export default function OilAlkaliEditor({
         </strong>
       </div>
       <div className="section-label">
-        <span>ALKALI & WATER</span>
+        <span>Alkali & water</span>
       </div>
       <label className="field">
         <span>Alkali entry</span>

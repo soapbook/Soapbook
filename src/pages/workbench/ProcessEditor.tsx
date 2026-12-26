@@ -20,7 +20,7 @@ export default function ProcessEditor({
   return (
     <>
       <div className="section-label">
-        <span>MAKING CONDITIONS</span>
+        <span>Making conditions</span>
       </div>
       <div className="segmented">
         <button
@@ -143,7 +143,7 @@ export default function ProcessEditor({
           step={0.25}
         />
         <div className="section-label">
-          <span>REACTION SCENARIO</span>
+          <span>Reaction scenario</span>
           <span className="assumption">Example curve</span>
         </div>
         <Field
@@ -169,7 +169,7 @@ export default function ProcessEditor({
           max={100}
         />
         <div className="section-label">
-          <span>DRYING SCENARIO</span>
+          <span>Drying scenario</span>
           <span className="assumption">Example curve</span>
         </div>
         <Field

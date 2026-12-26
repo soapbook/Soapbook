@@ -5,6 +5,24 @@ counts, palettes, formats and publication hashes are historical evidence, not
 instructions to reproduce the current setup. Use [AGENTS](../AGENTS.md) for check
 requirements and [STORAGE](STORAGE.md) for current record-handling rules.
 
+## Workspace navigation and recipe timeline — 26 December 2026
+
+- Managed Chromium 160 on loopback checked the workbench and page index with
+  isolated records. Checked all 15 pages for horizontal page overflow at
+  320, 390, 768, 800, 1024, 1120, 1280 and 1440 CSS pixels in light mode and
+  in dark mode with larger text. No page-wide overflow was observed.
+- Pinned a baseline, changed the first oil mass and compared making and
+  curing scenarios. The Timeline link focused the graph section at 320 px.
+  Hovering and clicking day 14, then pressing Arrow Right and stepping
+  forward, gave days 14, 14.5 and 15. Toggled the rate band and baseline.
+  Reduced motion disabled playback and left stepping available.
+- Checked keyboard page search, mobile navigation, Backups focus return,
+  editor tabs and a cleared oil weight. The unsaved status appeared, saving
+  was disabled and the correction shortcut returned to the invalid input.
+  Lint, formatting, 188 tests and the build passed. No application console
+  errors were observed during the checks. Other engines, physical touch
+  input and assistive technology were outside this pass.
+
 ## Save recovery and study reading ages — 25 December 2026
 
 - The previous build saved a draft mass under a different age after the study

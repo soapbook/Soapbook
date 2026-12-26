@@ -16,6 +16,7 @@ See the [project notice](../../NOTICE) for scope.
 | `ingredient-family-icons.svg`  | Nine ingredient-family symbols at 36/20 px; paths live in `src/shared/IngredientIcon.tsx`. |
 | `workspace-icons.svg`          | Icon contact sheet; application paths live in `src/shared/WorkspaceIcon.tsx`.              |
 | `soap-reaction.svg`            | Light/dark learning diagram; geometry lives in `src/shared/SoapReaction.tsx`.              |
+| `workbench-soap.svg`           | Cut soap bars and olive sprig beside the workbench guidance.                               |
 | `paper-fibres.svg`             | Sparse strokes and flecks behind the main page.                                            |
 | `book-stitches.svg`            | Fine vertical running seam on working sheets.                                              |
 | `book-stitches-horizontal.svg` | Matching horizontal seam on working sheets.                                                |
@@ -98,7 +99,7 @@ The shared edge treatments are explicit classes on outer surfaces:
 
 Seam geometry uses 0.7 px threads on a 24 px repeat. Its centerline sits about
 3 px inside the border rather than the former 9 px inset. Both treatments inherit
-`--line-strong` through `--binding-ink` at 0.48 opacity in each theme. No extra
+`--line-strong` through `--binding-ink` at 0.32 opacity in light mode and 0.38 in dark mode. No extra
 padding is reserved, and the former stacked-page outlines are removed. Apply
 these roles to outer surfaces rather than nesting decorated panels inside one
 another. Inputs, controls and quantitative charts keep their existing styling.
@@ -110,7 +111,7 @@ with the scrolling index and scrollbar ending before it. The strip has the
 cover background and spans the desktop viewport; content positions stay fixed.
 It becomes a horizontal fold within
 the mobile index's lower edge, below its scrollbar in a reserved 8 px strip.
-The header uses the matching horizontal cover hem. These folds share the neutral binding token and add no layout width.
+The header uses the matching horizontal cover hem. The sidebar uses the lighter cover ink on spruce and the header uses the neutral binding ink. Neither adds layout width.
 
 Overcast stitches meet the owning surface's boundary and turn inward: left from
 right edges and upward from bottom edges. The masks contain only the thread,
@@ -124,20 +125,25 @@ Index links have a rounded tab end and a colored leading mark for the active
 page, together with the existing bookmark and `aria-current` semantics.
 Buttons use soft elliptical corners, a fine upper glint and shallow lower
 facet, with explicit highlight/shade theme tokens. Secondary buttons have a
-solid inset surface; header backup controls use the workspace teal palette.
+solid paper surface and a fine outline. The page finder and mobile index
+button use a light outline on the cover.
 Pressed buttons deepen their inset shade, with a small press contraction when
 workspace motion is allowed. Navigation symbols tilt on hover/focus and select
 chevrons turn when opened under the same motion setting. Focus rings, labels,
 disabled appearance and selected toggle cues remain independent of these details.
 Print/forced-colors restore simple boundaries and omit the folds and facets.
 
-Page headings use a 32 px gap to the following content, without a decorative
-rule. Library counts, guides, research disclosures and inner section headings
+The workbench illustration uses its own flat palette on a transparent canvas.
+The same SVG ships in both themes via `?no-inline`. It is decorative and stays
+outside the chart and the sticky readout. The illustration represents no
+specific recipe or measurement.
+
+Page headings use a 32 px gap to the following content on desktop, reduced
+to 20 px on the workbench. Library counts, guides, research disclosures and inner section headings
 also use spacing rather than additional horizontal lines. Keep table row rules,
 control boundaries and chart keys where they communicate structure or state.
-The earlier chapter rule and floating soap-and-bubble ornament have been removed.
-All details are decorative pseudo-elements, ignore pointer events and have no
-accessible content. They use no animation, noise filters or new gradients.
+The fibres and seams are decorative pseudo-elements, ignore pointer events
+and have no accessible content. They use no animation, noise filters or new gradients.
 Print and forced-colors modes omit decorative marks and restore simple borders
 on sheets; printing removes surface shadows. Selection and focus cues remain
 independent of the decorative edges.

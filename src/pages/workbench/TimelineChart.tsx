@@ -1,5 +1,9 @@
-import { Temperature, useReducedMotion } from "../../shared/PreferencesContext";
-import { useEffect, useMemo, useState } from "react";
+import {
+  Temperature,
+  usePreferences,
+  useReducedMotion,
+} from "../../shared/PreferencesContext";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { z } from "zod";
 import { IconButton } from "../../shared/ui";
 import useTabState from "../../shared/useTabState";
@@ -15,13 +19,6 @@ import {
 } from "lucide-react";
 import { fmt, inventory, timeline } from "../../domain/model";
 import type { Calculation, Point } from "../../domain/model";
-
-const W = 760,
-  H = 250,
-  L = 114,
-  R = 36,
-  T = 34,
-  B = 44;
 
 function sampleAt(
   calc: Calculation,
@@ -55,6 +52,23 @@ export default function TimelineChart({
   stateKey: string;
 }) {
   const reducedMotion = useReducedMotion();
+  const { largerText } = usePreferences();
+  const container = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(640);
+  useEffect(() => {
+    if (!container.current) return;
+    const observer = new ResizeObserver(([entry]) =>
+      setWidth(Math.max(240, Math.round(entry.contentRect.width))),
+    );
+    observer.observe(container.current);
+    return () => observer.disconnect();
+  }, []);
+  // Keep SVG units near CSS pixels so labels and the marker stay legible.
+  const height = Math.max(190, Math.min(270, Math.round(width * 0.33)));
+  const left = largerText ? 76 : 64;
+  const right = 26;
+  const top = 42;
+  const bottom = 34;
   const [playing, setPlaying] = useState(false);
   const [preview, setPreview] = useState<number | null>(null);
   const [showBand, setShowBand] = useTabState(
@@ -73,7 +87,7 @@ export default function TimelineChart({
     [baseline, mode],
   );
   const end = mode === "making" ? 72 : 1344;
-  const tickHours = mode === "making" ? 12 : 7 * 24;
+  const tickHours = (mode === "making" ? 12 : 7 * 24) * (width < 410 ? 2 : 1);
   const { x, y, value, min, max, band, currentPath, comparisonPath } =
     useMemo(() => {
       const value = (p: Point) => (mode === "making" ? p.conversion : p.mass);
@@ -84,9 +98,11 @@ export default function TimelineChart({
         mode === "making" ? 0 : Math.floor(Math.min(...all) / 100) * 100;
       const max =
         mode === "making" ? 100 : Math.ceil(Math.max(...all) / 100) * 100;
-      const x = (h: number) => L + (h / end) * (W - L - R);
+      const x = (h: number) => left + (h / end) * (width - left - right);
       const y = (v: number) =>
-        H - B - ((v - min) / (max - min || 1)) * (H - T - B);
+        height -
+        bottom -
+        ((v - min) / (max - min || 1)) * (height - top - bottom);
       const coordinate = (p: Point) =>
         `${x(p.hours).toFixed(2)},${y(value(p)).toFixed(2)}`;
       const path = (samples: Point[]) =>
@@ -110,7 +126,7 @@ export default function TimelineChart({
         currentPath: path(points),
         comparisonPath: comparison ? path(comparison) : null,
       };
-    }, [points, comparison, mode, end]);
+    }, [points, comparison, mode, end, width, height, left]);
   const step = mode === "making" ? 0.5 : 12;
   const inspectedHours = preview ?? hours;
   const active = sampleAt(calc, points, inspectedHours, step);
@@ -163,18 +179,18 @@ export default function TimelineChart({
     point.x = clientX;
     point.y = clientY;
     const position = point.matrixTransform(matrix.inverse());
-    return (
-      Math.round(
-        (Math.max(0, Math.min(1, (position.x - L) / (W - L - R))) * end) / step,
-      ) * step
-    );
+    const fraction = (position.x - left) / (width - left - right);
+    const clamped = Math.max(0, Math.min(1, fraction));
+    return Math.round((clamped * end) / step) * step;
   };
   const shownValue = (point: typeof active) =>
     `${fmt(value(point))}${mode === "making" ? "%" : " g"}`;
   const selectedValue = fmt(value(selected));
   const delta = compared ? value(active) - value(compared) : 0;
+  const markerX = x(inspectedHours);
+  const labelX = Math.min(width - 46, markerX);
   return (
-    <div className="chart-wrap">
+    <div className="chart-wrap" ref={container}>
       <div className="chart-legend">
         <span>
           <i className="curve-key" aria-hidden="true" />
@@ -212,7 +228,7 @@ export default function TimelineChart({
         onClick={(e) => {
           selectTime(pointerTime(e.currentTarget, e.clientX, e.clientY));
         }}
-        viewBox={`0 0 ${W} ${H}`}
+        viewBox={`0 0 ${width} ${height}`}
         role="img"
         aria-label={
           mode === "making"
@@ -226,12 +242,17 @@ export default function TimelineChart({
             <g key={i}>
               <line
                 className="grid-line"
-                x1={L}
-                x2={W - R}
+                x1={left}
+                x2={width - right}
                 y1={y(v)}
                 y2={y(v)}
               />
-              <text className="axis" x={L - 10} y={y(v) + 4} textAnchor="end">
+              <text
+                className="axis"
+                x={left - 10}
+                y={y(v) + 4}
+                textAnchor="end"
+              >
                 {mode === "curing" && v >= 10000
                   ? `${fmt(v / 1000, v % 1000 === 0 ? 0 : 1)}k`
                   : fmt(v, 0)}
@@ -247,7 +268,7 @@ export default function TimelineChart({
               key={i}
               className="axis"
               x={x(h)}
-              y={H - 14}
+              y={height - 12}
               textAnchor="middle"
             >
               {Math.round(mode === "making" ? h : h / 24)}
@@ -269,18 +290,29 @@ export default function TimelineChart({
           d={currentPath}
           fill="none"
           stroke="var(--series-current)"
-          strokeWidth="2.8"
+          strokeWidth="2.5"
         />
         <line
-          x1={x(inspectedHours)}
-          x2={x(inspectedHours)}
-          y1={T}
-          y2={H - B}
-          stroke="var(--muted)"
+          x1={markerX}
+          x2={markerX}
+          y1={32}
+          y2={height - bottom}
+          stroke="var(--series-current)"
           strokeDasharray="3 4"
         />
+        <rect
+          x={labelX - 38}
+          y="6"
+          width="76"
+          height="24"
+          rx="6"
+          fill="var(--primary)"
+        />
+        <text x={labelX} y="22" textAnchor="middle" className="timeline-marker">
+          {timeLabel(inspectedHours)}
+        </text>
         <circle
-          cx={x(inspectedHours)}
+          cx={markerX}
           cy={y(value(active))}
           r="5"
           fill="var(--series-current)"
@@ -289,7 +321,7 @@ export default function TimelineChart({
         />
         {compared && showBaseline && (
           <circle
-            cx={x(inspectedHours)}
+            cx={markerX}
             cy={y(value(compared))}
             r="5"
             fill="var(--paper)"
