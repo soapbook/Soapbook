@@ -26,6 +26,7 @@ import ResultsPanel from "../workbench/ResultsPanel";
 import RecipeDetails from "./RecipeDetails";
 import Select from "../../shared/Select";
 import { IconButton } from "../../shared/ui";
+import { oilColor } from "../../shared/palette";
 import { exampleRecipes } from "../../data/exampleRecipes";
 
 type Props = {
@@ -270,10 +271,7 @@ export default function RecipeLibraryPage({
         <span>
           <strong>{recipes.filter((r) => r.archived).length}</strong> archived
         </span>
-        <small>
-          {exampleRecipes.length} built-in examples · Saved recipes stay in this
-          browser and its backups
-        </small>
+        <small>Saved recipes stay in this browser and its backups.</small>
       </div>
       {error && (
         <div className="error" role="alert">
@@ -318,29 +316,44 @@ export default function RecipeLibraryPage({
           </span>
         </summary>
         <p className="caption">
-          Five fragrance-free, 1,000 g oil examples—not tested recipes. Starting
-          settings: 5% lye discount, 98% NaOH purity and 33% solution
-          concentration. Check supplier data before making a batch.
+          Each example uses 1,000 g of oils, a 5% lye discount, 98% NaOH purity
+          and 33% solution concentration. These fragrance-free recipes are
+          untested. Check supplier data before making a batch.
         </p>
-        <div className="example-recipe-grid">
-          {exampleRecipes.map(({ recipe, note }) => (
-            <div className="example-recipe" key={recipe.name}>
-              <strong>{recipe.name}</strong>
-              <span>
+        <ul className="example-list">
+          {exampleRecipes.map(({ recipe, note }, index) => (
+            <li className="example-recipe" key={recipe.name}>
+              <strong id={`example-${index}`}>
+                <WorkspaceIcon
+                  className={recipe.method}
+                  name={recipe.method === "hot" ? "heated" : "mix"}
+                />
+                {recipe.name}
+              </strong>
+              <div className="example-blend">
+                <div className="example-blend-bar" aria-hidden="true">
+                  {recipe.oils.map((oil) => (
+                    <span
+                      key={oil.id}
+                      style={{ flex: oil.grams, background: oilColor(oil.id) }}
+                    />
+                  ))}
+                </div>
                 {recipe.oils
                   .map((oil) => `${oil.grams / 10}% ${oil.id}`)
-                  .join(" · ")}
-              </span>
-              <small>{note}</small>
+                  .join(", ")}
+              </div>
+              <p>{note}</p>
               <button
                 className="button small secondary"
+                aria-describedby={`example-${index}`}
                 onClick={() => add(recipe, `Example starting point: ${note}`)}
               >
-                <Plus size={14} /> Save a copy
+                <Plus size={14} aria-hidden="true" /> Save a copy
               </button>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </details>
       <div className="recipe-library-grid">
         <aside
@@ -519,13 +532,11 @@ export default function RecipeLibraryPage({
         >
           {selected ? (
             <>
-              <section className="panel sheet">
+              <section className="panel sheet saved-recipe">
                 <div className="panel-heading">
                   <div>
-                    <span className="eyebrow">
-                      {selected.archived
-                        ? "ARCHIVED RECIPE"
-                        : "SAVED FORMULATION"}
+                    <span className="caption">
+                      {selected.archived ? "Archived recipe" : "Saved recipe"}
                     </span>
                     <h2>{selected.recipe.name}</h2>
                   </div>
@@ -541,13 +552,23 @@ export default function RecipeLibraryPage({
                   Saved model {selected.modelVersion} · Calculations use{" "}
                   {MODEL_VERSION}
                 </p>
+                {result.calc && (
+                  <dl className="saved-amounts">
+                    <div>
+                      <dt>Total oils</dt>
+                      <dd>{fmt(result.calc.totalOil)} g</dd>
+                    </div>
+                    <div>
+                      <dt>NaOH reagent</dt>
+                      <dd>{fmt(result.calc.lye)} g</dd>
+                    </div>
+                    <div>
+                      <dt>Added water</dt>
+                      <dd>{fmt(result.calc.water)} g</dd>
+                    </div>
+                  </dl>
+                )}
                 <div className="recipe-actions">
-                  {result.calc && (
-                    <strong>
-                      NaOH reagent {fmt(result.calc.lye)} g · added water{" "}
-                      {fmt(result.calc.water)} g
-                    </strong>
-                  )}
                   <button
                     className="button secondary"
                     onClick={() => {
@@ -557,10 +578,9 @@ export default function RecipeLibraryPage({
                       );
                     }}
                   >
-                    Compare with another recipe
+                    <WorkspaceIcon name="comparison" size={16} /> Compare
+                    recipes
                   </button>
-                </div>
-                <div className="recipe-actions">
                   <IconButton
                     label={
                       selected.favorite
@@ -599,19 +619,21 @@ export default function RecipeLibraryPage({
                     <Archive size={15} />
                     {selected.archived ? "Restore" : "Archive"}
                   </button>
-                  <button
-                    className="button small secondary"
-                    onClick={() => setConfirm("replace")}
-                  >
-                    Update from workbench
-                  </button>
-                  <button
-                    className="icon-button"
-                    aria-label="Delete saved recipe"
-                    onClick={() => setConfirm("delete")}
-                  >
-                    <Trash2 size={16} />
-                  </button>
+                  <div className="recipe-actions">
+                    <button
+                      className="button small secondary"
+                      onClick={() => setConfirm("replace")}
+                    >
+                      Update from workbench
+                    </button>
+                    <button
+                      className="icon-button"
+                      aria-label="Delete saved recipe"
+                      onClick={() => setConfirm("delete")}
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  </div>
                 </div>
                 {confirm && (
                   <div className="recipe-confirm" role="alert">
@@ -664,13 +686,6 @@ export default function RecipeLibraryPage({
                         Cancel
                       </button>
                     </div>
-                  </div>
-                )}
-                {result.calc && (
-                  <div className="snapshot-summary">
-                    <span>{fmt(result.calc.totalOil)} g oils</span>
-                    <span>{fmt(result.calc.lye)} g NaOH reagent</span>
-                    <span>{fmt(result.calc.water)} g added water</span>
                   </div>
                 )}
                 <RecipeNotes

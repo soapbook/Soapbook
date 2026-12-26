@@ -5,6 +5,21 @@ counts, palettes, formats and publication hashes are historical evidence, not
 instructions to reproduce the current setup. Use [AGENTS](../AGENTS.md) for check
 requirements and [STORAGE](STORAGE.md) for current record-handling rules.
 
+## Recipe library comparison layout — 26 December 2026
+
+- Managed Chromium 160 on loopback rendered all five example blends. At
+  320 px the bar widths matched the printed percentages after rounding.
+  Saved copies of the olive/coconut and hot tallow examples by keyboard,
+  selected a comparison and inspected both recipes in light and dark modes.
+  Checked the Compare recipes shortcut, making playback and pause, and
+  keyboard selection of hour 72 and day 56.
+- At tablet widths the results had split numbers across lines even when
+  the page itself fit. Checked the revised comparison at 15 widths from
+  320 to 1440 CSS pixels, including 781, 840 and 1001. No split result
+  numbers, page-wide overflow or application console errors were observed.
+  These checks used isolated records and did not cover other browser engines,
+  physical touch input or assistive technologies.
+
 ## Workspace navigation and recipe timeline — 26 December 2026
 
 - Managed Chromium 160 on loopback checked the workbench and page index with

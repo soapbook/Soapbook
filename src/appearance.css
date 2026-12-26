@@ -990,14 +990,9 @@ main :is(p, dd, li) a:not(.button, .text-button) {
   color: var(--ink);
   overflow-wrap: anywhere;
 }
-@media (min-width: 461px) {
-  .results-sheet .metric {
-    display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-  }
+@container (max-width: 500px) {
   .results-sheet .metric > strong {
-    grid-area: auto;
+    font-size: 25px;
   }
 }
 .heading-actions {
@@ -1494,8 +1489,7 @@ main :is(p, dd, li) a:not(.button, .text-button) {
 }
 .recipe-card,
 .experiment-item,
-.oil-choices label,
-.example-recipe {
+.oil-choices label {
   border-radius: 8px;
 }
 .recipe-card.active,
@@ -1509,6 +1503,105 @@ main :is(p, dd, li) a:not(.button, .text-button) {
 .recipe-library-summary {
   border-block: 0;
   padding-block: 0;
+}
+.recipe-library-summary small {
+  font-size: 12px;
+}
+@media (max-width: 460px) {
+  .recipe-library-summary {
+    gap: 10px 16px;
+    font-size: 13px;
+  }
+  .recipe-library-summary strong {
+    margin-right: 0;
+    font-size: 18px;
+  }
+}
+.saved-recipe .panel-heading {
+  margin-bottom: 8px;
+}
+.saved-recipe h2 {
+  font-size: 19px;
+}
+.saved-recipe .recipe-actions .button {
+  min-height: 40px;
+  white-space: normal;
+}
+.saved-recipe > .two-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  margin-top: 16px;
+}
+.saved-amounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin: 16px 0;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--teal-soft);
+}
+.saved-amounts dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+.saved-amounts dd {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 460px) {
+  .saved-amounts {
+    display: grid;
+  }
+  .saved-amounts > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .saved-amounts dd {
+    margin: 0;
+    font-size: 16px;
+  }
+}
+.example-recipes > summary {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+.example-recipes > .caption {
+  margin-top: 12px;
+}
+.example-recipe {
+  border-top: 1px solid var(--line);
+  line-height: 1.5;
+}
+.example-recipe strong {
+  text-wrap: balance;
+}
+.example-recipe strong .cold {
+  color: var(--teal);
+}
+.example-recipe strong .hot {
+  color: var(--coral);
+}
+.example-recipe p,
+.example-blend {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.example-blend {
+  font-variant-numeric: tabular-nums;
+}
+.example-blend-bar span + span {
+  box-shadow: inset 1px 0 var(--paper);
+}
+.larger-text .example-blend {
+  font-size: 15px;
 }
 .recipe-browse-options {
   margin-bottom: 14px;
@@ -1731,9 +1824,6 @@ details > summary {
   .workbench-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .results-sheet > .metrics {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 @media (max-width: 1060px) {
   .workbench-summary {
@@ -1857,9 +1947,6 @@ details > summary {
   .recipe-panel {
     margin-bottom: 8px;
   }
-  .results-sheet .metric > strong {
-    font-size: 26px;
-  }
 }
 @media (max-width: 460px) {
   .workbench-amounts svg,
@@ -1905,9 +1992,6 @@ details > summary {
   .sidebar .navigation-dialog nav {
     grid-template-columns: minmax(0, 1fr);
   }
-  .results-sheet > .metrics {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .brand-wordmark span {
     display: none;
   }
@@ -1917,9 +2001,6 @@ details > summary {
   }
   .brand {
     gap: 8px;
-  }
-  .results-sheet .metric > strong {
-    font-size: 25px;
   }
   .editor-tabs button {
     font-size: 12px;
@@ -2075,9 +2156,6 @@ details > summary {
 }
 .recipe-browser {
   position: static;
-}
-.recipe-browser .two-fields {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
 }
 .sap-detail summary {
   min-height: 36px;
