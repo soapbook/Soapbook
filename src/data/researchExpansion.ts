@@ -1,4 +1,5 @@
 import type { Source } from "./research";
+import { lyeConcentrationBasis } from "./glossary";
 import {
   electricityPresetPeriod,
   electricityPresetRelease,
@@ -24,18 +25,19 @@ export const researchExpansion: Source[] = [
         url: "https://www.nature.com/articles/s41598-024-64152-y",
       },
     ],
-    reviewed: "2026-10-07",
+    reviewed: "2026-12-26",
     topic: "Measurements",
     type: "Original study",
-    access: "Full publisher PDF and funding correction reviewed",
+    access:
+      "Full publisher PDF and funding correction reviewed. Rechecked sample preparation, mechanical tests and Figs. 3–5.",
     methods:
-      "Pomace additions to an oil/beeswax soap; cutting, 2 mm probe penetration to 5 mm, wet-surface friction and FTIR; five test repetitions.",
+      "An oil/beeswax base with or without apple or carrot pomace. The authors measured cutting force, peak force during penetration (2 mm probe, 5 mm depth, 1 mm/s), friction on wet synthetic leather and infrared spectra. They report five mechanical test repetitions.",
     finding:
-      "Pomace samples had lower cutting and penetration resistance than controls; friction differences were not significant under the tested conditions.",
+      "Soaps with pomace had lower cutting and peak penetration forces than the control. The authors found no significant difference in sliding friction on wet synthetic leather.",
     limitations:
-      "Independent production-batch replication is unclear; the stated total sample count is inconsistent with the group count. Moisture and cure-age series are absent; raw data require an author request. Mechanical tests and FTIR do not demonstrate skin effects or crystal phases.",
+      "Seven groups at 18 soaps each would give 126, yet the paper reports 114. Independent batch counts are unclear. Figure 5 plots force (N). The conclusion mentions work (mJ) without a comparable series of group results. No moisture or cure-age series establishes how these differences developed.",
     implication:
-      "Record geometry, probe, speed, depth, conditioning and test temperature. Keep peak force, penetration work and indentation depth distinct; adopt no additive bonus or universal hardness coefficient.",
+      "Record geometry, probe, speed, depth, conditioning and test temperature. Keep peak force, penetration work and indentation depth distinct. These tests do not establish skin effects, crystal phases or a general hardness correction.",
     status: "Context only",
   },
   {
@@ -340,18 +342,18 @@ export const researchExpansion: Source[] = [
     publication: "Microchemical Journal · 215, 114259",
     doi: "10.1016/j.microc.2025.114259",
     url: "https://www.sciencedirect.com/science/article/pii/S0026265X25016133",
+    reviewed: "2026-12-26",
     topic: "Modeling",
     type: "Original study",
     access:
-      "Publisher-indexed abstract and highlights reviewed; full methods unavailable",
+      "Publisher-indexed abstract and highlights reviewed. Full methods and validation data unavailable for appraisal.",
     methods:
-      "Used-oil formulation screening and response-surface design, followed by near-infrared hyperspectral calibration.",
+      "Taguchi screening and a central composite design varied NaOH concentration and the NaOH-to-used-oil ratio. The authors calibrated regression models using near-infrared hyperspectral images.",
     finding:
-      "Reports stronger prediction of pH/alkalinity than mechanical hardness; reported hardness-model R² is below 0.60.",
-    limitations:
-      "Spectral calibration requires instrument data and reference assays. The paper uses % w/v alkali concentration, unlike this app’s weighed-reagent % w/w. Validation splits and independent batch coverage need full-text review.",
+      "The authors report R² of 0.83 for pH and below 0.60 for hardness. They label a separate regression result (R² of 0.87) “alkalinity” without specifying a free caustic alkali assay in the abstract.",
+    limitations: `The paper reports NaOH in % w/v (grams per 100 mL of solution). ${lyeConcentrationBasis} The abstract does not establish performance on independent batches.`,
     implication:
-      "Explore local measurement calibration after obtaining data. Split training and validation by independent batch, and never paste its formulation optimum into this calculator.",
+      "Do not enter the published % w/v as a recipe percentage or infer free alkali from pH. A local calibration needs spectra paired with defined reference assays and separate production batches for training and validation.",
     status: "Calibration candidate",
   },
   {
@@ -363,17 +365,18 @@ export const researchExpansion: Source[] = [
     publication: "Processes · 12(6), 1279",
     doi: "10.3390/pr12061279",
     url: "https://www.mdpi.com/2227-9717/12/6/1279",
+    reviewed: "2026-12-26",
     topic: "Additives",
     type: "Original study",
     access: "Publisher PDF reviewed, especially §§2.1–2.5 and Tables 2–4",
     methods:
-      "Used-oil control and orange-peel/coffee-ground additions; four-week conditioning; texture, foam, drying-loss and antioxidant assays.",
+      "Used-oil bars with orange peel, spent coffee grounds or neither were conditioned for four weeks. Tests included foam, drying loss, antioxidant assays and penetration at five sites per bar (5 mm probe, 5 mm depth, 1 mm/s).",
     finding:
-      "Additives altered antioxidant assay responses and reduced measured penetration force in this formulation.",
+      "All six additive groups had lower mean penetration force than the control. Antioxidant assays differed in direction. Mean ABTS radical scavenging was higher in all six groups, while mean ferric reducing power (FRAP) was lower.",
     limitations:
-      "Independent batch replication is unclear. Antioxidant assays do not establish skin benefit or shelf life. Solubility does not demonstrate biodegradation. The reported total-alkali label and zero values require clarification; TFM is an indirect estimate.",
+      "These are comparisons of means. Test sites do not establish independent batch replication. Antioxidant assays cannot establish skin benefit or shelf life, and dissolution cannot demonstrate biodegradation. Total fatty matter was estimated indirectly. The zeros labeled total alkali do not establish zero free caustic alkali.",
     implication:
-      "Record force at fixed penetration separately from indentation depth under fixed load. Measure additive effects rather than assigning universal hardness or antioxidant bonuses.",
+      "Follow oxidation over time under matched storage conditions. Table 3 labels force in g. Verify the instrument units before comparing with newtons. Keep fixed-load indentation depth separate.",
     status: "Context only",
   },
   {
@@ -384,16 +387,17 @@ export const researchExpansion: Source[] = [
     publication: "Processes · 9(3), 529",
     doi: "10.3390/pr9030529",
     url: "https://www.mdpi.com/2227-9717/9/3/529",
+    reviewed: "2026-12-26",
     topic: "Oil data",
     type: "Original study",
     access:
-      "Publisher PDF reviewed, especially §§2.1–2.4 and physicochemical results",
+      "Publisher PDF reviewed. Rechecked the abstract, §§2.1–2.2, Tables 1–3 and the discussion on pp. 6–7.",
     methods:
-      "Fresh and progressively fried rapeseed, sunflower and palm oils; soap texture, oxidation-marker, moisture and foam measurements.",
+      "Rapeseed, sunflower and palm oils were sampled before and during frying. Each soap used the same lye solution dose per mass of oil. After four weeks the authors tested penetration at five sites (5 mm probe, 5 mm depth, 1 mm/s), oxidation markers, moisture and foam.",
     finding:
-      "Hardness changed differently with oil deterioration across the three oil types; oxidation markers also differed.",
+      "At the highest total polar material level, mean penetration force was lower than the unheated control for rapeseed and palm soaps and higher for sunflower soap. Table 3 and the results text agree. The abstract reverses these directions.",
     limitations:
-      "A common lye recipe across oils does not hold effective alkali balance constant. Analytical repeats and multiple probe sites do not establish independent production batches. Used-oil results cannot rank fresh oils universally.",
+      "Intermediate means did not change monotonically. The table labels force in g. A common lye dose does not ensure equal alkali balance across oils. Multiple probe sites and analytical repeats do not establish independent production batches.",
     implication:
       "Track storage/heating history as well as oil identity. Match alkali balance and cure conditions in oil comparisons; assess oxidation and mechanical performance separately.",
     status: "Context only",
@@ -474,19 +478,19 @@ export const researchExpansion: Source[] = [
     title: "The Dreaded Orange Spot",
     authors: "Kevin M. Dunn",
     publication:
-      "Journal of the Handcrafted Soapmakers Guild · Winter 2005/2006; web reprint 2019",
+      "Soap Guild Journal · 2005 · guild web reprint 23 January 2019",
     url: "https://www.soapguild.org/tools-and-resources/resource-center/174/dreaded-orange-spot/",
     topic: "Stability",
     type: "Practitioner experiment",
-    reviewed: "2026-10-09",
+    reviewed: "2026-12-26",
     access:
       "Full author guild article: lye-discount, gas-exposure, vitamin E, citrate, BHT and combination comparisons reviewed",
     methods:
-      "Accelerated aging at 60°C under oxygen/nitrogen; scanner color measurements of reference soaps and additive combinations.",
+      "The author reports two samples per soap, one under oxygen and one under nitrogen. A scanner tracked color saturation during accelerated aging at 60 °C.",
     finding:
-      "Lye discount did not prevent olive-soap discoloration in these tests. Citrate and vitamin E alone did not improve color response; BHT and rosemary oleoresin extract delayed it, and combinations differed.",
+      "Olive soaps at 0% and 10% lye discount began discoloring at similar times. The 10% soap eventually showed more color. Citrate and vitamin E alone gave little change. BHT and rosemary oleoresin extract each delayed discoloration. Adding citrate improved the BHT result but worsened the rosemary result.",
     limitations:
-      "Guild report, not a peer-reviewed kinetic calibration. Limited formulation scope and replication detail; accelerated color change is not a measured room-temperature shelf life or microbial endpoint.",
+      "The gas exposures are different treatments. Independent replication within each condition is unclear. This practitioner report measured accelerated color change and cannot establish room-temperature shelf life or microbial preservation.",
     implication:
       "Screen citrate and antioxidant treatments separately before studying combinations. Record extract identity and color changes without promising DOS prevention or an expiry date.",
     status: "Context only",
@@ -541,24 +545,25 @@ export const researchExpansion: Source[] = [
   },
   {
     id: "nurturehandmadecure",
-    year: null,
-    title: "Cure vs. Saponification: A 30-Day Soap Experiment",
-    authors: "Nurture Handmade; individual author not identified",
-    publication: "Nurture Handmade blog · publication date not displayed",
+    year: 2023,
+    title: "Cure & Cold Process Soap",
+    authors: "Amber Beltran",
+    publication:
+      "Nurture Handmade blog · 26 April 2023 · updated 28 September 2026",
     url: "https://nurturehandmade.com/blogs/nurture-handmade-blog/cure-cold-process-soap-properties",
-    reviewed: "2026-10-14",
+    reviewed: "2026-12-26",
     topic: "Curing",
     type: "Practitioner experiment",
     access:
-      "Full first-party blog page reviewed: formulation, seven timed sample observations, mass record, conclusions and safety statements",
+      "Full first-party article reviewed. Checked the byline, publication metadata, sample assignments and readings in the archived HTML.",
     methods:
-      "One palm-free cold-process batch (40% olive, 30% coconut, 20% shea, 10% castor; stated 5% superfat and 30% lye concentration) supplied seven 12 g end pieces, tested at 1, 5, 10, 15, 20, 25 and 30 days. Mass was measured on a 0.1 g scale; hardness by finger pressure; lather and post-use skin feel were subjective. The author describes Florida summer humidity but gives no measured relative humidity or temperature.",
+      "One batch (40% olive, 30% coconut, 20% shea, 10% castor, stated 5% superfat and 30% lye concentration) supplied seven pieces trimmed to 12.0 g at 24 hours. A different piece was assessed at each age from day 1 to day 30. The author used a 0.1 g scale, finger pressure and subjective lather and skin-feel observations.",
     finding:
-      "The author reports sample mass declining from 12.0 g to 9.9 g by days 25–30, with a 0.4 g gain at day 10 after rainy, humid weather. Finger firmness, hand-lather and personal skin-feel observations also changed over the month.",
+      "The day-10 piece weighed 11.7 g, down 0.3 g from its starting mass. It was 0.4 g heavier than the separate day-5 piece. The day-25 and day-30 pieces each weighed 9.9 g.",
     limitations:
-      "This is one batch: the seven pieces are subsamples, not independent production replicates. Each piece was tested once, and total mass change is not a water-specific assay. A 0.1 g scale is coarse for 12 g samples; finger indentation, lather and one person's skin impressions are not standardized endpoints. No free-alkali or analytical moisture measurement was reported. A 24-hour use observation cannot establish reaction completion or safety, and the source's general claim that cure is only evaporation is not demonstrated by this experiment.",
+      "Different pieces cannot demonstrate a gain between days 5 and 10 or a plateau after day 25. Humidity and temperature were unmeasured. One batch and subjective wash tests cannot establish repeatability, mildness or safety. Neither moisture nor free alkali was assayed.",
     implication:
-      "The humidity-associated mass gain supports recording sample mass and conditioning environment together. Do not fit a general drying curve, set a cure date, or infer mildness or safety from this single-batch report. Future comparisons should use independent batches, logged temperature/relative humidity, repeatable mass measurements, and separate analytical, mechanical and wash endpoints.",
+      "Reweigh the same identified material to measure change. Keep separate pieces for wash tests. Log temperature and relative humidity, and repeat across independent batches. Do not infer a drying rate or a safe cure time from these observations.",
     status: "Context only",
   },
 ];

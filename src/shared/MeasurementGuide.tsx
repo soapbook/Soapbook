@@ -35,11 +35,11 @@ export default function MeasurementGuide() {
                 42.
               </td>
               <td>
-                Same material, balance and geometry; log humidity, airflow and
-                handling losses. Measure temperature/RH near samples, not only
-                at the room sensor. Mass removed for other tests breaks the
-                drying series unless accounted for. Moisture uptake or changing
-                conditions may not fit the monotonic drying scenario.
+                Reweigh the same material on the same balance. Comparing
+                different pieces across days cannot establish a mass gain.
+                Record sample geometry, airflow, temperature and humidity near
+                the samples. Account for handling and sampling losses. Moisture
+                uptake may fall outside the drying scenario.
               </td>
             </tr>
             <tr>
@@ -53,9 +53,11 @@ export default function MeasurementGuide() {
                 temperature and measurement sites. For a fixed-load test, also
                 fix load and dwell time. Lower penetration means greater
                 resistance under that particular test, not a universal hardness
-                rating. A force test instead fixes penetration depth and speed;
-                keep its results separate from cutting force and penetration
-                work. Record the individual readings, not just their average.
+                rating. For a force test, fix depth and speed. Record individual
+                forces in newtons at that depth. Keep peak force over the
+                stroke, cutting force and penetration work in notes with their
+                units. Verify any instrument reading labeled g before
+                conversion.
               </td>
             </tr>
             <tr>
@@ -115,8 +117,10 @@ export default function MeasurementGuide() {
         <EvidenceLinks
           ids={[
             "ezaki1957",
+            "nurturehandmadecure",
             "greenspan1977",
             "lusiak2024",
+            "antonic2021",
             "zayed2024",
             "adigun2019",
             "glevitzky2026",

@@ -8,9 +8,87 @@ Search and primary-source checks began **27 September 2026** and continued on
 28 September. The complete structured bibliography, findings, limitations and
 model implications are in `src/data/research.ts`,
 `src/data/researchExpansion.ts`, `src/data/ingredientResearch.ts`,
-`src/data/ingredientExpansion.ts`, and the
-application's Research library.
+`src/data/ingredientUseResearch.ts`, `src/data/ingredientExpansion.ts` and
+the application's Research library.
 Export the catalog from the app as JSON.
+
+## Findings and measurement review — 26 December 2026
+
+Revisited eight of 66 appraisals. The focus was what the authors actually
+compared, which quantities they reported and what a Soapbook user can measure
+on the same basis. No calculation, coefficient or source classification changed.
+
+### Samples, conditioning and mechanical response
+
+- [Amber Beltran, Nurture Handmade](https://nurturehandmade.com/blogs/nurture-handmade-blog/cure-cold-process-soap-properties).
+  The archived heading, byline and structured metadata identify the author,
+  26 April 2023 publication and 28 September 2026 revision. A different piece
+  from one batch was tested at each age. The day-10 piece was 0.4 g heavier
+  than the day-5 piece but 0.3 g below its own trimmed starting mass. This
+  corrects our October interpretation. There is no paired day-5 to day-10
+  gain and no measured humidity series. Equal final readings on two other
+  pieces cannot establish a plateau.
+- [Antonic et al.](https://www.mdpi.com/2227-9717/9/3/529).
+  Checked the abstract, preparation and test methods, Tables 1–3 and pp. 6–7
+  of the publisher PDF. In Table 3 the final sampled frying stage versus the
+  corresponding unheated control gives lower penetration force for rapeseed
+  and palm and higher force for sunflower. The discussion supports those
+  directions. The abstract reverses them. Intermediate means change direction,
+  so this comparison supplies no monotonic relationship.
+- [Łusiak et al.](https://www.nature.com/articles/s41598-024-54794-3).
+  The PDF's preparation and test descriptions, Figs. 3–5 and conclusions
+  distinguish peak penetration force from work. Figure 5 shows newtons.
+  The work value in the conclusion cannot reconstruct a work series. The
+  control and six treatments at the stated number per group would total 126
+  soaps, whereas the text gives 114. The [author correction](https://www.nature.com/articles/s41598-024-64152-y)
+  concerns funding. The production replicate count remains unclear.
+- [Zayed et al.](https://www.mdpi.com/2227-9717/12/6/1279).
+  Checked §§2.1–2.5 and Tables 2–4. Both this paper and Antonic label the
+  penetration result in g. Retain the original unit until the instrument
+  basis is verified. Their 5 mm probes differ from Łusiak's 2 mm probe even
+  though speed and travel match. Five test sites cannot establish how many
+  independent batches were made.
+
+### Chemical measurements and interpretation
+
+- [Jara-Vélez et al.](https://www.sciencedirect.com/science/article/pii/S0026265X25016133).
+  The publisher-indexed abstract and highlights give NaOH mass per solution
+  volume. Soapbook uses [active NaOH and added lye water](MODEL.md) by mass.
+  Our earlier description incorrectly included reagent impurities. The pH
+  and hardness model results are distinct. The abstract's separate use of
+  “alkalinity” does not identify a free caustic alkali assay. Independent
+  validation by production batch remains unverified.
+- Zayed's Table 4 gives higher mean ABTS and lower mean FRAP readings for
+  every additive group relative to control. These are directions of means,
+  without a claim of significance for every comparison. Neither assay is a
+  storage trial. The zeros under total alkali in Table 2 cannot be used as
+  free alkali measurements. The [ISO 685 catalog scope](https://www.iso.org/standard/69675.html)
+  excludes compounded products. No complete standard was obtained.
+- [Dunn](https://www.soapguild.org/tools-and-resources/resource-center/174/dreaded-orange-spot/).
+  Checked the guild article's sample allocation, scanner measurements, lye
+  discount and additive comparisons. Time to discoloration and eventual color
+  intensity differed as endpoints. Adding citrate had opposite effects with
+  BHT and rosemary extract. The two gases were separate treatments.
+- [Takada et al.](https://www.jstage.jst.go.jp/article/jos/72/11/72_ess23058/_article/-char/en).
+  The publisher abstract describes both single and mixed salt solutions.
+  Filtration effects on immobilization varied by salt. Surface tension and an
+  aquatic response cannot supply a bar-wear or lather coefficient.
+- [Lin and Choong](https://pubs.sciepub.com/jfnr/10/2/8/index.html).
+  Restored the published title. The publisher HTML (§§2–3.1) distinguishes
+  recovered butter per mass of beans from recovery relative to the butter
+  already present. A 36.0% extraction and 79.9% recovery refer to the same
+  treatment. Neither is a saponification value.
+
+### Citation checks
+
+Checked the 28 primary catalog DOIs against Crossref metadata. Of these,
+26 returned records, including the link to the Łusiak correction.
+[DataCite](https://api.datacite.org/dois/10.5281/zenodo.5525420) confirmed
+the Faruk repository record. The [Wahyudi publisher page](https://e-journal.undikma.ac.id/index.php/hydrogen/article/view/14828)
+still displays the printed DOI, for which Crossref returned 404. Retained
+the publisher link and existing caveat. Registry lookups alone do not verify
+findings. The [archive notes](REFERENCE_ARCHIVE.md) separate online checks
+from local source files. Only the eight reappraisals received a new date.
 
 ## Oil reference editions — 26 November 2026
 
@@ -133,9 +211,9 @@ experiment reports:
   hardness/lather observations. It is cataloged as a **Practitioner experiment**
   and **Context only**: all pieces came from one batch, endpoints are subjective,
   humidity was not measured, and a 24-hour use observation does not test free
-  alkali or establish safety. Its reported day-10 mass gain during humid weather
-  supports recording sample mass with conditioning conditions; it does not
-  calibrate the drying model.
+  alkali or establish safety. **Correction, 26 December 2026.** The reported
+  day-10 difference compares separate pieces. Our earlier interpretation as
+  a humidity-associated gain was unsupported.
 
 Social-media screening found [NileRed's 2017 solid-soap](https://www.youtube.com/watch?v=uMBeXHnWhsE)
 and [liquid-soap](https://www.youtube.com/watch?v=VeNDrtB62es) demonstrations.

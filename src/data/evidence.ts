@@ -1,4 +1,5 @@
 import type { Factor } from "../domain/experiments";
+import { lyeConcentrationBasis } from "./glossary";
 
 export const evidenceThemes = [
   {
@@ -25,8 +26,16 @@ export const evidenceThemes = [
     decision:
       "Keep drying, phase structure and mechanical performance separate. A lighter bar is not automatically a harder or longer-lasting bar.",
     action:
-      "Pair whole-batch mass with humidity, conditioning, loss on drying and a defined mechanical test. The water floor remains an assumption.",
-    sources: ["joshi2026", "demul2000", "zayed2024", "cardenas2024"],
+      "Reweigh the same whole batch at each age. Record humidity and any material removed. Use separate samples for loss on drying and mechanical tests. The water floor remains an assumption.",
+    sources: [
+      "ezaki1957",
+      "faruk2021",
+      "nurturehandmadecure",
+      "joshi2026",
+      "demul2000",
+      "zayed2024",
+      "cardenas2024",
+    ],
   },
   {
     id: "additives",
@@ -41,10 +50,16 @@ export const evidenceThemes = [
     id: "measurement",
     title: "Measurement definitions",
     decision:
-      "Oil history, lye concentration units, alkali reporting basis and assay preparation can change the meaning of a comparison.",
+      "A NaOH concentration in grams per 100 mL of solution cannot be entered directly as Soapbook’s percentage by mass. A pH reading cannot quantify free caustic alkali.",
     action:
       "Record free caustic alkali method and NaOH/Na₂O reporting basis; distinguish penetration force from indentation depth and analytical drying loss from batch evaporation.",
-    sources: ["glevitzky2026", "antonic2021", "jaravelez2025", "iso456"],
+    sources: [
+      "glevitzky2026",
+      "antonic2021",
+      "jaravelez2025",
+      "iso456",
+      "iso685",
+    ],
   },
   {
     id: "conditioning",
@@ -125,9 +140,15 @@ export const evidenceThemes = [
   {
     id: "antioxidant-comparison",
     title: "Antioxidants and measured storage outcomes",
-    sources: ["dsmtocopherols", "elcbht", "dunn2005"],
+    sources: [
+      "dsmtocopherols",
+      "elcbht",
+      "dunn2005",
+      "zayed2024",
+      "adigun2019",
+    ],
     decision:
-      "Antioxidant descriptions do not establish survival through alkali exposure or a finished-bar shelf life.",
+      "Antioxidant assays can disagree on the same soap. An assay result or delayed discoloration cannot establish shelf life.",
     action:
       "Compare matched no-antioxidant, tocopherol and synthetic-comparator treatments. Document active assay, carrier, timing, oil lots and storage; retain separate observations for oxidation, color and microbial stability.",
   },
@@ -160,9 +181,8 @@ export const factorEvidence: Record<Factor, FactorEvidence> = {
   },
   concentration: {
     rationale:
-      "The app defines concentration as active NaOH mass divided by active NaOH plus added water, by mass; this is not a % w/v basis.",
-    controls:
-      "Hold oil lots, discount, mixing and mold geometry constant. Record humidity and unmolding time.",
+      "At a fixed active NaOH mass, raising concentration reduces added water. A published % w/v value uses solution volume and cannot be entered directly.",
+    controls: `${lyeConcentrationBasis} Hold oil lots, discount, mixing and mold geometry constant. Record humidity and unmolding time.`,
     measurements:
       "Whole-batch mass, loss on drying, and force or depth under a fixed mechanical protocol.",
     sources: ["jaravelez2025", "demul2000", "zayed2024"],

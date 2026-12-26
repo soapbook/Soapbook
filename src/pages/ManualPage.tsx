@@ -322,10 +322,11 @@ export default function ManualPage({
               begin recording results.
             </li>
             <li>
-              Record whole-batch mass from the same defined start point, plus
-              humidity and handling losses. A sample&apos;s loss on drying is a
-              separate assay; oven mass loss may include material other than
-              water.
+              Choose a common start time and reweigh the same whole batch at
+              each age. Comparing different pieces across days cannot show how
+              much an individual piece gained or lost. Log humidity and handling
+              losses. A separate sample&apos;s oven loss may include material
+              other than water.
             </li>
             <li>
               For physical or chemical tests, record sample ID, day, method and
@@ -395,6 +396,7 @@ export default function ManualPage({
           <EvidenceLinks
             ids={[
               "ezaki1957",
+              "nurturehandmadecure",
               "greenspan1977",
               "lusiak2024",
               "iso456",

@@ -1,5 +1,8 @@
 // Plain-language definitions of the existing model and measurement contracts.
 // Detailed equations, evidence and reporting limits stay in the reference pages.
+export const lyeConcentrationBasis =
+  "Soapbook expresses active NaOH mass as a percentage of the combined mass of active NaOH and added lye water. This excludes reagent impurities and water in other ingredients.";
+
 export const glossary = [
   {
     id: "activation-energy",
@@ -189,8 +192,7 @@ export const glossary = [
     id: "lye-concentration",
     label: "Lye solution concentration",
     aliases: "active NaOH reagent purity water mass fraction strength",
-    definition:
-      "Active NaOH mass as a percentage of active NaOH plus added water, by mass. Reagent impurities and water in other ingredient solutions are excluded from this ratio.",
+    definition: lyeConcentrationBasis,
     reference: "model",
   },
   {

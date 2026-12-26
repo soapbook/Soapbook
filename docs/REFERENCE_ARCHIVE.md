@@ -45,6 +45,22 @@ abstract-only access explicitly. Keep review dates with changed entries; do not
 redate unrelated sources. Update the site, research log and source-rights notes
 with original analysis, without copying article text, tables or figures.
 
+## Findings review — 26 December 2026
+
+Verified the existing 32 documents and 101 artifacts before reusing the
+October 2026 publisher PDFs for Antonic, Zayed, Łusiak and the funding
+correction, plus the archived Nurture Handmade HTML. The [research log](RESEARCH_LOG.md)
+records the sections checked and corrections to our earlier interpretations.
+The original files, dated notes and manifest remain unchanged.
+
+The Lin and Choong and Dunn articles, Takada abstract, Jara-Vélez indexed
+abstract and highlights, ISO 685 scope, Wahyudi landing page and registry
+metadata were checked online. Direct web opens of the Łusiak publisher
+page, the Jara-Vélez repository record and the Faruk Zenodo page were
+unavailable in the review tool. The archived Łusiak PDF and correction,
+publisher-indexed Jara-Vélez material and DataCite metadata for Faruk
+provided the respective evidence. No new source files were archived.
+
 ## Codex portal follow-up — 26 November 2026
 
 The new [Codex text finder](https://codex.fao.org/codex-texts/find-a-codex-text)

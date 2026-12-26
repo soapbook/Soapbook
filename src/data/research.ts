@@ -341,20 +341,21 @@ export const research: Source[] = [
     year: 2023,
     title:
       "Effect of Water Hardness on Acute Aquatic Toxicity of Fatty Acid Salts",
-    authors: "Takada, Kobayashi & Oya",
+    authors: "Noriko Takada, Takeshi Kobayashi & Masaru Oya",
     publication: "Journal of Oleo Science · 72(11), 1005–1014",
     doi: "10.5650/jos.ess23058",
     url: "https://www.jstage.jst.go.jp/article/jos/72/11/72_ess23058/_article/-char/en",
+    reviewed: "2026-12-26",
     topic: "Measurements",
     type: "Original study",
     access:
-      "Publisher abstract reviewed; no numerical model fitted from the paper",
+      "Publisher abstract reviewed. Full methods and data were not appraised.",
     methods:
-      "Sodium salts of individual fatty acids tested in waters of different hardness, with Daphnia endpoints and surface-tension measurements.",
+      "The authors tested single and mixed fatty-acid sodium salt solutions across water hardness levels. They measured Daphnia magna immobilization and solution surface tension.",
     finding:
-      "Water hardness changes fatty-acid salt behavior, including insoluble soap formation and surface activity.",
+      "Both immobilization and surface tension varied with water hardness. Filtration reduced immobilization for several solutions, with no observed change for the C18:1 salt.",
     limitations:
-      "The principal endpoint is aquatic toxicity, not human skin mildness or performance of mixed artisanal bars. Isolated salts and test concentrations differ from washing a bar.",
+      "The authors discuss insoluble soap and calcium depletion as possible influences on immobilization. The aquatic test and surface tension measurements do not establish human skin mildness, foam volume or bar wear.",
     implication:
       "Hold wash-water hardness constant in foam and dissolution comparisons. Do not convert this study into skin-safety or lather coefficients.",
     status: "Context only",
@@ -470,8 +471,10 @@ export const research: Source[] = [
   },
 ];
 export const researchMethod =
-  "Searches and targeted rechecks in September and October 2026 cover soap studies, measurement methods, ingredient identity and handling hazards. On 26 November we checked the current Codex oil specifications and JECFA castor reference. Each entry explains its access scope and publication type. Calibration candidates require separate validation before use in the model.";
-export const researchReviewDates = [
+  "This is a targeted collection of soap studies, methods, specifications and handling references. The review dates include searches and individual appraisal checks. Each dated entry shows its latest appraisal check. Reuse checks are recorded separately. Calibration candidates require independent validation before use in the model.";
+
+// Preserve past review rounds when a later appraisal replaces a source's date.
+const reviewRounds = [
   "2026-09-27",
   "2026-09-28",
   "2026-10-07",
@@ -480,5 +483,13 @@ export const researchReviewDates = [
   "2026-10-10",
   "2026-10-13",
   "2026-10-14",
+  "2026-11-01",
+  "2026-11-03",
   "2026-11-26",
-] as const;
+];
+export const researchReviewDates = [
+  ...new Set([
+    ...reviewRounds,
+    ...research.flatMap((source) => (source.reviewed ? [source.reviewed] : [])),
+  ]),
+].sort();

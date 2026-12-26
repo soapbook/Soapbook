@@ -26,6 +26,15 @@ Baseline review: **28 September 2026**; targeted additions checked **7 and 8 Oct
 
 [Crossref guidance on DOI links](https://www.crossref.org/documentation/reference-linking/)
 
+## Findings review — 26 December 2026
+
+The revised appraisals for Antonic, Beltran, Dunn, Jara-Vélez, Lin and Choong,
+Łusiak, Takada and Zayed use citation metadata, selected factual comparisons
+and original commentary. Source files, figures, tables and assay procedures
+remain outside the distribution. The appraisal dates reflect scientific
+checks. No new reuse permission was established and the individual rights
+review dates are unchanged.
+
 ## Codex and JECFA reference values — 26 November 2026
 
 The 2026 PDFs for [named vegetable oils](https://codex.fao.org/restapi/searchstandard/CXS_210e.pdf?lang=en&id=320),

@@ -9,6 +9,14 @@ export const researchUses = [
 export const researchSorts = ["catalog", "newest", "oldest", "title"] as const;
 export type ResearchSort = (typeof researchSorts)[number];
 
+function searchText(text: string) {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replaceAll("ł", "l");
+}
+
 /** Browse original appraisals without reclassifying their evidence or access. */
 export function browseResearch(
   sources: readonly Source[],
@@ -20,37 +28,38 @@ export function browseResearch(
     sort: ResearchSort;
   },
 ) {
-  const terms = filters.query
-    .trim()
-    .toLocaleLowerCase()
-    .split(/\s+/)
-    .filter(Boolean);
+  const terms = searchText(filters.query).trim().split(/\s+/).filter(Boolean);
   const results = sources.filter((s) => {
     if (filters.ids && !filters.ids.includes(s.id)) return false;
     if (filters.topic !== "All research" && s.topic !== filters.topic)
       return false;
     if (filters.use !== "all" && s.status !== filters.use) return false;
-    const text = [
-      s.title,
-      s.authors,
-      s.publication,
-      s.finding,
-      s.implication,
-      s.limitations,
-      s.methods,
-      s.access,
-      s.topic,
-      s.type,
-      s.status,
-      s.doi ?? "",
-      s.year ?? "undated",
-      s.reviewed ?? "",
-      ...(s.related ?? []).map(
-        (link) => `${link.label} ${link.url} ${link.doi ?? ""}`,
-      ),
-    ]
-      .join(" ")
-      .toLocaleLowerCase();
+    if (!terms.length) return true;
+    const text = searchText(
+      [
+        s.id,
+        s.url,
+        s.title,
+        s.authors,
+        s.publication,
+        s.finding,
+        s.implication,
+        s.limitations,
+        s.methods,
+        s.access,
+        s.topic,
+        s.type,
+        s.status,
+        s.doi && `https://doi.org/${s.doi}`,
+        s.year ?? "undated",
+        s.reviewed ?? "",
+        ...(s.related ?? []).flatMap((link) => [
+          link.label,
+          link.url,
+          link.doi && `https://doi.org/${link.doi}`,
+        ]),
+      ].join(" "),
+    );
     return terms.every((term) => text.includes(term));
   });
   if (filters.sort === "newest" || filters.sort === "oldest")

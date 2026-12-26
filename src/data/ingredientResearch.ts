@@ -133,20 +133,20 @@ export const ingredientResearch: Source[] = [
     id: "lincocoa2022",
     year: 2022,
     title:
-      "Crude cocoa-butter extraction under different fermentation and roasting conditions",
+      "Characterization and Yield of Crude Cocoa Butter Extracted from Taiwanese Cocoa Beans under Different Fermentation Degree and Roasting Conditions",
     authors: "Ying Chun Lin and Youk Meng Choong",
     publication: "Journal of Food and Nutrition Research · 10(2), 151–157",
     doi: "10.12691/jfnr-10-2-8",
     url: "https://pubs.sciepub.com/jfnr/10/2/8/index.html",
     topic: "Process",
     type: "Original study",
-    reviewed: "2026-10-08",
+    reviewed: "2026-12-26",
     access:
-      "Publisher full-text HTML: preparation, pressing, analytical methods, results and article-specific license reviewed",
+      "Publisher full-text HTML reviewed. Rechecked preparation, pressing, measurement repeats and the two yield definitions in §3.1.",
     methods:
       "Six fermentation/roasting combinations of Taiwanese beans, pressed at 54 MPa and 60°C. Measurements in quadruplicate include yield and fatty-acid composition.",
     finding:
-      "Extraction yield and composition differed with preparation conditions.",
+      "Preparation affected recovery and fatty-acid composition. The highest-yielding treatment recovered butter equal to 36.0% of bean mass, or 79.9% of the butter present in those beans. The two percentages describe the same extraction.",
     limitations:
       "The unfermented beans were blanched; independent production-batch replication is unclear. This study measured neither SAP nor soap-bar behavior. Crude pressed butter is distinct from the app's refined supplier grade.",
     implication:

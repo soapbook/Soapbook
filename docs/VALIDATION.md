@@ -5,6 +5,31 @@ counts, palettes, formats and publication hashes are historical evidence, not
 instructions to reproduce the current setup. Use [AGENTS](../AGENTS.md) for check
 requirements and [STORAGE](STORAGE.md) for current record-handling rules.
 
+## Research findings and measurement guidance — 26 December 2026
+
+- The [research log](RESEARCH_LOG.md) records eight source reappraisals,
+  citation checks and access limits. The private archive verifier matched 32
+  documents and 101 artifacts. No reaction, drying or formulation parameter
+  changed. The checks do not establish experimental validity or reproducibility.
+- New regressions cover primary URLs, DOI links, exported IDs, author search,
+  related corrections, review history and the active NaOH basis in the
+  calibration appraisal, saved concentration plans and plan CSV.
+- Checked the production build on loopback in isolated managed Chromium 160
+  contexts at 1360 × 860 in light mode and 320 × 780 in dark mode. Opened
+  the eight revised appraisals by keyboard, searched by date, author, URL,
+  DOI and ID, and followed the drying study set from the collection guide.
+  Checked keyboard focus on return to results and narrowed the date filter
+  to calibration candidates on the small screen.
+- Downloaded the complete 66-source JSON from filtered results. Checked dates,
+  attribution, the funding correction, access to the revised concentration
+  definition and unchanged reuse dates. Checked the glossary and manual,
+  selected lye concentration by keyboard in the planner, verified the
+  definition and citation in exported CSV and in a saved run after reload,
+  and opened both planner and notebook measurement references. The tables
+  retained their own narrow scroll region. No page overflow, page errors or
+  console errors were observed. Firefox, Safari, physical devices and assistive
+  technology were not tested in this pass.
+
 ## Study mass comparisons — 26 December 2026
 
 - Tests cover exact ages, repeated weighings, unequal starting masses, missing

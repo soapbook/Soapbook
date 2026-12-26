@@ -9,7 +9,8 @@ import {
   workspaceSchema,
 } from "../domain/schema";
 import { parseBackup, serializeBackup } from "../domain/storage";
-import { research } from "../data/research";
+import { research, researchReviewDates } from "../data/research";
+import { lyeConcentrationBasis } from "../data/glossary";
 import { factorEvidence, evidenceThemes } from "../data/evidence";
 import { sourceRights } from "../data/sourceRights";
 
@@ -178,6 +179,32 @@ describe("measurement meaning and research provenance", () => {
         expect(link.label.length).toBeGreaterThan(0);
       }
     }
+  });
+  it("exports a chronological review history covering every dated appraisal", () => {
+    expect(researchReviewDates).toEqual(
+      [...new Set(researchReviewDates)].sort(),
+    );
+    expect(researchReviewDates).toContain("2026-09-27");
+    expect(researchReviewDates).toContain("2026-11-03");
+    for (const source of research) {
+      if (source.reviewed)
+        expect(researchReviewDates, source.id).toContain(source.reviewed);
+    }
+  });
+  it("keeps the calibration candidate's units distinct from the recipe's active NaOH basis", () => {
+    const source = research.find((s) => s.id === "jaravelez2025")!;
+    expect(source.limitations).toContain("% w/v");
+    expect(source.limitations).toContain(lyeConcentrationBasis);
+    expect(lyeConcentrationBasis).toContain("active NaOH and added lye water");
+    expect(source.status).toBe("Calibration candidate");
+    const d = { ...design("concentration"), levels: [28, 33] };
+    const runs = makePlan({ ...defaultRecipe, purity: 90 }, d);
+    const batches = planExperiments(runs, d, "Water series", "");
+    for (const batch of batches) {
+      expect(batch.notes).toContain(lyeConcentrationBasis);
+      expect(batch.notes).toContain(source.url);
+    }
+    expect(planCSV(runs, d)).toContain(lyeConcentrationBasis);
   });
   it("keeps Codex PDF rights tied to the reviewed editions", () => {
     const standard = research.find((source) => source.id === "codex210")!;

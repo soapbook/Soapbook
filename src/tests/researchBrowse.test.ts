@@ -54,6 +54,31 @@ describe("research browsing", () => {
       }),
     ).toEqual([]);
   });
+  it("finds the cited record from a pasted primary link, DOI link or exported ID", () => {
+    for (const source of research) {
+      const queries = [source.id, source.url];
+      if (source.doi) queries.push(`https://doi.org/${source.doi}`);
+      for (const query of queries) {
+        expect(browseResearch(research, { ...all, query }), query).toContain(
+          source,
+        );
+      }
+    }
+  });
+  it("finds an author without diacritics and keeps the correction with its article", () => {
+    expect(
+      browseResearch(research, {
+        ...all,
+        query: "Jara-Velez hyperspectral",
+      }).map((s) => s.id),
+    ).toEqual(["jaravelez2025"]);
+    expect(
+      browseResearch(research, {
+        ...all,
+        query: "Patrycja Lusiak https://doi.org/10.1038/s41598-024-64152-y",
+      }).map((s) => s.id),
+    ).toEqual(["lusiak2024"]);
+  });
   it("finds appraisal dates and related corrections while retaining their study set", () => {
     const ids = evidenceThemes.find(
       (theme) => theme.id === "conditioning",
@@ -61,13 +86,14 @@ describe("research browsing", () => {
     const reviewed = browseResearch(research, {
       ...all,
       ids,
-      query: "2026-10-07",
+      query: "2026-12-26",
     });
-    expect(reviewed.map((s) => s.id)).toEqual([
-      "lusiak2024",
-      "ezaki1957",
-      "greenspan1977",
-    ]);
+    expect(reviewed.map((s) => s.id)).toEqual(["lusiak2024"]);
+    expect(
+      browseResearch(research, { ...all, ids, query: "2026-10-07" }).map(
+        (s) => s.id,
+      ),
+    ).toEqual(["ezaki1957", "greenspan1977"]);
     expect(reviewed.every((s) => s.status === "Context only")).toBe(true);
     expect(
       browseResearch(research, {
@@ -117,5 +143,10 @@ describe("research browsing", () => {
       ),
     ).toBe(true);
     expect(research.find((s) => s.id === "basfedta")?.year).toBeNull();
+    expect(
+      browseResearch(research, { ...all, query: "Amber Beltran 2023" }).map(
+        (s) => s.id,
+      ),
+    ).toEqual(["nurturehandmadecure"]);
   });
 });

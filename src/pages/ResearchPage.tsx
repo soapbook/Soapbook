@@ -153,7 +153,7 @@ export default function Research() {
               aria-label="Search research"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search sources…"
+              placeholder="Search by author, DOI, finding…"
             />
           </label>
           {filtered && (
@@ -276,6 +276,13 @@ export default function Research() {
           <section className="research-guide-intro">
             <h2>About this collection</h2>
             <p>{researchMethod}</p>
+            <p>
+              The latest targeted check was on{" "}
+              <time dateTime={researchReviewDates.at(-1)}>
+                {researchReviewDates.at(-1)}
+              </time>
+              . Search by appraisal date, source ID, article URL or DOI.
+            </p>
             <p>
               Entries contain Soapbook's own summaries and analysis. Read source
               opens an external record that may require a subscription for full
