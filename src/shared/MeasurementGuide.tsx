@@ -55,9 +55,9 @@ export default function MeasurementGuide() {
                 resistance under that particular test, not a universal hardness
                 rating. For a force test, fix depth and speed. Record individual
                 forces in newtons at that depth. Keep peak force over the
-                stroke, cutting force and penetration work in notes with their
-                units. Verify any instrument reading labeled g before
-                conversion.
+                stroke, cutting force, penetration work and impression diameter
+                in notes with their units. Verify any instrument reading labeled
+                g before conversion.
               </td>
             </tr>
             <tr>
@@ -105,8 +105,8 @@ export default function MeasurementGuide() {
               <td>
                 pH is a separate solution measurement. Record dilution,
                 temperature and meter calibration; do not use pH alone as a
-                free-alkali assay. Preserve the alkali reporting basis; results
-                with different bases are not directly comparable.
+                free-alkali assay. Keep results reported as KOH in notes. Do not
+                enter them as NaOH or Na₂O equivalents.
               </td>
             </tr>
           </tbody>
@@ -121,6 +121,7 @@ export default function MeasurementGuide() {
             "greenspan1977",
             "lusiak2024",
             "antonic2021",
+            "faruk2021",
             "zayed2024",
             "adigun2019",
             "glevitzky2026",

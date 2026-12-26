@@ -65,6 +65,10 @@ export const oilProvenance = (id: string): Provenance => {
           label: "Manufacturer identity / SAP / route",
           url: ingredientSources.mango,
         },
+        {
+          label: "Hallstar MB01 product sheet · SAP on p. 2",
+          url: ingredientSources.mangoSheet,
+        },
       ],
     };
   if (id === "cocoa")

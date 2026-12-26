@@ -26,6 +26,24 @@ Baseline review: **28 September 2026**; targeted additions checked **7 and 8 Oct
 
 [Crossref guidance on DOI links](https://www.crossref.org/documentation/reference-linking/)
 
+## Catalog follow-up — 26 December 2026
+
+Four article-specific reuse records changed in the second pass.
+
+- `faruk2021` and `hussaini2026`. The first page of the [Faruk journal PDF](https://media.neliti.com/media/publications/360693-comparative-studies-of-the-curing-and-ha-56c431c5.pdf)
+  and the [Hussaini journal page](https://jobasrfudutsinma.com/index.php/ojs-files/article/view/517)
+  identify [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+- `stanescu2025` and `vidal2018`. The [Stănescu article](https://www.mdpi.com/2076-3417/15/7/3821)
+  and [Prieto Vidal article](https://www.mdpi.com/1420-3049/23/9/2356)
+  identify [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Soapbook includes citations and original commentary. Check separate credits
+before reusing any article material. The additional [ATSDR link](https://wwwn.cdc.gov/TSP/MMG/MMGDetails.aspx?mmgid=246&toxid=45)
+supports the original NaOH warning. No agency protocol or article material
+is bundled. The Hallstar and PALMAC sheets remain external links. We
+include only grade facts and original interpretation. Where no applicable guidance was located, the catalog and JSON
+export omit the reuse link and retain the permission caveat.
+
 ## Findings review — 26 December 2026
 
 The revised appraisals for Antonic, Beltran, Dunn, Jara-Vélez, Lin and Choong,
@@ -92,9 +110,9 @@ No existing research file needed removal. This finding is an inventory of the cu
 | Shamuratov et al. 2025 (`shamuratov2025`)              | [Publisher article page](https://ect-journal.kz/index.php/ectj/article/view/1883) states CC BY 4.0                                                                                                | Keep the appraisal original. Any later reproduction must follow attribution, change-notice, license-link and third-party-credit terms. No article content or supplement is copied into the site. |
 | Vera et al. 2025 (`vera2025`)                          | Publisher PDF first page states © 2025 The Authors; no explicit reuse license was identified                                                                                                      | Citation and original commentary only. Private working PDF is not a publication grant.                                                                                                           |
 | Dastidar et al. 2023 (`dastidar2023`)                  | Publisher article record reviewed; no article-specific reuse license identified; full-text route and supplement were inaccessible on 14 October 2026                                              | Citation and original commentary only. Do not copy article or supporting data without a verified grant.                                                                                          |
-| All other 14 sources, listed below                     | Bibliography/access appraisal exists; article-specific reproduction permission was not established in this review                                                                                 | Citation and original commentary only. Treat copying as uncleared, not as proof that a source prohibits every reuse.                                                                             |
+| 11 further records, listed below                       | Bibliography/access appraisal exists; article-specific reproduction permission was not established in this review                                                                                 | Citation and original commentary only. Treat copying as uncleared, not as proof that a source prohibits every reuse.                                                                             |
 
-Remaining source IDs: `jaravelez2025`, `king2011`, `lin2005`, `dunn2005`, `demul2000`, `andualem2026`, `veloso2026`, `hussaini2026`, `wahyudi2025`, `cardenas2024`, `faruk2021`, `date2020`, `vidal2018`, `takada2023`. URLs and metadata are in the Research library and `src/data/research*.ts`. The Prieto Vidal PMC page challenged access during this rights check; no license was inferred from its host. Publisher access failures are not evidence of a restrictive license.
+Remaining source IDs: `jaravelez2025`, `king2011`, `lin2005`, `dunn2005`, `demul2000`, `andualem2026`, `veloso2026`, `wahyudi2025`, `cardenas2024`, `date2020`, `takada2023`. URLs and metadata are in the Research library and `src/data/research*.ts`. Publisher access failures are not evidence of a restrictive license.
 
 Publisher PDFs used to inspect notices: [Zayed](https://mdpi-res.com/d_attachment/processes/processes-12-01279/article_deploy/processes-12-01279.pdf), [Antonic](https://mdpi-res.com/d_attachment/processes/processes-09-00529/article_deploy/processes-09-00529.pdf), [Glevitzky](https://mdpi-res.com/d_attachment/sustainability/sustainability-18-09558/article_deploy/sustainability-18-09558.pdf). These are external links, not repository files.
 

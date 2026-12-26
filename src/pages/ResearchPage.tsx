@@ -399,6 +399,7 @@ function ResearchResults({ results }: { results: typeof research }) {
       <div className="research-grid" id="research-cards">
         {results.slice(0, limit).map((s) => {
           const UseIcon = useIcons[s.status];
+          const reuse = sourceRights(s.id);
           return (
             <article
               className="source-card hemmed"
@@ -465,16 +466,12 @@ function ResearchResults({ results }: { results: typeof research }) {
                       </dd>
                     </>
                   ) : null}
-                  <dt>
-                    Source reproduction rights · checked{" "}
-                    {sourceRights(s.id).reviewed}
-                  </dt>
+                  <dt>Source reproduction rights · checked {reuse.reviewed}</dt>
                   <dd>
-                    <strong>{sourceRights(s.id).status}.</strong>{" "}
-                    {sourceRights(s.id).note}{" "}
-                    <External href={sourceRights(s.id).url}>
-                      Reuse guidance
-                    </External>
+                    <strong>{reuse.status}.</strong> {reuse.note}{" "}
+                    {reuse.url && (
+                      <External href={reuse.url}>Reuse guidance</External>
+                    )}
                   </dd>
                 </dl>
               </details>

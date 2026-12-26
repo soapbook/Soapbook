@@ -45,6 +45,22 @@ abstract-only access explicitly. Keep review dates with changed entries; do not
 redate unrelated sources. Update the site, research log and source-rights notes
 with original analysis, without copying article text, tables or figures.
 
+## Catalog follow-up — 26 December 2026
+
+Added the [Hussaini publisher PDF](https://jobasrfudutsinma.com/index.php/ojs-files/article/view/517),
+derived text and dated notes. Verified 33 documents and 104 artifacts. The
+manifest records the retrieval, hashes, sections and journal license notice.
+The [review record](RESEARCH_REVIEW_2026-12-26.md) separates saved sources,
+online checks and earlier appraisals. No source bytes are distributed.
+
+The Frontier report was readable online, but a separate request for archival
+access returned HTTP 406. After access challenges at PubMed Central,
+the original journal HTML supplied the Adigun and Prieto Vidal methods
+and results. The Hallstar sheet and PALMAC brochure were readable online.
+Separate archival requests returned HTTP 403. The Spectrum certificate
+and Glevitzky PDF could not be checked again. The manifest records the
+failed retrievals. No error response was archived as a paper.
+
 ## Findings review — 26 December 2026
 
 Verified the existing 32 documents and 101 artifacts before reusing the
@@ -66,8 +82,8 @@ provided the respective evidence. No new source files were archived.
 The new [Codex text finder](https://codex.fao.org/codex-texts/find-a-codex-text)
 provided official English PDF links for the current vegetable-oil, olive-oil,
 animal-fat and unrefined-shea standards. The relevant headed values matched
-all 20 Codex and JECFA castor oil SAP intervals used by Soapbook. The current
-vegetable-oil PDF confirms the July 2026 palm composition-table correction
+the 20 Codex SAP intervals and the JECFA castor interval used by Soapbook.
+The current vegetable-oil PDF confirms the July 2026 palm composition-table correction
 and refers the methods sections to CXS 234-1999. The five historically
 sourced oil entries retain their 2015 citation.
 

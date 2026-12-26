@@ -77,12 +77,11 @@ safety summary. It is not a fresh full-text review of the catalog.
   including the five still labeled with the archived 2015 edition. No SAP
   correction is indicated. Direct current-PDF retrieval and archiving remain
   open; supplier lot data remain preferable to category intervals.
-- NIOSH's linked first-aid procedure distinguishes dry solid contact from
-  caustic solution: dust solid off skin before flushing, and remove clothing
-  penetrated by chemical while flushing. The Start here lesson and manual now
-  distinguish these steps and retain the immediate eye/ingestion direction.
-  This remains a concise hazard summary, not a complete exposure-response
-  procedure.
+- **Attribution corrected 26 December 2026.** The NaOH entry in the NIOSH
+  Pocket Guide directs immediate skin flushing and eye irrigation. The
+  [ATSDR sodium hydroxide guidance](https://wwwn.cdc.gov/TSP/MMG/MMGDetails.aspx?mmgid=246&toxid=45)
+  supplies the dry-solid precaution. The lesson and manual now share a
+  concise warning and links to both sources.
 - The NIOSH Pocket Guide lists inhalation as an exposure route and respiratory
   irritation/pneumonitis; its engineering-controls page recommends local exhaust
   ventilation for inhalation exposures. The lesson, manual and ingredient warning

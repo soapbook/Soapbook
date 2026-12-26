@@ -1,5 +1,8 @@
 import type { Source } from "./research";
 
+export const naohExposureGuidance =
+  "https://wwwn.cdc.gov/TSP/MMG/MMGDetails.aspx?mmgid=246&toxid=45";
+
 export const ingredientUseResearch: Source[] = [
   {
     id: "jblsoap2021",
@@ -32,6 +35,11 @@ export const ingredientUseResearch: Source[] = [
     url: "https://www.cdc.gov/niosh/npg/npgd0565.html",
     related: [
       {
+        label:
+          "ATSDR · sodium hydroxide decontamination and medical management",
+        url: naohExposureGuidance,
+      },
+      {
         label: "NIOSH · handling controls for strong acids and alkalis",
         url: "https://www.cdc.gov/niosh/engcontrols/ecd/detail28.html",
       },
@@ -42,17 +50,17 @@ export const ingredientUseResearch: Source[] = [
     ],
     topic: "Process",
     type: "Official hazard guidance",
-    reviewed: "2026-10-14",
+    reviewed: "2026-12-26",
     access:
-      "Official NIOSH Pocket Guide entry and linked prevention/control/first-aid guidance reviewed",
+      "NIOSH Pocket Guide entry, first-aid definitions and engineering controls reviewed with ATSDR’s sodium hydroxide decontamination guidance.",
     methods:
-      "NIOSH online chemical-hazard entry plus general strong-acid/alkali handling controls and first-aid definitions; not a soap-formulation experiment.",
+      "Checked the specific skin and eye instructions selected by the NaOH entry. Matched the separate dry-solid precaution to the ATSDR guidance for sodium hydroxide.",
     finding:
-      "Identifies inhalation, ingestion, skin and eye exposure routes; respiratory irritation and pneumonitis; corrosive contact burns; heat generation with water; and incompatible metals including aluminum, tin and zinc. Linked NIOSH controls recommend local exhaust ventilation for inhalation exposures. Handling guidance advises adding alkali slowly to water with stirring, keeping immediate flushing available, dusting solid chemical off skin before flushing, removing clothing penetrated by chemical, and immediate eye irrigation.",
+      "NaOH can burn skin and eyes, injure the respiratory tract and release heat in water. NIOSH calls for immediate skin flushing and eye irrigation after contact. ATSDR specifies brushing off solid NaOH while protecting the eyes, removing contaminated clothing and flushing exposed skin.",
     limitations:
       "These workplace references are not a complete home soapmaking procedure and do not select PPE or approve a particular container; follow the reagent supplier's SDS. Reagent hazards do not establish finished-bar safety. No exposure-limit compliance advice is adopted. An online review date is not a publication year.",
     implication:
-      "Show concise, linked handling basics and direct users to the product SDS and current emergency guidance. A calculation does not certify a batch or finished bar.",
+      "NIOSH controls recommend local exhaust, slow addition of alkali to water and stirring. Avoid aluminum, tin and zinc. Follow the product safety data sheet and obtain urgent medical help for exposures. A calculation cannot certify a finished bar.",
     status: "Context only",
   },
   {

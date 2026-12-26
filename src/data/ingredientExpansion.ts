@@ -3,6 +3,8 @@ import type { Source } from "./research";
 export const ingredientSources = {
   mango:
     "https://www.hallstarbeauty.com/product/biochemica-mango-butter-ultra/",
+  mangoSheet:
+    "https://glenncorp.com/wp-content/uploads/2018/09/Biochemica-Mango-Butter-Ultra.-PIS.-recd-07.30.18.pdf",
   sorbitol: "https://www.cir-safety.org/sites/default/files/xylito122019FR.pdf",
   phytate: "https://www.evonik.com/en/products/cs/pr_52044034.html",
   tocopherols:
@@ -24,11 +26,17 @@ export const ingredientExpansion: Source[] = [
     authors: "Hallstar",
     publication: "Manufacturer product page · MB01 · undated",
     url: ingredientSources.mango,
+    related: [
+      {
+        label: "Hallstar MB01 product sheet via Glenn · SAP on p. 2",
+        url: ingredientSources.mangoSheet,
+      },
+    ],
     topic: "Oil data",
     type: "Manufacturer specification",
-    reviewed: "2026-10-09",
+    reviewed: "2026-12-26",
     access:
-      "Primary HTML: identity, extraction/refining description, typical-property SAP interval and listed cosmetic applications reviewed",
+      "Earlier manufacturer page checked against Hallstar’s MB01 product sheet via its distributor. Pages 1–2 identify the grade, refining steps and SAP interval.",
     methods:
       "Named-grade product description and typical properties; no lot certificate or experimental protocol supplied.",
     finding:
@@ -36,7 +44,7 @@ export const ingredientExpansion: Source[] = [
     limitations:
       "A named-grade interval is not a universal mango-butter standard or lot assay. The page supplies no complete fatty-acid profile; Soapbook's displayed composition is illustrative. Marketing claims and suggested doses are not validated NaOH-bar outcomes.",
     implication:
-      "Add a refined mango-butter reference with lot SAP overrides. Assign no hardness, melting, skin or cure benefit.",
+      "Use the named grade as a reference. Prefer a measured lot SAP when available. No hardness, melting, skin or cure benefit is assumed.",
     status: "Reference input",
   },
   {
@@ -137,19 +145,23 @@ export const ingredientExpansion: Source[] = [
     url: ingredientSources.fattyAcids,
     related: [
       {
+        label: "IOI PALMAC brochure · fatty-acid specifications",
+        url: "https://pub-mediabox-storage.rxweb-prd.com/exhibitor/document/exh-ce636f2b-acca-4223-9da6-1a5d71e8b6b6/170f2597-7b1c-4321-8c76-0437d9df6a9c.pdf",
+      },
+      {
         label: "Oil splitting, distillation and fractionation",
         url: ingredientSources.fattyAcidRoute,
       },
     ],
     topic: "Process",
     type: "Manufacturer grade and route descriptions",
-    reviewed: "2026-10-08",
+    reviewed: "2026-12-26",
     access:
-      "Primary indexed grade list and production HTML reviewed; individual SDS/assays and full specification bulletin not obtained",
+      "Earlier indexed grade list cross-checked against the lauric and stearic entries in IOI’s PALMAC brochure and the manufacturer’s production page. No lot assay reviewed.",
     methods:
       "Commercial grade enumeration plus manufacturer process description.",
     finding:
-      "Stearic and lauric acids are offered at different stated minimum contents; the production description includes splitting vegetable oils and distilling/fractionating fatty acids.",
+      "The brochure lists stearic grades with minimum contents ranging from 50% to 98% and several lauric grades. The manufacturer describes oil splitting, distillation and fractionation.",
     limitations:
       "A product called stearic acid may be a fatty-acid mixture. Minimum content is not a complete assay. The process description does not establish every product's feedstock or factory route.",
     implication:

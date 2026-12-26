@@ -4,7 +4,7 @@ import { ingredientExpansion } from "./ingredientExpansion";
 import { ingredientUseResearch } from "./ingredientUseResearch";
 
 export const rightsReviewed = "2026-09-28";
-type Reuse = { status: string; note: string; url: string; reviewed: string };
+type Reuse = { status: string; note: string; url?: string; reviewed: string };
 export function sourceRights(id: string): Reuse {
   if (["codex210", "codex33", "codex211"].includes(id))
     return {
@@ -56,6 +56,30 @@ export function sourceRights(id: string): Reuse {
       status: "CC BY 4.0 notice checked",
       note: "Article-specific publisher HTML attributes copyright to the authors and links CC BY 4.0. Preserve attribution and change notices; check separately credited material. Only original analysis and links are bundled.",
       url: "https://pubs.sciepub.com/jfnr/10/2/8/index.html",
+    };
+  if (id === "stanescu2025" || id === "vidal2018")
+    return {
+      reviewed: "2026-12-26",
+      status: "CC BY 4.0 notice checked",
+      note: "The publisher’s article notice identifies CC BY 4.0. Check separate credits before reusing material. Soapbook includes a citation and original commentary only.",
+      url:
+        id === "stanescu2025"
+          ? "https://www.mdpi.com/2076-3417/15/7/3821"
+          : "https://www.mdpi.com/1420-3049/23/9/2356",
+    };
+  if (id === "faruk2021")
+    return {
+      reviewed: "2026-12-26",
+      status: "CC BY-NC 4.0 notice checked",
+      note: "The first page of the journal PDF links this noncommercial license. Soapbook includes a citation and original analysis only.",
+      url: "https://creativecommons.org/licenses/by-nc/4.0/",
+    };
+  if (id === "hussaini2026")
+    return {
+      reviewed: "2026-12-26",
+      status: "CC BY-NC 4.0 notice checked",
+      note: "The journal page identifies a noncommercial license. Soapbook includes the citation and original analysis only. The PDF and extracted results stay outside the distribution.",
+      url: "https://jobasrfudutsinma.com/index.php/ojs-files/article/view/517",
     };
   if (id === "joshi2026")
     return {
@@ -192,6 +216,5 @@ function earlierSourceRights(id: string) {
   return {
     status: "Reproduction permission not verified",
     note: "Citation and original commentary only. Access to an abstract or full text does not establish reuse rights. Check this specific publication's license before copying text, figures, tables or supplementary data.",
-    url: "https://pmc.ncbi.nlm.nih.gov/about/copyright/",
   };
 }

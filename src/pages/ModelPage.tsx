@@ -129,10 +129,13 @@ export default function ModelPage({ onResearch }: { onResearch: () => void }) {
             matched experiments to estimate those effects.
           </p>
           <p className="caption">
-            Process and thermal evidence; no default rate was fitted from these
-            studies:
+            The amount of oil recovered after separation depends on the
+            measurement method. The studies below supply no fitted rate for this
+            timeline.
           </p>
-          <EvidenceLinks ids={["shamuratov2025", "cabezagil2020"]} />
+          <EvidenceLinks
+            ids={["hussaini2026", "shamuratov2025", "cabezagil2020"]}
+          />
           <SectionTitle id="drying-notes" icon="timeline">
             Curing & water loss
           </SectionTitle>
@@ -154,9 +157,11 @@ export default function ModelPage({ onResearch }: { onResearch: () => void }) {
             completion.
           </p>
           <p className="caption">
-            Observed curing/phase behavior, not a calibration of this curve:
+            A daily loss is the difference between two weighings. The curve
+            needs the whole mass at each age. Thin-flake drying experiments do
+            not supply a thickness correction for a molded bar.
           </p>
-          <EvidenceLinks ids={["faruk2021", "demul2000"]} />
+          <EvidenceLinks ids={["faruk2021", "ezaki1957", "demul2000"]} />
         </section>
         <section className="panel prose sheet">
           <SectionTitle icon="about">

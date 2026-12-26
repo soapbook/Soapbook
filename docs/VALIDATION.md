@@ -5,6 +5,32 @@ counts, palettes, formats and publication hashes are historical evidence, not
 instructions to reproduce the current setup. Use [AGENTS](../AGENTS.md) for check
 requirements and [STORAGE](STORAGE.md) for current record-handling rules.
 
+## Remaining research and source checks — 26 December 2026
+
+- Compared the [review record](RESEARCH_REVIEW_2026-12-26.md) with the catalog.
+  It covers the other 58 source IDs once each. We updated 22 appraisals and
+  four article reuse notices. Verified the 33 documents and 104 artifacts
+  held privately. Checked all 23 oil SAP intervals and the 104 existing
+  electricity averages. These are source comparisons. No experimental
+  validation or recalibration was performed.
+- Used the production build on loopback in isolated managed Chromium 160
+  contexts at 1360 × 860 in light mode and 320 × 780 in dark mode. Searched
+  by review date, DOI and ID. Opened all 22 revised entries by keyboard,
+  checked selected findings and limitations, followed the model study set
+  and verified focus on return to results.
+- From a filtered view, exported the 66-source JSON. Checked all 30 entries
+  dated 26 December across the two passes by count, the 29 DOI fields,
+  the new kinetic citation, four reuse records, omission of an unverified
+  link and the bundled rights notice.
+- Checked the shared Start here and manual warning, keyboard access to both
+  agency links, reaction and drying explanations, mango provenance and
+  oatmeal grade guidance. Selected process temperature by keyboard, exported
+  the plan CSV and checked the study citation in the saved notes after a
+  reload. Checked impression diameter and KOH guidance in both the planner
+  and notebook. The narrow tables scrolled within their regions.
+- No page overflow, console errors or page errors were observed. Firefox,
+  Safari, physical devices and assistive technology were not tested here.
+
 ## Research findings and measurement guidance — 26 December 2026
 
 - The [research log](RESEARCH_LOG.md) records eight source reappraisals,

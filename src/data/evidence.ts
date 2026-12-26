@@ -44,7 +44,7 @@ export const evidenceThemes = [
       "Salt solubility, botanical assays and accelerated discoloration results do not supply universal performance bonuses.",
     action:
       "Use the salt or compensated citric-acid planner, include a zero-addition control and compare matched tests. Proposed levels are editable screening choices, not literature optima.",
-    sources: ["lin2005", "dunn2005", "adigun2019", "zayed2024"],
+    sources: ["lin2005", "dunn2005", "adigun2019", "zayed2024", "date2020"],
   },
   {
     id: "measurement",
@@ -117,10 +117,17 @@ export const evidenceThemes = [
     id: "models",
     title: "Model calibration requirements",
     decision:
-      "Mixing, liquid-phase simulation and spectral calibration address different parts of the problem. None validates the current making timeline.",
+      "A fitted rate needs a defined reaction measurement, consistent units and a matched comparison. A good fit alone cannot establish a temperature or additive effect.",
     action:
       "Capture mixing and temperature traces; validate by independent batch. A future phase module should first reproduce a bounded published system.",
-    sources: ["shamuratov2025", "king2011", "jaravelez2025", "joshi2026"],
+    sources: [
+      "hussaini2026",
+      "wahyudi2025",
+      "shamuratov2025",
+      "king2011",
+      "jaravelez2025",
+      "joshi2026",
+    ],
   },
   {
     id: "ingredient-pathways",
@@ -194,7 +201,7 @@ export const factorEvidence: Record<Factor, FactorEvidence> = {
       "Fix mixing device, duration, batch scale and insulation. Record actual temperature over time; keep fats fully melted.",
     measurements:
       "Temperature trace, analytical free alkali at defined times, process loss and independently measured bar properties.",
-    sources: ["shamuratov2025", "joshi2026", "cabezagil2020"],
+    sources: ["hussaini2026", "shamuratov2025", "joshi2026", "cabezagil2020"],
   },
   replacement: {
     rationale:

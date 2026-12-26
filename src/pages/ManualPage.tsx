@@ -1,9 +1,10 @@
+import NaohWarning from "../shared/NaohWarning";
 import ReferenceLink from "../shared/ReferenceLink";
 import WorkspaceIcon from "../shared/WorkspaceIcon";
 import SectionTitle from "../shared/SectionTitle";
 import type { Page } from "../app/navigation";
 import EvidenceLinks from "../shared/EvidenceLinks";
-import { External, Note } from "../shared/ui";
+import { External } from "../shared/ui";
 import type { ReactNode } from "react";
 
 const chapters = [
@@ -103,23 +104,7 @@ export default function ManualPage({
               saving a recipe or recording a batch.
             </li>
           </ol>
-          <Note tone="warning">
-            Sodium hydroxide is corrosive, releases heat when mixed with water,
-            and can burn eyes and skin. Read the supplier&apos;s safety data
-            sheet before handling it. Use eye and skin protection specified by
-            that sheet. Avoid breathing dust or mist and use ventilation
-            appropriate for the product. Add NaOH slowly to water while
-            stirring, and never add water to solid NaOH. Use compatible
-            equipment; NaOH attacks aluminum, tin and zinc. Keep running water
-            immediately available. If dry NaOH contacts skin, dust it off
-            immediately, then flush with plenty of water. For lye solution on
-            skin or clothing, flush at once and remove contaminated clothing
-            while flushing. Get medical help promptly for skin exposure; eye
-            contact needs immediate irrigation and medical help, and swallowing
-            needs immediate medical attention. This manual is not a complete
-            handling procedure.
-            <EvidenceLinks ids={["nioshnaoh"]} />
-          </Note>
+          <NaohWarning />
           <p>
             The oil references are category ranges, not certificates for an
             individual container. A calculated 5% lye discount is an alkali

@@ -61,10 +61,14 @@ export const ingredientResearch: Source[] = [
     url: GLUCONATE_GRADE,
     topic: "Additives",
     type: "Supplier specification",
-    reviewed: "2026-10-08",
+    reviewed: "2026-12-26",
     access:
-      "Primary 17-page package: specification and certificate pages 3–4 reviewed; SDS and other declarations not independently appraised",
+      "Earlier review covered pp. 3–4 of the Spectrum package. Rechecked SO168 identity in a distributor listing and the production route for a separate manufacturer. The historical certificate could not be reopened.",
     related: [
+      {
+        label: "Fisher Scientific · Spectrum SO168 product identity",
+        url: "https://www.fishersci.com/shop/products/sodium-gluconate-fcc-98-102-spectrum-chemical-1/18606510",
+      },
       {
         label: "Manufacturer fermentation route / crystalline grades",
         url: GLUCONATE_ROUTE,
@@ -77,7 +81,7 @@ export const ingredientResearch: Source[] = [
     methods:
       "Grade specification and an identified historical lot certificate report sodium gluconate identity and assay.",
     finding:
-      "The certificate describes a crystalline sodium-gluconate product, distinct from gluconic acid or a commercial solution.",
+      "The SO168 listing identifies sodium gluconate. Jungbunzlauer describes crystalline material made by fermentation. Its description cannot verify a Spectrum lot.",
     limitations:
       "An old certificate does not characterize a user's lot or establish zero moisture. JECFA identity metadata was inspected; its full specification was not obtained. No finished-bar performance trial is provided.",
     implication:
@@ -94,17 +98,17 @@ export const ingredientResearch: Source[] = [
     url: CHELATION_STUDY,
     topic: "Additives",
     type: "Manufacturer application tests",
-    reviewed: "2026-10-08",
+    reviewed: "2026-12-26",
     access:
       "Primary eight-page PDF: precipitation-titration methods, comparison figures and scope reviewed",
     methods:
-      "Optical precipitation titrations compare citrate, gluconate and EDTA at pH 10–13 and 21/40°C, with different Ca/Mg/Cu salt systems. Figures report four repeats.",
+      "The supplier compared anhydrous trisodium citrate, sodium gluconate and EDTA by precipitation titration at 21 and 40 °C. Figures 1–3 cover pH 10–13 for calcium and copper but only 11–13 for magnesium. The figures report n = 4.",
     finding:
-      "Reported chelation comparisons change with ion, pH and temperature.",
+      "The amount of metal added per gram of chelator before precipitation varied with ion, pH and temperature. The same substitution ratio cannot be assumed across conditions.",
     limitations:
       "Manufacturer tests use solution precipitation endpoints, not NaOH soap bars. Complete protocols are available on request; independent batch replication is unclear. Reported ratios and application suggestions are not transferable dosage recommendations.",
     implication:
-      "Add controlled citrate/gluconate dose trials with fixed wash-water conditions. Measure foam and wash loss; adopt no chelation, soap-scum or oxidation coefficient.",
+      "Fix the wash-water conditions. Report the weighed citrate form and its anhydrous equivalent, and account for hydrate water. Measure foam and wash loss directly.",
     status: "Context only",
   },
   {

@@ -408,7 +408,7 @@ export const otherGuidance: Record<string, IngredientGuide> = {
       sources: ["fdaoatidentity"],
     },
     evidence:
-      "FDA identity metadata and a proposed comparison; this source does not test oat powder in cold- or hot-process bars. The model does not resolve oat chemistry.",
+      "The FDA oatmeal entry lists several oat materials under one identifier. Verify the powder grade and particle size with the supplier. The comparison is a proposed trial and the model does not resolve oat chemistry.",
   },
   sls: {
     uses: ["lather", "syndet"],

@@ -11,6 +11,7 @@ import {
 import { parseBackup, serializeBackup } from "../domain/storage";
 import { research, researchReviewDates } from "../data/research";
 import { lyeConcentrationBasis } from "../data/glossary";
+import { naohExposureGuidance } from "../data/ingredientUseResearch";
 import { factorEvidence, evidenceThemes } from "../data/evidence";
 import { sourceRights } from "../data/sourceRights";
 
@@ -223,15 +224,46 @@ describe("measurement meaning and research provenance", () => {
       );
     }
   });
-  it("records source-backed first-aid distinctions for dry solid and clothing contact", () => {
+  it("links the dry-solid precaution to chemical-specific ATSDR guidance", () => {
     const source = research.find((entry) => entry.id === "nioshnaoh")!;
-    expect(source.reviewed).toBe("2026-10-14");
-    expect(source.finding).toContain(
-      "dusting solid chemical off skin before flushing",
+    const link = source.related?.find(
+      (entry) => entry.url === naohExposureGuidance,
     );
-    expect(source.finding).toContain(
-      "removing clothing penetrated by chemical",
-    );
+    expect(link?.label).toContain("ATSDR");
+    expect(new URL(naohExposureGuidance).searchParams.get("mmgid")).toBe("246");
+    expect(source.finding).toContain("NIOSH calls for immediate skin flushing");
+    expect(source.finding).toContain("ATSDR specifies brushing off solid NaOH");
+    expect(source.finding).toContain("removing contaminated clothing");
+  });
+  it("keeps the disputed rates out of calibration and records the journal DOI", () => {
+    const candidates = evidenceThemes.find(
+      (theme) => theme.id === "models",
+    )!.sources;
+    const source = research.find((entry) => entry.id === "hussaini2026")!;
+    expect(source.doi).toBe("10.4314/jobasr.v4i4.18");
+    expect(source.limitations).toContain("1.04 mol/L");
+    for (const id of ["hussaini2026", "shamuratov2025", "wahyudi2025"]) {
+      expect(candidates).toContain(id);
+      expect(research.find((s) => s.id === id)?.status).toBe("Do not transfer");
+    }
+  });
+  it("only supplies reuse links with source-specific evidence", () => {
+    for (const { id, url } of research) {
+      const reuse = sourceRights(id);
+      if (reuse.url) {
+        expect(new URL(reuse.url).protocol).toBe("https:");
+        if (new URL(reuse.url).hostname === "pmc.ncbi.nlm.nih.gov")
+          expect(new URL(url).hostname, id).toBe("pmc.ncbi.nlm.nih.gov");
+      }
+    }
+    expect(sourceRights("frontier2020").url).toBeUndefined();
+    for (const id of ["faruk2021", "hussaini2026"]) {
+      expect(sourceRights(id).status).toContain("CC BY-NC 4.0");
+    }
+    for (const id of ["stanescu2025", "vidal2018"]) {
+      expect(sourceRights(id).status).toContain("CC BY 4.0");
+      expect(sourceRights(id).url).toBe(research.find((s) => s.id === id)?.url);
+    }
   });
   it("does not redate earlier rights checks when new appraisals are added", () => {
     expect(sourceRights("zayed2024").reviewed).toBe("2026-09-28");

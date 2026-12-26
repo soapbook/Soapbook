@@ -36,21 +36,21 @@ export const research: Source[] = [
   {
     id: "fdaoatidentity",
     year: null,
-    title: "Colloidal oatmeal · substance identity",
+    title: "Oatmeal · substance identifier and colloidal oatmeal synonym",
     authors: "U.S. Food and Drug Administration",
     publication: "Substance Registration System · UNII 8PI54V663Y",
     url: "https://precision.fda.gov/uniisearch/srs/unii/8pi54v663y",
     topic: "Additives",
     type: "Substance identity",
-    reviewed: "2026-11-03",
+    reviewed: "2026-12-26",
     access:
       "FDA online substance identity record and listed names; no USP monograph or batch specification reviewed",
     methods:
       "Regulatory substance identifier and synonym listing; not an experiment.",
     finding:
-      "The record identifies colloidal oatmeal and lists oatmeal powder among its names.",
+      "FDA lists oatmeal as the preferred name for UNII 8PI54V663Y. Colloidal oatmeal, oatmeal powder and oat flour appear among the synonyms.",
     limitations:
-      "The record does not characterize a supplier lot or test reaction, skin effects, or finished NaOH soap. It does not establish that every oat-derived ingredient is interchangeable.",
+      "A shared identifier does not certify particle size, USP grade, regulatory approval or interchangeability. The record supplies no lot analysis or evidence of skin effects in NaOH soap.",
     implication:
       "Record the identified powder and lot. The app uses only a nominal retained-mass scenario; oat chemistry and actual performance remain unresolved.",
     status: "Context only",
@@ -69,18 +69,19 @@ export const research: Source[] = [
       "Scientific Reports · 16, 16502 · version of record 28 May 2026",
     doi: "10.1038/s41598-026-47511-9",
     url: "https://www.nature.com/articles/s41598-026-47511-9",
+    reviewed: "2026-12-26",
     topic: "Additives",
     type: "Original study",
     access:
-      "Publisher-indexed full methods/equations and PubMed metadata rechecked; direct retrieval intermittent",
+      "Publisher-indexed abstract, formulation description, assay equations and results checked. Direct full-text access was intermittent.",
     methods:
-      "Twelve cold-process formulations; aloe/tallow proportions vary together, with silicate and LABSA co-ingredients; four-week drying.",
+      "The authors report twelve cold-process formulations with varying tallow and aloe, plus coconut and either olive or palm oil. The method includes sodium silicate and LABSA. Bars were air-dried for four weeks.",
     finding:
-      "Reports formulation-dependent physical and chemical quality measures in tallow-based bars.",
+      "The authors favor a formulation described as 15% aloe. Their methods express the dose relative to tallow, while their selected blend lists 15 parts aloe and 60 parts tallow. That ratio is 25% of the tallow mass.",
     limitations:
-      "As written, the SAP assay supplies only about 40 mg NaOH per gram of oil, inconsistent with the reported 181.78 mg/g. The cited tallow reference interval is mislabeled as NaOH rather than KOH. Equation 5 uses after/before drying mass, which is the retained fraction, not moisture loss. Co-ingredients and changing tallow confound an isolated aloe effect.",
+      "The dose denominator is ambiguous and the oil blend changes. The stated SAP assay supplies only about 40 mg NaOH/g oil, yet reports 181.78 mg/g. The cited tallow range uses KOH, despite the NaOH label. Equation 5 gives mass retained after drying as a percentage of starting mass, the complement of drying loss.",
     implication:
-      "Our dimensional audit requires clarification before any quantitative transfer. Do not adopt the SAP, moisture values, or claimed optimum as model inputs. No parameters from this paper are used.",
+      "Do not transfer the reported dose, SAP or moisture results. An aloe comparison needs a stated denominator, matched oil and alkali inputs, and control of the water contributed by gel.",
     status: "Do not transfer",
   },
   {
@@ -138,6 +139,7 @@ export const research: Source[] = [
     publication: "Journal of Chemical Education · 103(8), 4614–4618",
     doi: "10.1021/acs.jchemed.6c00461",
     url: "https://doi.org/10.1021/acs.jchemed.6c00461",
+    reviewed: "2026-12-26",
     topic: "Process",
     type: "Teaching experiment",
     access:
@@ -145,7 +147,7 @@ export const research: Source[] = [
     methods:
       "A classroom hot-process experiment compares triglyceride sources using KOH. The session includes stoichiometry and qualitative comparisons of resulting soaps.",
     finding:
-      "Connects differences in lipid structure and alkali choice with observable soap properties.",
+      "Students compare appearance, texture and foam across different fat mixtures using KOH throughout. The activity does not isolate the effect of switching between KOH and NaOH.",
     limitations:
       "Educational outcomes and qualitative observations do not establish a predictive kinetic or hardness model. KOH behavior cannot be assumed to match NaOH bars.",
     implication:
@@ -157,21 +159,25 @@ export const research: Source[] = [
     year: 2026,
     title:
       "Kinetic and thermodynamic study of saponification of Neem oil (Azadirachta indica) with Sodium Hydroxide using Goat milk as a bioactive additive",
-    authors: "Hussaini, Abdulfatai, Kabo, Safana & Yusha’u",
+    authors:
+      "Hambali Hussaini, Siaka Abdulfatai, Kamaludden S. Kabo, Haruna Safana & Auwal Yusha’u",
     publication:
       "Journal of Basics and Applied Sciences Research · 4(4), 158–166",
     url: "https://jobasrfudutsinma.com/index.php/ojs-files/article/view/517",
+    doi: "10.4314/jobasr.v4i4.18",
+    reviewed: "2026-12-26",
     topic: "Kinetics",
     type: "Original study",
-    access: "Publisher abstract reviewed; full paper not appraised",
+    access:
+      "Publisher PDF reviewed, including methods, Tables 1–3 and kinetic plots. DOI and pages checked against the journal and Crossref.",
     methods:
-      "Reports residual-oil monitoring at 303, 313 and 323 K over 10–60 seconds in a neem-oil/goat-milk system.",
+      "The authors describe triplicate neem-oil and goat-milk runs at 303, 313 and 323 K. They sampled over 10–60 seconds, diluted and cooled the samples, then estimated residual oil from separated layer volume. The NaOH stock is specified by mass per volume.",
     finding:
-      "Reports first-order fits, rate constants of 0.012–0.014 s⁻¹ and an activation energy of 6.41 kJ/mol.",
+      "The authors report first-order fits and an apparent activation energy of 6.41 kJ/mol. Their claim that goat milk accelerates the reaction relies on a literature comparison at a different temperature. They show no matched milk-free run.",
     limitations:
-      "The abstract does not establish transferability or a matched milk-free control. Activation enthalpy/free energy describe the transition-state barrier; they do not establish overall reaction heat or spontaneity. The displayed DOI is incomplete.",
+      "The stated density and average molar mass imply about 1.04 mol/L for neat oil. Every residual concentration in Table 1 exceeds that bound as labeled. At 313 K, the magnitude of the slope in Fig. 5 disagrees with Table 3. Activation parameters alone do not establish overall reaction heat or spontaneity.",
     implication:
-      "Do not import these parameters into ordinary bar soap. Obtain full methods and independent replication before treating milk as a quantified catalyst.",
+      "Resolve the concentration units and fit discrepancies and verify recovery of the separated phase. A milk-effect test needs a matched control at the same temperature. Do not apply a milk multiplier or transfer these rates to the timeline.",
     status: "Do not transfer",
   },
   {
@@ -183,6 +189,7 @@ export const research: Source[] = [
     publication: "Hydrogen: Jurnal Kependidikan Kimia · 13(3), 713–723",
     doi: "10.33394/hjkk.v13i3.14828",
     url: "https://e-journal.undikma.ac.id/index.php/hydrogen/article/view/14828",
+    reviewed: "2026-12-26",
     topic: "Kinetics",
     type: "Original study",
     access:
@@ -190,7 +197,7 @@ export const research: Source[] = [
     methods:
       "Activated-carbon-treated waste oil, NaOH concentrations of 1–2 M, and 30–60 minute treatments; titrimetric and product-quality measurements.",
     finding:
-      "Authors favor a pseudo-second-order fit and report lower residual fatty acid/free alkali for their selected condition.",
+      "The authors favor a pseudo-second-order fit and report free fatty acid and free alkali for their selected treatment. The abstract gives no treatment-by-treatment comparison for those two endpoints.",
     limitations:
       "Used oil is a variable feedstock. The reported min⁻¹ rate units require reconciliation with the stated second-order model. A high R² alone does not establish a transferable mechanism.",
     implication:
@@ -204,15 +211,17 @@ export const research: Source[] = [
     authors: "Erick Ansony Cardenas & Ivan Romero",
     publication: "AOCS Annual Meeting · Surfactants and Detergents poster",
     url: "https://aocs2024.eventscribe.net/fsPopup.asp?PresentationID=1386502&efp=VEhBSFZBRUMyMTc3NQ&mode=presInfo&rnd=0.6779477",
+    reviewed: "2026-12-26",
     topic: "Curing",
     type: "Conference abstract",
-    access: "Conference abstract reviewed",
+    access:
+      "Conference abstract and presenter affiliations checked. Poster and underlying data not reviewed.",
     methods:
-      "Differential scanning calorimetry of commercial bars, considering composition, electrolytes, and processing/cooling conditions.",
+      "Two Colgate-Palmolive researchers compared differential scanning calorimetry profiles of commercial bars with and without cracking. They discuss electrolyte levels, cooling conditions and mechanical processing.",
     finding:
-      "Relates crystalline phases and thermal transitions to cracking behavior.",
+      "The authors associate thermal transitions with cracking severity in the tested commercial bars.",
     limitations:
-      "A conference abstract supplies limited methods and no reusable dataset. Commercial processing may differ substantially from an artisan mold.",
+      "The abstract does not supply a controlled comparison that isolates composition, processing or conditioning. A thermal transition in a calorimeter cannot supply a mixing temperature or cracking threshold for a molded bar.",
     implication:
       "Water loss alone cannot establish final structure or performance. A future hardness model needs physical testing in addition to drying measurements.",
     status: "Context only",
@@ -223,22 +232,29 @@ export const research: Source[] = [
     title:
       "Comparative studies of the curing and hardening process of soaps produced from locally processed saturated and unsaturated fatty acids",
     authors:
-      "Mohammed Umar Faruk, Nuruddeen Adebayo Akeeb & Kalgo Yusha’u Bello",
+      "Mohammed Umar Faruk, Akeeb Nuruddeen Adebayo & Kalgo Yusha’u Bello",
     publication: "Algerian Journal of Engineering and Technology · 05, 001–008",
     doi: "10.5281/zenodo.5525420",
     url: "https://zenodo.org/records/5525420",
+    reviewed: "2026-12-26",
+    related: [
+      {
+        label: "Journal PDF via Neliti · methods and results, pp. 3–7",
+        url: "https://media.neliti.com/media/publications/360693-comparative-studies-of-the-curing-and-ha-56c431c5.pdf",
+      },
+    ],
     topic: "Curing",
     type: "Original study",
     access:
       "Full original paper reviewed via Neliti mirror, especially methods and results §§2.3–3.6",
     methods:
-      "Five oil/fat soaps; daily mass differences over 21 days and an improvised 10.9 mm ball indenter under a 6.585 kgf load.",
+      "Five oil/fat soaps were weighed daily over 21 days. A 10.9 mm ball was loaded at 6.585 kgf for 10–15 seconds. The investigators measured two impression diameters with a ruler after unloading to calculate a Brinell-style hardness number.",
     finding:
-      "Reports declining daily mass loss and increasing indentation resistance. Plots show interval loss, not water remaining.",
+      "The authors report smaller daily losses and greater indentation resistance with age. Their drying plots show mass lost over each interval. Water remaining was not assayed.",
     limitations:
-      "A reported 35.5 g mixing loss in tallow confounds its starting condition. Results contain contradictory significance statements (significant with p>0.05). Load-dependent hardness, ambient variation and unclear independent replication prevent universal rankings.",
+      "The reported 35.5 g loss during tallow mixing changes the starting condition. The text calls a hardness difference significant with p > 0.05 and reports no time dependence of moisture loss with p < 0.05. Ambient conditions and unclear batch replication limit comparisons.",
     implication:
-      "Pair mass and standardized indentation observations, recording initial process loss. Do not fit a remaining-water curve directly to the daily-loss graph. The app’s 14-day half-life is not fitted from this study.",
+      "Keep impression diameters and hardness numbers in notes. Soapbook’s indentation field measures depth. Record process losses and successive whole-batch masses. The 14-day half-life is an assumption independent of this study.",
     status: "Context only",
   },
   {
@@ -250,15 +266,20 @@ export const research: Source[] = [
     publication: "Environmental Technology & Innovation · 20, 101153",
     doi: "10.1016/j.eti.2020.101153",
     url: "https://www.sciencedirect.com/science/article/pii/S235218642031453X",
+    reviewed: "2026-12-26",
+    related: [
+      { label: "Codex CXS 210 · palm oil SAP, Table A2", url: CODEX_OILS },
+    ],
     topic: "Additives",
     type: "Original study",
-    access: "Publisher-indexed abstract reviewed; direct full text restricted",
+    access:
+      "Publisher-indexed abstract, highlights and oil-selection excerpt reviewed. Full text unavailable for appraisal.",
     methods:
-      "Date-syrup waste extraction and incorporation into pomace-olive soap; antioxidant and bactericidal assays.",
+      "The authors screened date-syrup waste extracts in pomace-olive soap and evaluated the selected dose in soaps made with pomace olive, coconut and palm oils.",
     finding:
-      "Reports additive-dependent assay results and a selected extract concentration for that formulation.",
+      "The authors selected an extract dose by antioxidant response in the pomace-olive system. They report increases in foam height and surface hardness across the three oil systems at that dose.",
     limitations:
-      "Extraction method and formulation matter. Assay activity does not establish skin benefit, preservative efficacy, or a universal additive dose.",
+      "The cited palm oil SAP range (245–255 mg KOH/g) conflicts with the 190–209 range for palm oil in Codex Table A2. The excerpt cannot resolve oil identity. Iodine value alone cannot rule out rancidity. Assay activity cannot establish preservation or skin benefit.",
     implication:
       "Track additive identity, preparation, dose and timing in experiments. No antibacterial, oxidation-life or skin-benefit coefficient is inferred.",
     status: "Context only",
@@ -271,16 +292,18 @@ export const research: Source[] = [
     authors: "Natalia Prieto Vidal and colleagues",
     publication: "Molecules · 23(9), 2356",
     doi: "10.3390/molecules23092356",
-    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6225244/",
+    url: "https://www.mdpi.com/1420-3049/23/9/2356",
+    reviewed: "2026-12-26",
     topic: "Additives",
     type: "Original study",
-    access: "Open full text reviewed",
+    access:
+      "Publisher HTML reviewed, including §§2–3, Figure 3, the additive variants, extraction, reporting units and sensory design.",
     methods:
-      "Seven formulations across three proprietary base recipes, with/without plant additives; lipid analyses and sensory assessments.",
+      "The chemical comparisons cover seven formulations from three base recipes, with a 6% lye discount and four weeks of curing. For the sensory study, 59 participants rated only the three base soaps.",
     finding:
-      "Measured residual lipid composition and sensory responses differed among formulations.",
+      "The authors report differences in extracted fatty-acid profiles among base soaps. They distinguish the levels in finished soap from the percentage changes relative to feedstock. The control bar received the highest overall preference.",
     limitations:
-      "A specific extractable fatty-acid fraction is not total residual oil. Proprietary blends and formulation-specific effects prevent a universal selective-saponification rule.",
+      "Micrograms of a fatty acid per milligram of soap cannot establish the fraction of a starting oil left intact. Sections 3.1 and 3.2 mention four and eight batches per type. The allocation to analyses is unclear. Participant ratings cannot isolate an additive effect.",
     implication:
       "Separate theoretical oil equivalents from measured residual species. Do not promise that a chosen oil or antioxidant survives unchanged.",
     status: "Context only",
@@ -364,20 +387,20 @@ export const research: Source[] = [
     id: "dastidar2023",
     year: 2023,
     title: "Revisiting the role of total fatty matter in soap bars",
-    authors: "Dastidar and colleagues",
+    authors: "Sudipta Ghosh Dastidar and colleagues",
     publication:
       "Journal of Surfactants and Detergents · 26(6), 797–806 · first published July 2023",
     doi: "10.1002/jsde.12699",
     url: "https://aocs.onlinelibrary.wiley.com/doi/10.1002/jsde.12699",
-    reviewed: "2026-10-14",
+    reviewed: "2026-12-26",
     topic: "Measurements",
     type: "Original study",
     access:
-      "Publisher abstract reviewed; full-text route resolved to the abstract and the supporting-information endpoint returned HTTP 403, so full results and data were not appraised",
+      "Publisher abstract and affiliations checked. The prior full-text route returned the abstract and the supplement returned HTTP 403. No full results or supporting data reviewed.",
     methods:
       "Industrial formulation research examining total fatty matter (TFM) and bar performance; most authors list Unilever R&D affiliations.",
     finding:
-      "Authors report that engineered formulations can retain performance at lower TFM, challenging a universal TFM-to-quality rule.",
+      "The authors argue that formulation choices can preserve performance across different total fatty matter levels. The abstract alone does not quantify an equivalent performance level or a minimum TFM.",
     limitations:
       "Abstract-level review cannot audit recipes or effect sizes, and independent replication is not established. Engineered industrial bars may contain co-ingredients and use processing absent from plain cold-process soap.",
     implication:
@@ -434,18 +457,19 @@ export const research: Source[] = [
     authors: "International Organization for Standardization",
     publication: "ISO 456:1973 · catalog confirmed 2022",
     url: "https://www.iso.org/standard/4478.html",
+    reviewed: "2026-12-26",
     topic: "Measurements",
     type: "Method standard",
     access:
       "Official catalog and publicly viewable introductory/scope preview reviewed; complete standard not obtained",
     methods:
-      "Describes ethanol and barium-chloride approaches with different soap applicability; the full operating procedure was not reviewed.",
+      "The public scope distinguishes the ethanol and barium chloride methods. It describes the residual alkalinity in the latter as free potassium hydroxide. The complete procedure was not reviewed.",
     finding:
       "Free caustic alkali is a method-defined analytical endpoint; the public preview notes that residual neutral fat can react during sample preparation.",
     limitations:
       "The ethanol approach is limited to ordinary sodium soaps, and some additives can interfere. The full procedure, detection limit and any acceptance threshold were not reviewed. This standard does not validate the model.",
     implication:
-      "Record method, sample preparation and NaOH reporting basis with a laboratory result. Keep it separate from pH, theoretical free NaOH and total alkali; obtain the complete method before performing the assay.",
+      "Record the laboratory method, sample preparation and reporting basis. Never enter a result expressed as KOH directly in a NaOH or Na₂O field. Keep pH, total alkali and theoretical free NaOH separate. Obtain the complete method before performing the assay.",
     status: "Context only",
   },
   {

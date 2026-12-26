@@ -99,7 +99,7 @@ measured free-alkali result and does not establish whether a batch is safe to
 use. The time curve approaches this modeled limit; cure time is not a test or
 correction for excess alkali.
 
-Total retained plus evaporated water equals total input at every evaluated time. This is a lumped effective-triglyceride balance; feedstock free acids and unsaponifiables are not separately represented, and glycerol/soap yields may therefore differ from measurements. Oil fatty-acid examples are visualization descriptors only and do not drive the mass balance or kinetics. Weighting by oil mass is approximate and not a chromatographic analysis of the mixture.
+Total retained batch mass plus evaporated water equals total input mass at every evaluated time. This is a lumped effective-triglyceride balance; feedstock free acids and unsaponifiables are not separately represented, and glycerol/soap yields may therefore differ from measurements. Oil fatty-acid examples are visualization descriptors only and do not drive the mass balance or kinetics. Weighting by oil mass is approximate and not a chromatographic analysis of the mixture.
 
 ## Making scenario
 
@@ -167,10 +167,17 @@ or establish cure completion.
 Quality observations are separate from whole-batch drying measurements and do
 not feed the drying fit. Force at stated penetration, indentation depth,
 analytical drying loss and free alkali retain distinct units and reporting
-bases. Measurements need sample identity, method and conditions; the app sets
-no acceptance thresholds.
+bases. Keep impression diameters and calculated hardness numbers in notes.
+Keep free alkali reported as KOH in notes as well. The two assay fields use
+NaOH and Na₂O bases. Measurements need sample identity, method and conditions.
+The app sets no acceptance thresholds.
 
 ## Default provenance
+
+The [December catalog review](RESEARCH_REVIEW_2026-12-26.md) checked the
+reference intervals and found no transferable kinetic or thickness correction.
+Drying fits require whole-batch masses at the recorded ages. Daily losses
+alone cannot establish the mass remaining.
 
 The [October follow-up](RESEARCH_LOG.md#conditioning-and-measurement-follow-up--7-october-2026)
 supports logging conditioning and test geometry. It supplies no universal RH,
@@ -180,7 +187,7 @@ points and mechanical-test protocols inform measurements, not new predictions.
 
 | Quantity                    | Default              | Basis                                             |
 | --------------------------- | -------------------- | ------------------------------------------------- |
-| Oil SAP intervals           | See ingredient table | Codex specifications, source-linked               |
+| Oil SAP intervals           | See ingredient table | Codex, JECFA and named supplier specifications    |
 | Added glycerol fraction     | 99.5% by mass        | Editable project starting value, not lot assay    |
 | Pre-made citrate form       | Dihydrate            | Editable identity choice, not supplier guarantee  |
 | SAP working point           | Interval midpoint    | Project choice, not a measured lot                |

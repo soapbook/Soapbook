@@ -88,12 +88,16 @@ describe("research browsing", () => {
       ids,
       query: "2026-12-26",
     });
-    expect(reviewed.map((s) => s.id)).toEqual(["lusiak2024"]);
+    expect(reviewed.map((s) => s.id)).toEqual([
+      "lusiak2024",
+      "ezaki1957",
+      "faruk2021",
+    ]);
     expect(
       browseResearch(research, { ...all, ids, query: "2026-10-07" }).map(
         (s) => s.id,
       ),
-    ).toEqual(["ezaki1957", "greenspan1977"]);
+    ).toEqual(["greenspan1977"]);
     expect(reviewed.every((s) => s.status === "Context only")).toBe(true);
     expect(
       browseResearch(research, {
@@ -136,7 +140,7 @@ describe("research browsing", () => {
   it("finds undated sources without inventing publication metadata", () => {
     expect(
       browseResearch(research, { ...all, query: "undated" }).map((s) => s.id),
-    ).toContain("basfedta");
+    ).toEqual(expect.arrayContaining(["basfedta", "frontier2020", "eiaunits"]));
     expect(
       browseResearch(research, { ...all, query: "undated" }).every(
         (source) => source.year === null,

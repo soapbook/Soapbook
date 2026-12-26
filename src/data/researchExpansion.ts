@@ -49,19 +49,19 @@ export const researchExpansion: Source[] = [
     publication: "Chemical Engineering, Japan · 21(10), 666–672",
     doi: "10.1252/kakoronbunshu1953.21.666",
     url: "https://doi.org/10.1252/kakoronbunshu1953.21.666",
-    reviewed: "2026-10-07",
+    reviewed: "2026-12-26",
     topic: "Curing",
     type: "Original study",
     access:
-      "Primary Japanese PDF inspected; English abstract and selected experimental sections reviewed, not a complete translation",
+      "English abstract and selected Japanese sections reviewed, including Eq. 2, Tables 3–4 and conclusions on pp. 671–672. Partial translation.",
     methods:
       "Equilibrium conditioning of milled/unmilled soap, sphere drying and thin-flake experiments at varied humidity, temperature and thickness.",
     finding:
-      "Reports moisture uptake at high humidity and different early/later drying behavior; thin flakes and low-humidity case hardening affect drying.",
+      "The authors observed moisture uptake at high humidity in sphere tests. Thin flakes dried faster early on. They also describe surface hardening at low humidity.",
     limitations:
-      "Industrial neat soap and flakes differ from glycerol-retaining artisan bars. Translation and numerical extraction remain incomplete; the English thickness-scaling wording needs checking against the Japanese text. Its humidity observations are not universal thresholds.",
+      "Both the Japanese conclusion and English summary describe drying time as inversely proportional to thickness squared. Equation 2 assigns that dependence to the slope. At fixed coefficients and a fixed moisture ratio it implies a longer time for thicker flakes. The paper does not resolve this conflict.",
     implication:
-      "Log humidity, airflow, dimensions and processing history. Changing drying conditions or moisture uptake can defeat a monotonic fixed-floor fit; no RH correction or safe cure time is adopted.",
+      "Record humidity, airflow, dimensions and processing history. Industrial soap flakes cannot supply a thickness correction or humidity threshold for molded bars. Moisture uptake can defeat a monotonic drying fit.",
     status: "Context only",
   },
   {
@@ -95,16 +95,17 @@ export const researchExpansion: Source[] = [
     publication: "Applied Sciences · 15(7), 3821",
     doi: "10.3390/app15073821",
     url: "https://www.mdpi.com/2076-3417/15/7/3821",
+    reviewed: "2026-12-26",
     topic: "Process",
     type: "Original study",
     access:
-      "Publisher full-text methods and results inspected; supplement not appraised",
+      "Publisher HTML reviewed, including preparation, oil identity, the zero-discount assumption and the table of measured soap properties. Supplement not appraised.",
     methods:
       "Olive-pomace/coconut laundry-soap blends and single-oil controls prepared by cold and hot processes; scented variants and fabric-washing assays also reported.",
     finding:
-      "The authors report plain olive/coconut blend and single-oil controls made by cold and hot process, alongside scented variants tested mainly for textile washing.",
+      "The authors compared plain olive-pomace and coconut soaps, their blend and variants with essential oils. They report different pH readings for single-oil and blend controls and test cleaning on soiled fabric.",
     limitations:
-      "The claimed absence of residual oil at 0% lye discount is a stoichiometric assumption, not proof from a residual-lipid assay. Iodine value alone cannot establish long-term oxidation stability. Laundry outcomes, pomace oil, essential-oil variants and rapid-use statements do not validate skin-bar performance, a safe-cure date, or our time model; the paper reports no dermatological test.",
+      "The zero lye discount is a recipe setting. The study does not verify zero residual oil with a lipid assay. Iodine value alone cannot establish storage life. Fabric cleaning and laundry-soap pH do not establish skin effects or safe cure times.",
     implication:
       "Use unscented matched oil controls to separate oil choice from process method. Measure residual lipids and oxidation over storage before making completion or shelf-life claims. Our example ratios are original illustrations, not copies of this formulation.",
     status: "Context only",
@@ -179,19 +180,21 @@ export const researchExpansion: Source[] = [
 
   {
     id: "frontier2020",
-    year: 2020,
+    year: null,
     title: "Induction Cooktop Analysis",
     authors: "Frontier Energy / Food Service Technology Center",
-    publication: "California Energy Commission plug-load project",
+    publication:
+      "California Energy Commission plug-load project · report undated",
     url: "https://frontierfstc.com/cecplug/Induction_Cooktop_Analysis_Report.pdf",
+    reviewed: "2026-12-26",
     topic: "Heating & costs",
     type: "Technical study",
     access:
-      "Full eight-page report inspected; boil and simmer methods/tables reviewed",
+      "Eight-page Frontier report reviewed, including boil, simmer and sauté tests. No publication year found in the report text.",
     methods:
-      "Controlled water-load heating, partial-load holding and cooking tests on commercial equipment.",
+      "Commercial cooktop tests compared full-power water heating to 200 °F, simmering and cooking a solid food load. Six induction units underwent the simmer test.",
     finding:
-      "Measured consumption varies with appliance and operating task; full-power heat-up and holding are different loads.",
+      "The tests distinguish energy used to heat water from power needed to hold a simmer. The simmer power varied among induction units.",
     limitations:
       "Cooking tests do not establish soap-batch efficiency. No pot-independent efficiency or soap reaction coefficient follows.",
     implication:
@@ -219,16 +222,19 @@ export const researchExpansion: Source[] = [
   },
   {
     id: "eiaunits",
-    year: 2026,
+    year: null,
     title: "Energy units and calculators explained",
     authors: "U.S. Energy Information Administration",
-    publication: "Energy Explained · accessed September 2026",
+    publication:
+      "Energy Explained · conversion table · publication date not shown",
     url: "https://www.eia.gov/energyexplained/units-and-calculators/",
+    reviewed: "2026-12-26",
     topic: "Heating & costs",
     type: "Unit reference",
     access: "Conversion table inspected",
     methods: "Energy-equivalence conversion reference.",
-    finding: "Lists 100,000 Btu per therm and 3,412 Btu per kWh.",
+    finding:
+      "EIA lists 100,000 Btu per therm and a rounded 3,412 Btu per kWh. Their ratio is about 29.31 kWh of energy per therm.",
     limitations:
       "Energy equivalence is not heat-transfer efficiency or a local tariff.",
     implication:
@@ -293,11 +299,19 @@ export const researchExpansion: Source[] = [
     url: "https://www.mdpi.com/2071-1050/18/18/9558",
     topic: "Oil data",
     type: "Original study",
-    access: "Publisher PDF reviewed, especially §§2.4–2.8 and Tables 1–3",
+    reviewed: "2026-12-26",
+    related: [
+      {
+        label: "RePEc · indexed abstract",
+        url: "https://ideas.repec.org/a/gam/jsusta/v18y2026i18p9558-d2044358.html",
+      },
+    ],
+    access:
+      "Earlier PDF review covered §§2.4–2.8 and Tables 1–3. Rechecked the treatment comparisons in the indexed abstract. The publisher PDF remained rate-limited.",
     methods:
       "Treated used sunflower oil with coconut oil; plain controls and essential-oil variants; oil assays, Raman and soap measurements after curing.",
     finding:
-      "Pretreatment reduced peroxide values more than total polar compounds. Reports moisture and free alkali separately from pH.",
+      "The authors report similar Raman profiles for soaps from the two purification treatments. They report moisture and free alkali separately from pH.",
     limitations:
       "Used oil is not a fresh-oil reference. Essential-oil variants change the treatment blend too. Free-alkali results use Na₂O equivalents, not NaOH; Raman bands are not a calibrated conversion time series.",
     implication:
@@ -411,17 +425,18 @@ export const researchExpansion: Source[] = [
       "Oludoyin Adigun, Charles Manful, Natalia Prieto Vidal and colleagues",
     publication: "Antioxidants · 8(11), 536",
     doi: "10.3390/antiox8110536",
-    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6929008/",
+    url: "https://www.mdpi.com/2076-3921/8/11/536",
+    reviewed: "2026-12-26",
     topic: "Stability",
     type: "Original study",
     access:
-      "Open full text reviewed, especially extraction, lipid analysis and microbial methods",
+      "Publisher HTML reviewed, including lipid analysis, storage observations, Table 1 and the shelf-life interpretation.",
     methods:
-      "Three soap bases with botanical extracts; antioxidant/oxidant assays, semi-quantitative lipid profiling and a six-month microbial screen.",
+      "The study names three soap bases, compares botanical extracts and profiles extracted lipids. The authors checked appearance and odor weekly and reported a separate screen at six months.",
     finding:
-      "Extract performance depended on the soap base; mono-, di- and triglycerides were detected in extracted residual lipids.",
+      "The authors detected mono-, di- and triglycerides in the extracts. They report no visible deterioration during storage, yet the six-month screen included positive results.",
     limitations:
-      "Extracted-lipid proportions are not percentages of original oil surviving. Antioxidant capacity, oxidant status and surface microbial screening are different endpoints; none supplies a universal expiry date or challenge-test result.",
+      "A single endpoint cannot date the first change or establish a six-month shelf life. The storage discussion mentions four soap types while Table 1 names three bases. Lipid proportions in the extract cannot quantify how much starting oil survived.",
     implication:
       "Retain the residual-oil-equivalent label. Test botanical additives against a matched fragrance-free control and record oxidation observations separately from curing mass loss.",
     status: "Context only",

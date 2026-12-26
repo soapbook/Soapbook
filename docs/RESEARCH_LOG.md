@@ -12,6 +12,18 @@ model implications are in `src/data/research.ts`,
 the application's Research library.
 Export the catalog from the app as JSON.
 
+## Catalog review completed — 26 December 2026
+
+The [remaining 58 sources](RESEARCH_REVIEW_2026-12-26.md) now have a record
+of the evidence checked and access limits. We revised 22 appraisals in
+this second pass. The new Hussaini citation brings the catalog to 29 primary
+DOIs across 66 sources. The earlier Wahyudi registry caveat still applies.
+
+The review distinguishes measured separation from conversion, daily losses
+from whole masses, and impression diameter from depth. It also corrects the
+source for dry-solid NaOH precautions and separates KOH results from the
+two supported free-alkali reporting bases. No new parameter was fitted.
+
 ## Findings and measurement review — 26 December 2026
 
 Revisited eight of 66 appraisals. The focus was what the authors actually
@@ -88,14 +100,15 @@ the Faruk repository record. The [Wahyudi publisher page](https://e-journal.undi
 still displays the printed DOI, for which Crossref returned 404. Retained
 the publisher link and existing caveat. Registry lookups alone do not verify
 findings. The [archive notes](REFERENCE_ARCHIVE.md) separate online checks
-from local source files. Only the eight reappraisals received a new date.
+from local source files. Only the eight reappraisals received a new date
+in this first pass.
 
 ## Oil reference editions — 26 November 2026
 
 The PDFs obtained through the new Codex portal confirmed all 16
 vegetable-oil SAP intervals in Table A2 and the July 2026 palm fatty-acid
 correction. The current standards for olive oil, animal fats and unrefined
-shea, and the JECFA castor monograph, confirmed the other four reference
+shea, and the JECFA castor monograph, confirmed the other five reference
 intervals. No calculation inputs changed. The
 [reference archive notes](REFERENCE_ARCHIVE.md#codex-portal-follow-up--26-november-2026)
 record the new access scope and preserve the earlier retrieval history.
@@ -180,10 +193,10 @@ changed. Use supplier lot data where available; the historical source labels
 remain until direct retrieval and archival. The catalog records the partial
 access and the latest verified correction year, 2025.
 
-The NIOSH first-aid reference distinguishes dry solid contact (dust off before
-flushing) from solution contact and clothing penetration (flush and remove
-contaminated clothing). Those distinctions were added to the concise
-lesson/manual note. No model equation, oil input, or empirical parameter
+The lesson and manual distinguished dry solid from solution contact.
+**Attribution corrected 26 December 2026.** The specific dry-solid precaution
+comes from [ATSDR](https://wwwn.cdc.gov/TSP/MMG/MMGDetails.aspx?mmgid=246&toxid=45).
+The NIOSH entry directs immediate skin flushing. No model equation, oil input, or empirical parameter
 changed. See the [14 October conclusions follow-up](RESEARCH_CONCLUSIONS_AUDIT.md).
 
 An additional query of the official CXS 210 indexed history found a May 2025
@@ -500,10 +513,10 @@ This is a scoped evidence map, **not a systematic review or exhaustive collectio
 
 ## Provenance checks
 
-- Codex CXS 210-1999: the 27 September appraisal recorded SAP ranges in Appendix Table 2. Official indexed PDF text checked on 14 October lists amendments through 2024 and 2025 corrigenda, not the previously stated 2026 amendment history. A first, unheaded Table 2 excerpt was misattributed to sesame; a later headed-row check confirms sesame at 186–195 mg KOH/g and all 16 Codex-sourced SAP intervals used by the app. No input values changed. The previously claimed July 2026 palm correction remains unsubstantiated. Direct PDF retrieval failed and no current bytes were archived.
+- Codex CXS 210-1999: the 27 September appraisal recorded SAP ranges in Appendix Table 2. Official indexed PDF text checked on 14 October lists amendments through 2024 and 2025 corrigenda, not the previously stated 2026 amendment history. A first, unheaded Table 2 excerpt was misattributed to sesame; a later headed-row check confirms sesame at 186–195 mg KOH/g and all 16 Codex-sourced SAP intervals used by the app. No input values changed. The July 2026 palm correction could not be verified at that time. The [26 November PDF check](#oil-reference-editions--26-november-2026) subsequently confirmed it.
 - Codex CXS 33-1981: official FAO PDF, revised 2024, reformatted/published 2026. Appendix §2.3 supplies olive SAP intervals. Catalog year is the revision year, not access year.
 - Veloso (2026): DOI and methods from publisher-indexed text. Direct full-text request was restricted; no claim to full appraisal.
-- Hussaini et al. (2026): publisher abstract reviewed. The displayed DOI resolves only to an incomplete prefix, so the catalog links the publisher record rather than fabricating a DOI.
+- Hussaini et al. (2026): initially limited to the publisher abstract with an incomplete DOI. The [26 December PDF and registry check](RESEARCH_REVIEW_2026-12-26.md#reaction-measurements) supersedes that assessment.
 - Wahyudi et al. (2025): original journal PDF available from the alternate journal domain; abstract/design reviewed. Rate-unit/model-order concern retained explicitly; reported coefficients are not adopted.
 - Cardenas & Romero (2024): original AOCS conference abstract. Marked as a poster/abstract rather than a full journal paper.
 - Faruk et al. (2021): initially repository abstract; full original PDF reviewed during the 0.2 extension below. No drying constant is extracted.

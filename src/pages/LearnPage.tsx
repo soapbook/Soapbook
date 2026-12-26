@@ -12,9 +12,9 @@ import ReferenceLink, { Term } from "../shared/ReferenceLink";
 import WorkspaceIcon from "../shared/WorkspaceIcon";
 import IngredientName from "../shared/IngredientName";
 import SoapReaction from "../shared/SoapReaction";
-import EvidenceLinks from "../shared/EvidenceLinks";
-import useTabState from "../shared/useTabState";
+import NaohWarning from "../shared/NaohWarning";
 import { Note } from "../shared/ui";
+import useTabState from "../shared/useTabState";
 
 const lessons = [
   {
@@ -150,25 +150,7 @@ export default function LearnPage({ fragment }: { fragment: string }) {
                   </ReferenceLink>
                 </div>
               </div>
-              <Note tone="warning">
-                <span>
-                  <strong>Before handling NaOH:</strong> Read the supplier’s
-                  safety data sheet. Wear the eye and skin protection it
-                  specifies. Avoid breathing dust or mist and use ventilation
-                  appropriate for the product. Add NaOH slowly to water while
-                  stirring; never add water to solid NaOH. Use compatible
-                  equipment: NaOH attacks aluminum, tin and zinc. Keep running
-                  water immediately available. If dry NaOH contacts skin, dust
-                  it off immediately, then flush with plenty of water. For lye
-                  solution on skin or clothing, flush at once and remove
-                  contaminated clothing while flushing. Get medical help
-                  promptly for skin exposure; eye contact needs immediate
-                  irrigation and medical help, and swallowing needs immediate
-                  medical attention. This lesson is not a complete handling
-                  procedure.
-                  <EvidenceLinks ids={["nioshnaoh"]} />
-                </span>
-              </Note>
+              <NaohWarning />
             </>
           )}
           {lesson === "recipe" && (
