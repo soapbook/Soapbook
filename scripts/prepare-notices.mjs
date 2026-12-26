@@ -15,7 +15,10 @@ const notices = packages.map(([name, ...licenseFiles]) => {
   const root = `node_modules/${name}`;
   const pkg = JSON.parse(readFileSync(`${root}/package.json`, "utf8"));
   const licenses = licenseFiles.map((file) => {
-    const text = readFileSync(`${root}/${file}`, "utf8");
+    const text = readFileSync(`${root}/${file}`, "utf8").replace(
+      /[ \t]+$/gm,
+      "",
+    );
     // The rest of Vite's file covers its own bundled build-time dependencies.
     return name === "vite"
       ? text.split("\n# Licenses of bundled dependencies")[0]

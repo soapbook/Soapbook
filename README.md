@@ -15,8 +15,8 @@ respective rights. See the [project notice](NOTICE) and the
 
 ## Run
 
-Node 22.12+ within 22.x, Node 24.x, or Node 26+ and npm (see
-`engines.node` in `package.json`; this maintenance pass tested Node 26):
+Node 22.12+ within 22.x, Node 24.x, or Node 26+ and npm. The supported ranges
+are in `engines.node` in `package.json`.
 
 ```bash
 npm ci
