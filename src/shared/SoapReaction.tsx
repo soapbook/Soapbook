@@ -20,57 +20,74 @@ function ReactionSymbol({ kind }: { kind: "oils" | "lye" | "soap" }) {
         <>
           <path
             className="reaction-tint"
-            d="M27 9C21 19 12 29 12 37a15 15 0 0 0 30 0C42 29 33 19 27 9Z"
+            d="M24 8C19 18 7 29 7 39a17 17 0 0 0 34 0C41 29 29 18 24 8Z"
           />
-          <path d="M19 37a8 8 0 0 0 8 8M41 51l13-19" />
+          <path
+            className="reaction-shade"
+            d="M8 35q8-4 16 0t16 0a16.5 16.5 0 1 1-32 0Z"
+          />
+          <path d="M14 39a10 10 0 0 0 10 10M41 54q8-6 9-22" />
           <path
             className="reaction-tint"
-            d="M45 43c-2-9 2-15 9-15 1 7-2 12-9 15Z"
+            d="M50 32q-11-5-9-16 11 4 9 16Zm-3 14q1-12 13-14-1 12-13 14Z"
           />
+          <path d="m50 29-4-6m4 20 5-5" strokeWidth="1.6" />
         </>
       )}
       {kind === "lye" && (
         <>
           <path
             className="reaction-tint"
-            d="M23 18v5l-7 7v17a8 8 0 0 0 8 8h16a8 8 0 0 0 8-8V30l-7-7v-5"
+            d="M22 17v5l-6 5q-2 2-2 5v17a6 6 0 0 0 6 6h24a6 6 0 0 0 6-6V32q0-3-2-5l-6-5v-5Z"
+          />
+          <path
+            className="reaction-shade"
+            d="M42 22l6 5q2 2 2 5v17a6 6 0 0 1-6 6H20q-5 0-6-5h22q8 0 8-8V32q0-6-2-10Z"
           />
           <rect
             className="reaction-tint"
-            x="21"
-            y="10"
-            width="22"
-            height="8"
+            x="19"
+            y="8"
+            width="26"
+            height="9"
             rx="2"
           />
-          <rect x="23" y="31" width="18" height="15" rx="3" />
-          <circle cx="28" cy="36" r="1" />
-          <circle cx="36" cy="36" r="1" />
-          <circle cx="32" cy="41" r="1" />
+          <path d="M24.5 11v3m5-3v3m5-3v3m5-3v3M22 22h20" />
+          <rect x="21" y="30" width="22" height="17" rx="3" />
+          <g fill="currentColor" stroke="none">
+            <circle cx="28" cy="36" r="2" />
+            <circle cx="36" cy="36" r="2" />
+            <circle cx="32" cy="41" r="2" />
+          </g>
         </>
       )}
       {kind === "soap" && (
         <>
           <g className="reaction-soap">
-            <rect
-              className="reaction-tint"
-              x="8"
-              y="27"
-              width="48"
-              height="25"
-              rx="10"
+            <path
+              fill="currentColor"
+              fillOpacity=".21"
+              d="M4 33v10q0 4 5 5l28 7q4 1 7-1l14-8q2-1 2-4V31Z"
             />
-            <path d="M17 35h19M17 43h11" />
-            <circle cx="22" cy="15" r="4" />
-            <circle cx="35" cy="10" r="2.5" />
-            <circle cx="42" cy="18" r="2" />
+            <path
+              className="reaction-tint"
+              d="m7 29 13-7q3-2 8-1l27 6q10 2 2 7l-13 8q-3 2-7 1L9 36q-9-2-2-7Z"
+            />
+            <path d="M40 47v5M21 35l20-6m-12 4-5-5m10 3-1-5m-4 7 6 4m0-6 7 2" />
+            <circle className="reaction-tint" cx="11" cy="15" r="5" />
+            <circle className="reaction-tint" cx="25" cy="10" r="3" />
+            <circle className="reaction-tint" cx="40" cy="14" r="2.5" />
           </g>
           <g className="reaction-glycerol">
             <path
               className="reaction-tint"
-              d="M78 21c-5 7-11 14-11 21a11 11 0 0 0 22 0c0-7-6-14-11-21Z"
+              d="M80 18C76 26 67 34 67 42a13 13 0 0 0 26 0c0-8-9-16-13-24Z"
             />
-            <path d="M73 43q0 6 5 6" />
+            <path
+              className="reaction-shade"
+              d="M68 39q6-3 12 0t12 0a12.4 12.4 0 1 1-24 0Z"
+            />
+            <path d="M73 42a7 7 0 0 0 7 7" />
           </g>
         </>
       )}

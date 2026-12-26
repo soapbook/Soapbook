@@ -1,32 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 108" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="108" viewBox="0 0 196 108" fill="none" stroke="#234f46" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
   <title>Two cut soap bars and an olive sprig</title>
-  <ellipse cx="100" cy="90" rx="81" ry="10" fill="#417969" opacity=".17"/>
-  <g stroke="#345f51" stroke-width="1.6">
-    <!-- Olive branch behind the bars -->
-    <path d="M110 79Q145 57 173 16M151 43l5-29m-18 43 40-16m-50 23V32" stroke-width="2.3"/>
-    <path fill="#7fa780" d="M160 34q8-28 30-30-7 24-30 30ZM151 38q-12-21 5-35 10 14-5 35ZM147 53q13-21 45-17-19 21-45 17Z"/>
-    <path fill="#a9c893" d="M130 57q-16-20-3-42 15 16 3 42ZM137 64q26-13 46 2-22 9-46-2Z"/>
-    <path d="M162 32q11-14 19-20m-31 39 30-12m-29-4 4-23m-25 40-3-27m13 39q17-1 31 2" stroke-width="1.1"/>
-    <ellipse cx="142" cy="40" rx="6" ry="8" transform="rotate(-17 142 40)" fill="#456c56"/>
-    <path d="m140 36-1 3" stroke="#bcd4a1" stroke-width="2.5"/>
-    <!-- Lower bar -->
-    <path fill="#9fbca2" d="M32 65q-1-6 6-9l69-19q6-1 11 1l38 16q4 2 4 7l-1 10q0 5-6 7L86 98q-6 2-13 0L37 83q-5-2-5-7Z"/>
-    <path fill="#c7d8ad" d="M35 66q-6-4 1-9l72-20q5-2 10 1l38 16q8 4 0 8L85 83q-6 2-12-1Z"/>
-    <path d="M80 87v8m5-7 62-18" stroke="#648e7a" stroke-width="1.2"/>
-    <!-- Cream bar, pressed with a short botanical stem -->
-    <path fill="#ecd09c" d="m36 40 2 16q1 5 8 7l58 13q6 2 12-2l27-16q4-2 3-7l-2-15-72-9Z"/>
-    <path fill="#f7deb0" d="M36 40 40 56q0 4 6 6l58 13 4-17Z" stroke="none"/>
-    <path fill="#fff4d6" d="m39 35 27-16q4-3 10-2l63 14q10 3 2 9l-29 17q-4 3-10 1L40 45q-9-3-1-10Z"/>
-    <path d="m109 62 1 11m-66-22 3 6 18 4m32 7 3 1m22-7 15-9" stroke="#b49463" stroke-width="1.3"/>
-    <path stroke="#b29056" d="m71 40 31-9m-20 5q-11 0-13-6 8-1 13 6Zm9-2q-5-3-3-8 6 2 3 8Zm-10 4q7 1 11 6-7 1-11-6Zm11-3q9-2 16 3-11 2-16-3Z"/>
-    <!-- Bubbles and highlights -->
-    <g fill="#f7fff6">
-      <circle cx="29" cy="21" r="8"/>
-      <circle cx="47" cy="10" r="4.5"/>
-      <circle cx="17" cy="39" r="3.5"/>
-      <circle cx="172" cy="82" r="5"/>
+  <ellipse cx="98" cy="91" rx="78" ry="11" fill="#225d51" stroke="none" opacity=".18"/>
+
+  <g id="olive-sprig">
+    <path d="M121 76Q155 48 172 20M150 51l27 8" stroke-width="2.4"/>
+    <path fill="#a8ca85" d="M159 35Q142 16 156 3q11 12 3 32Z"/>
+    <path fill="#7cae7a" d="M165 30Q168 6 191 4q-3 19-26 26Z"/>
+    <path fill="#90bf85" d="M154 43q12-21 39-16-11 20-39 16Z"/>
+    <path fill="#609677" d="M145 54q22-7 42 12-25 6-42-12Z"/>
+    <path fill="#7bad70" d="M137 40q-16-6-16-25 19 4 16 25Z"/>
+    <path d="M165 30q8-12 18-20M159 35l-3-23M154 43q14-9 29-13M145 54l32 9M137 40l-11-18" stroke-width="1.3"/>
+    <g id="olives" transform="translate(4 -8) rotate(-24 144 34)">
+      <path d="M146 31q12 0 5 16"/>
+      <ellipse cx="144" cy="35" rx="6.5" ry="9" fill="#375b48"/>
+      <path d="M141 34q0-3 2-4" stroke="#daedac" stroke-width="2.3"/>
     </g>
-    <path d="M25 21q0-4 4-4m16-7 1-1" stroke="#86b9a7" stroke-width="2"/>
-    <path d="M11 58v12m-5-6h10M103 4v10m-4-5h8"/>
+    <path d="M159 44q12 8 22 5" stroke-width="1.4"/>
+    <ellipse cx="182" cy="49" rx="7.5" ry="5.5" transform="rotate(-16 182 49)" fill="#536e43"/>
+    <path d="M178 48l3-2" stroke="#daedac" stroke-width="2"/>
+  </g>
+
+  <g id="sage-bar">
+    <path fill="#75aa94" d="M30 62v13q0 5 6 8l34 14q6 3 14 1l68-20q6-2 6-7V57Z"/>
+    <path fill="#98c1a0" stroke="none" d="M31 63v12q0 4 5 7l34 14q4 2 7 2V82Z"/>
+    <path fill="#c9dfad" d="M30 62q0-4 6-6l67-20q7-2 14 1l35 14q6 2 6 6t-6 6L84 83q-8 2-14-1L36 68q-6-2-6-6Z"/>
+    <path fill="#56886f" stroke="none" opacity=".58" d="m40 56 52-15 54 7 2 10q0 4-6 7l-30 10q-7 3-16 1L45 64q-5-1-5-8Z"/>
+    <path d="M77 87v8m10-6 60-18" stroke="#487e68" stroke-width="1.5"/>
+    <path d="m38 75 20 8" stroke="#d4e5bb" stroke-width="2.5"/>
+  </g>
+
+  <g id="honey-bar">
+    <path fill="#e7b974" d="M35 39v14q0 6 7 8l57 13q8 2 14-1l28-15q5-3 5-8V36Z"/>
+    <path fill="#f9db9f" stroke="none" d="M36 40v13q0 5 6 7l57 13q4 1 7 1V55Z"/>
+    <path fill="#fff1c9" d="M35 39q0-3 5-6l26-14q6-3 14-1l59 12q7 1.5 7 6 0 3-5 6l-28 15q-6 3-14 1L42 45q-7-1.5-7-6Z"/>
+    <path d="m43 36 25-13q4-2 10-1l38 8" stroke="#fffdf0" stroke-width="3"/>
+    <path d="M106 62v10m13-10 17-9m-94-2q0 4 5 5l16 4m7 1.5 3 .7" stroke="#bc8346" stroke-width="1.5"/>
+    <g id="leaf-stamp" stroke="#ab7135">
+      <path d="M68 43q16-7 39-11"/>
+      <path fill="#d3a15c" stroke-width="1.2" d="M81 38q-12 0-16-7 11-1 16 7Zm11-3q-9-3-7-9 8 1 7 9ZM78 39q10-1 16 7-12 0-16-7Zm14-3q14-3 21 3-13 3-21-3Z"/>
+    </g>
+  </g>
+
+  <g id="lather" fill="#f9fff7">
+    <circle cx="25" cy="22" r="10"/>
+    <circle cx="46" cy="11" r="5"/>
+    <circle cx="14" cy="44" r="4"/>
+    <circle cx="173" cy="80" r="6.5"/>
+    <path d="M19 22q0-5 5-6m146 64q0-2 2-3" fill="none" stroke="#72b9ac" stroke-width="2.6"/>
+  </g>
+  <g id="glints" stroke="#c18a39" stroke-width="1.3" fill="#ffdc80">
+    <path d="M16 57q1 8 7 9-6 1-7 9-1-8-7-9 6-1 7-9Z"/>
+    <path d="M107 3q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7Z"/>
   </g>
 </svg>

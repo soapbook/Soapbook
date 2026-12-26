@@ -9,21 +9,21 @@ exports, is dedicated to the public domain under
 [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
 See the [project notice](../../NOTICE) for scope.
 
-| Asset                          | Role                                                                                       |
-| ------------------------------ | ------------------------------------------------------------------------------------------ |
-| `soapbook-mark.svg`            | Editable logo source; plain exports live in `public/`.                                     |
-| `ingredient-icons.svg`         | Oil/fat source symbols at 36/20 px; paths live in `src/shared/OilIcon.tsx`.                |
-| `ingredient-family-icons.svg`  | Nine ingredient-family symbols at 36/20 px; paths live in `src/shared/IngredientIcon.tsx`. |
-| `workspace-icons.svg`          | Icon contact sheet; application paths live in `src/shared/WorkspaceIcon.tsx`.              |
-| `soap-reaction.svg`            | Light/dark learning diagram; geometry lives in `src/shared/SoapReaction.tsx`.              |
-| `workbench-soap.svg`           | Cut soap bars and olive sprig beside the workbench guidance.                               |
-| `paper-fibres.svg`             | Sparse strokes and flecks behind the main page.                                            |
-| `book-stitches.svg`            | Fine vertical running seam on working sheets.                                              |
-| `book-stitches-horizontal.svg` | Matching horizontal seam on working sheets.                                                |
-| `hem-edge.svg`                 | Short diagonal stitches meeting supporting cards' existing lower borders.                  |
-| `cover-hem-vertical.svg`       | Right-edge cover stitches that reach the boundary and turn inward.                         |
-| `cover-hem-horizontal.svg`     | Bottom-edge cover stitches that reach the boundary and turn inward.                        |
-| `notebook-details.svg`         | Editable light/dark reference for fibres, seams, folded hems and spaced headings.          |
+| Asset                          | Role                                                                                      |
+| ------------------------------ | ----------------------------------------------------------------------------------------- |
+| `soapbook-mark.svg`            | Editable logo source; plain exports live in `public/`.                                    |
+| `ingredient-icons.svg`         | Oil/fat source symbols at 36/20 px; paths live in `src/shared/OilIcon.tsx`.               |
+| `ingredient-family-icons.svg`  | Ten ingredient-family symbols at 36/20 px; paths live in `src/shared/IngredientIcon.tsx`. |
+| `workspace-icons.svg`          | Icon contact sheet; application paths live in `src/shared/WorkspaceIcon.tsx`.             |
+| `soap-reaction.svg`            | Light/dark learning diagram; geometry lives in `src/shared/SoapReaction.tsx`.             |
+| `workbench-soap.svg`           | Cut soap bars and olive sprig beside the workbench guidance.                              |
+| `paper-fibres.svg`             | Sparse strokes and flecks behind the main page.                                           |
+| `book-stitches.svg`            | Fine vertical running seam on working sheets.                                             |
+| `book-stitches-horizontal.svg` | Matching horizontal seam on working sheets.                                               |
+| `hem-edge.svg`                 | Short diagonal stitches meeting supporting cards' existing lower borders.                 |
+| `cover-hem-vertical.svg`       | Right-edge cover stitches that reach the boundary and turn inward.                        |
+| `cover-hem-horizontal.svg`     | Bottom-edge cover stitches that reach the boundary and turn inward.                       |
+| `notebook-details.svg`         | Editable light/dark reference for fibres, seams, folded hems and spaced headings.         |
 
 ## Symbols and logo
 
@@ -40,7 +40,9 @@ implying measured composition, purity, performance or provenance certification.
 The high-oleic sunflower variant uses a small H in the shared flower silhouette;
 its full name remains the reliable variant label. Ingredient names and grams
 stay visible. The editable ingredient sheet mirrors the twenty-three `OilIcon` entries.
-The separate `ingredient-family-icons.svg` sheet mirrors the nine original family symbols in `src/shared/IngredientIcon.tsx`. Family symbols identify browsing groups rather than molecular structures or performance.
+The separate `ingredient-family-icons.svg` sheet mirrors the ten family symbols
+in `src/shared/IngredientIcon.tsx`, including botanicals. Family symbols identify
+browsing groups. They make no claims about molecular structures or performance.
 When adding an ingredient, update the UI mapping and sheet together; unknown
 presentation IDs have a generic drop fallback. Strokes use theme ink instead of
 pale chart-fill colors so they remain readable in both themes.
@@ -56,11 +58,16 @@ process. Both retain their labels; cold process is not represented by a snowflak
 or a claimed temperature. These symbols identify the workflow, not a prediction
 of heating or reaction. They appear in the process selector and saved-recipe list.
 
-The model symbol shows two inputs feeding an output. Costs uses a centered
-calculator with evenly spaced keys. The contact sheet includes thermometry,
-measurement, composition, timeline and comparison symbols used within pages.
-Keep it synchronized with `src/shared/WorkspaceIcon.tsx`. The glossary reuses the
-manual symbol; it adds no new drawing.
+The workspace sheet covers all fifteen destinations and seven in-page symbols.
+Start here uses a checked spread, Research a magnifier, Manual a folded page
+and Glossary an alphabet tab. The model shows two inputs feeding an output.
+Keep the sheet synchronized with `src/shared/WorkspaceIcon.tsx`.
+
+In the three icon sheets, edit the larger drawing in the group named for
+the icon. The two 20 px examples reference that group with `<use>` so both
+update together. The geometry uses a 24-unit square. Preserve the round caps
+and joins when transferring paths to the components. Workspace strokes are
+1.8 units wide and ingredient strokes are 1.65 units wide.
 
 The beginner reaction diagram pairs oils, a closed sodium hydroxide bottle,
 and a soap bar with a separate glycerol drop. Equal icon heights and label rows
@@ -134,6 +141,8 @@ disabled appearance and selected toggle cues remain independent of these details
 Print/forced-colors restore simple boundaries and omit the folds and facets.
 
 The workbench illustration uses its own flat palette on a transparent canvas.
+The two bars, olive sprig, bubbles and glints are separate named groups.
+The leaf stamp echoes the one on the bar in the learning diagram.
 The same SVG ships in both themes via `?no-inline`. It is decorative and stays
 outside the chart and the sticky readout. The illustration represents no
 specific recipe or measurement.

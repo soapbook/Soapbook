@@ -2290,9 +2290,20 @@ details > summary {
 .method-label[data-method="hot"] svg {
   color: var(--coral);
 }
+.segmented:has(.method-label) {
+  align-items: stretch;
+}
 .segmented:has(.method-label) button {
   min-width: 0;
+  padding-inline: 5px;
   white-space: normal;
+}
+.segmented .method-label {
+  align-items: center;
+  gap: 6px;
+}
+.segmented .method-label svg {
+  margin-top: 0;
 }
 
 /* Research browsing: one control group and a compact guide, then the sources. */
@@ -3178,6 +3189,11 @@ details > summary {
 .reaction-glycerol {
   --reaction-fill: var(--teal-soft);
   color: var(--teal);
+}
+.reaction-shade {
+  fill: currentColor;
+  fill-opacity: 0.21;
+  stroke: none;
 }
 .reaction-tint {
   fill: var(--reaction-fill);

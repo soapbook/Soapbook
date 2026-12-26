@@ -11,70 +11,71 @@ export type WorkspaceSymbol =
   | "mix"
   | "heated";
 
-const drawings: Record<Exclude<WorkspaceSymbol, "glossary">, string[]> = {
+const drawings: Record<WorkspaceSymbol, string[]> = {
   learn: [
-    "M3 5c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2ZM12 7v15",
-    "m6 11 2 2 3-4M16 11h2m-2 4h2",
+    "M2 4.5q6-1 10 2 4-3 10-2v15q-6-1-10 2-4-3-10-2ZM12 6.5v15",
+    "m5 12 1.5 1.5L9 10m6-1 4-1m-4 5 4-1",
   ],
   workbench: [
-    "M5 8h14v10a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z",
-    "M4 8h16M8 3v2m4-3v3m4-2v2M5 13c3-2 5 2 8 0s4-1 6 0",
+    "M3 7h17v11a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-8Z",
+    "M5 13q3-2 7.5 0t7.5 0M14 7l3-5M5 17h4",
   ],
   recipes: [
-    "M6 3h11a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 14h13M7 3v14",
-    "M11 7h4m-4 4h4",
+    "M7 3h13v18H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM4 18a3 3 0 0 1 3-3h13",
+    "M9 3v8l3-2 3 2V3",
   ],
   projects: [
-    "M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z",
-    "M7 13h3v4H7Zm7 0h3v4h-3Z",
+    "M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z",
+    "M8 14v2m4-5v5m4-3v3",
   ],
   oils: [
-    "M12 3c-2 4-7 8-7 12a7 7 0 0 0 14 0c0-4-5-8-7-12Z",
-    "M9 16c0 2 1 3 3 3",
+    "M12 2.5C10 7 4.5 11 4.5 14.5a7.5 7.5 0 0 0 15 0C19.5 11 14 7 12 2.5Z",
+    "M8 14.5a4 4 0 0 0 4 4",
   ],
   costs: [
-    "M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z",
-    "M8 7h8M9 12h.01M15 12h.01M9 17h.01M15 17h.01",
+    "M7 3h10a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Z",
+    "M8 8h8m-8 5h.1m3.9 0h.1m3.9 0h.1M8 17h.1m3.9 0h.1m3.9 0h.1",
   ],
   planner: [
-    "M6 4h12M6 8h12M6 4v8l-2 7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2l-2-7V4",
-    "M9 13v4m6-4v4M7 17h10",
+    "M8 3h8M9 3v6l-6 9a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3l-6-9V3",
+    "M6 14q3-2 6 0t6 0M9 17h.1m3.9 1h.1",
   ],
   notebook: [
-    "M7 4h12v17H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 4v17M3 8h4m-4 5h4m-4 5h4",
-    "m11 11 2 2 3-4M11 17h5",
+    "M7 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z",
+    "M2 7h5m-5 5h5m-5 5h5m3-7 2 2 4-5m-6 9h6",
   ],
   research: [
-    "M3 5c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2ZM12 7v15",
-    "M6 10l3 1m6 0 3-1M6 14l3 1m6 0 3-1",
+    "M11 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2M8 7h5m-5 4h1",
+    "M20 14.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm-1.3 3.2 3.3 3.3",
   ],
-  manual: ["M5 3h10l4 4v14H5ZM15 3v5h4M9 12h6m-6 4h6"],
-  model: [
-    "M3 4h5v5H3ZM3 15h5v5H3ZM17 9h4v6h-4Z",
-    "M8 6.5h3v11H8M11 12h4m-2-2 2 2-2 2",
+  manual: ["M5 3h10l5 5v13H5ZM15 3v5h5", "M9 12h7m-7 4h5"],
+  glossary: [
+    "M6 3h13v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM19 8h2m-2 5h2m-2 5h2",
+    "m8 16 3.5-9 3.5 9m-5.8-3h4.6",
   ],
+  model: ["M2 3h6v6H2ZM2 15h6v6H2ZM16 9h6v6h-6Z", "M8 6h4v12H8m4-6h4"],
   plan: [
-    "M8 6h12M8 12h12M8 18h12m-17 0h1",
-    "m2 5 1.5 1.5L5 4m-3 7 1.5 1.5L5 10",
+    "M10 6h11M10 12h11M10 18h11M4 18h2",
+    "m2.5 5.5 1.5 1.5 3-3.5m-4.5 8 1.5 1.5 3-3.5",
   ],
   preferences: [
-    "M4 6h8m4 0h4M4 12h3m4 0h9M4 18h10m4 0h2",
-    "M12 3v6M7 9v6m7 0v6",
+    "M3 7h3m6 0h9M3 17h9m6 0h3",
+    "M6 7a3 3 0 1 0 6 0 3 3 0 0 0-6 0Zm6 10a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z",
   ],
-  heat: ["M10 5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0ZM12 8v9", "M18 6h3m-3 4h2"],
-  measure: ["M3 7h18v10H3ZM7 7v4m5-4v6m5-6v4"],
-  composition: ["M3 6h18v12H3ZM9 6v12m6-12v12"],
+  about: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M10.5 11H12v6m0-10v.1"],
+  heat: ["M8 5a3 3 0 0 1 6 0v8a5 5 0 1 1-6 0ZM11 8v9", "M18 5h3m-3 4h2"],
+  measure: ["M3 6h18v12H3ZM7 6v5m5-5v7m5-7v5"],
+  composition: ["M3 5h18v14H3ZM10 5v14m6-14v14"],
   timeline: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M12 7v5l4 2"],
-  comparison: ["M3 5h7v14H3ZM14 5h7v14h-7Z", "M5 9h3m-3 4h3m8-4h3m-3 4h3"],
+  comparison: ["M3 4h7v16H3ZM14 4h7v16h-7Z", "M6.5 16v-4m11 4V8"],
   mix: [
-    "M4 10h16v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z",
-    "M10 14 16 3m-8 3 4 2M2 12h2m16 0h2",
+    "M4 10h16v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4ZM2 12h2m16 0h2",
+    "M9 15l7-12a1.5 1.5 0 0 1 2.5 1.5L15 10",
   ],
   heated: [
-    "M4 4h16v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z",
-    "M2 6h2m16 0h2M12 16c0 2-2.5 2.5-2.5 4a2.5 2.5 0 0 0 5 0c0-1.5-1-2-1-3.5l-1 1Z",
+    "M4 3h16v4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3ZM2 5h2m16 0h2",
+    "M8 15q0 2 2 3 2-2 2-5c5 3 5 9 0 9-4 0-6-3-4-7Z",
   ],
-  about: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M12 11v6m0-10v.1"],
 };
 
 export default function WorkspaceIcon({
@@ -94,14 +95,14 @@ export default function WorkspaceIcon({
       height={size}
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.65"
+      strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
       aria-hidden="true"
       focusable="false"
     >
-      {drawings[name === "glossary" ? "manual" : name].map((d) => (
+      {drawings[name].map((d) => (
         <path key={d} d={d} />
       ))}
     </svg>

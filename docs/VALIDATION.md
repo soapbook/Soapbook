@@ -5,6 +5,27 @@ counts, palettes, formats and publication hashes are historical evidence, not
 instructions to reproduce the current setup. Use [AGENTS](../AGENTS.md) for check
 requirements and [STORAGE](STORAGE.md) for current record-handling rules.
 
+## SVG artwork and process selector — 26 December 2026
+
+- Reviewed the workbench illustration enlarged in desktop Inkscape 1.4 and
+  rendered the saved vectors at small sizes, including the 16 px favicon and
+  44 px sidebar mark. The public marks matched the source byte for byte.
+  Inkscape measured the soap group centered at x = 32 with a 4.1-unit gap
+  above the book.
+- Compared the editable sheets with rendered component paths for 22 workspace
+  symbols, 23 oil and fat sources and 10 ingredient families. All fit their
+  24-unit view boxes. The shapes for all three learning stages matched both
+  reference palettes.
+- Managed Chromium 160 loaded the loopback production build with isolated
+  records. Checked all 15 pages at 320, 768 and 1440 CSS pixels in both
+  themes with reduced motion. No page-wide overflow or application console
+  errors were observed. Inspected the learning diagram, mobile page finder,
+  workbench, oil options, both sunflower variants and additive selections.
+  Used the keyboard to change processes and save a hot-process recipe to the
+  library. Both process labels fit one line at 320 px with default text size.
+- These checks did not cover other browser engines, physical touch input or
+  assistive technologies.
+
 ## Recipe library comparison layout — 26 December 2026
 
 - Managed Chromium 160 on loopback rendered all five example blends. At

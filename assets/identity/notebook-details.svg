@@ -21,10 +21,10 @@
       </g>
     </g>
     <pattern id="grain-light" width="240" height="240" patternUnits="userSpaceOnUse">
-      <use href="#fibres" color="#5f574c" opacity="0.12" />
+      <use href="#fibres" color="#50645f" opacity="0.065" />
     </pattern>
     <pattern id="grain-dark" width="240" height="240" patternUnits="userSpaceOnUse">
-      <use href="#fibres" color="#d4cbbb" opacity="0.06" />
+      <use href="#fibres" color="#c2d2cc" opacity="0.045" />
     </pattern>
     <g id="stitches">
       <path d="M2 7q-.4 5 0 10" fill="none" stroke="currentColor" stroke-width="0.7" stroke-linecap="round" />
@@ -36,22 +36,22 @@
       <path d="m4 1.9 2 2.8m10-2.8 2 2.8" />
     </g>
     <pattern id="binding-vertical-light" width="4" height="24" patternUnits="userSpaceOnUse">
-      <use href="#stitches" color="#938675" />
+      <use href="#stitches" color="#83968d" />
     </pattern>
     <pattern id="binding-horizontal-light" width="24" height="4" patternUnits="userSpaceOnUse">
-      <use href="#stitches-horizontal" color="#938675" />
+      <use href="#stitches-horizontal" color="#83968d" />
     </pattern>
     <pattern id="binding-hem-light" width="24" height="5" patternUnits="userSpaceOnUse">
-      <use href="#hem" color="#938675" />
+      <use href="#hem" color="#83968d" />
     </pattern>
     <pattern id="binding-vertical-dark" width="4" height="24" patternUnits="userSpaceOnUse">
-      <use href="#stitches" color="#948674" />
+      <use href="#stitches" color="#829993" />
     </pattern>
     <pattern id="binding-horizontal-dark" width="24" height="4" patternUnits="userSpaceOnUse">
-      <use href="#stitches-horizontal" color="#948674" />
+      <use href="#stitches-horizontal" color="#829993" />
     </pattern>
     <pattern id="binding-hem-dark" width="24" height="5" patternUnits="userSpaceOnUse">
-      <use href="#hem" color="#948674" />
+      <use href="#hem" color="#829993" />
     </pattern>
     <g id="cover-hem" fill="currentColor">
       <g fill="none" stroke="currentColor" stroke-width="0.65" stroke-linecap="round">
@@ -64,30 +64,30 @@
       </g>
     </g>
     <pattern id="cover-vertical-light" width="8" height="24" patternUnits="userSpaceOnUse">
-      <use href="#cover-hem" color="#938675" />
+      <use href="#cover-hem" color="#aecac0" />
     </pattern>
     <pattern id="cover-horizontal-light" width="24" height="8" patternUnits="userSpaceOnUse">
-      <use href="#cover-hem-horizontal" color="#938675" />
+      <use href="#cover-hem-horizontal" color="#83968d" />
     </pattern>
     <pattern id="cover-vertical-dark" width="8" height="24" patternUnits="userSpaceOnUse">
-      <use href="#cover-hem" color="#948674" />
+      <use href="#cover-hem" color="#aecac0" />
     </pattern>
     <pattern id="cover-horizontal-dark" width="24" height="8" patternUnits="userSpaceOnUse">
-      <use href="#cover-hem-horizontal" color="#948674" />
+      <use href="#cover-hem-horizontal" color="#829993" />
     </pattern>
   </defs>
-  <rect width="720" height="520" fill="#faf6ed" />
-  <text x="28" y="35" fill="#35322b" font-family="serif" font-size="22">Soapbook · notebook details</text>
+  <rect width="720" height="520" fill="#fffefa" />
+  <text x="28" y="35" fill="#1d302e" font-family="sans-serif" font-weight="600" font-size="20">Soapbook · notebook details</text>
   <g id="light-preview" transform="translate(28 58)">
-    <rect width="316" height="410" rx="12" fill="#efe8dc" />
+    <rect width="316" height="410" rx="12" fill="#f3f5f1" />
     <rect width="316" height="410" rx="12" fill="url(#grain-light)" />
-    <path d="M12 0H308V64H0V12A12 12 0 0 1 12 0Z" fill="#faf6ed" />
-    <svg x="0" y="56" width="308" height="8" opacity=".48">
+    <path d="M12 0H308V64H0V12A12 12 0 0 1 12 0Z" fill="#fffefa" />
+    <svg x="0" y="56" width="308" height="8" opacity=".32">
       <rect width="308" height="8" fill="url(#cover-horizontal-light)" />
     </svg>
-    <text x="22" y="39" fill="#35322b" font-family="serif" font-size="22">A formulation notebook</text>
-    <rect x="24" y="82" width="264" height="165" rx="8" fill="#faf6ed" />
-    <g opacity=".48">
+    <text x="22" y="39" fill="#1d302e" font-family="sans-serif" font-weight="600" font-size="20">Formulation notebook</text>
+    <rect x="24" y="82" width="264" height="165" rx="8" fill="#fffefa" />
+    <g opacity=".32">
       <svg x="25" y="83" width="262" height="4">
         <rect width="262" height="4" fill="url(#binding-horizontal-light)" />
       </svg>
@@ -101,42 +101,42 @@
         <rect width="4" height="163" fill="url(#binding-vertical-light)" />
       </svg>
     </g>
-    <text x="42" y="109" fill="#35322b" font-family="sans-serif" font-size="14">Independent batch observations</text>
-    <path d="M42 123h228" fill="none" stroke="#d6cbbb" />
-    <path d="M42 145h166" fill="none" stroke="#d6cbbb" stroke-width="1" />
-    <path d="M42 165h201" fill="none" stroke="#d6cbbb" stroke-width="1" />
-    <path d="M42 185h142" fill="none" stroke="#d6cbbb" stroke-width="1" />
-    <path d="M42 213h187" fill="none" stroke="#d6cbbb" stroke-width="1" />
-    <path d="M274 92h7v13l-3.5-3.2-3.5 3.2Z" fill="#805323" />
-    <rect x="24" y="261" width="264" height="45" rx="8" fill="#faf6ed" stroke="#d6cbbb" />
-    <svg x="34" y="301" width="244" height="5" opacity=".48">
+    <text x="42" y="109" fill="#1d302e" font-family="sans-serif" font-size="14">Independent batch observations</text>
+    <path d="M42 123h228" fill="none" stroke="#d2dcd6" />
+    <path d="M42 145h166" fill="none" stroke="#d2dcd6" stroke-width="1" />
+    <path d="M42 165h201" fill="none" stroke="#d2dcd6" stroke-width="1" />
+    <path d="M42 185h142" fill="none" stroke="#d2dcd6" stroke-width="1" />
+    <path d="M42 213h187" fill="none" stroke="#d2dcd6" stroke-width="1" />
+    <path d="M274 92h7v13l-3.5-3.2-3.5 3.2Z" fill="#865828" />
+    <rect x="24" y="261" width="264" height="45" rx="8" fill="#fffefa" stroke="#d2dcd6" />
+    <svg x="34" y="301" width="244" height="5" opacity=".32">
       <rect width="244" height="5" fill="url(#binding-hem-light)" />
     </svg>
-    <text x="42" y="287" fill="#5f574c" font-family="sans-serif" font-size="11">Supporting card · threads meet its border</text>
-    <rect x="308" y="12" width="8" height="386" fill="#e7dfd1" />
-    <svg x="308" y="12" width="8" height="386" opacity=".48">
+    <text x="42" y="287" fill="#50645f" font-family="sans-serif" font-size="11">Supporting card · threads meet its border</text>
+    <rect x="308" y="12" width="8" height="386" fill="#193e39" />
+    <svg x="308" y="12" width="8" height="386" opacity=".32">
       <rect width="8" height="386" fill="url(#cover-vertical-light)" />
     </svg>
-    <rect x="24" y="335" width="144" height="38" rx="12" fill="#7254a4" />
+    <rect x="24" y="335" width="144" height="38" rx="12" fill="#126757" />
     <path d="M36 336h120" fill="none" stroke="#fff" opacity=".55" />
     <path d="M36 371h120" fill="none" stroke="#000" stroke-width="2" opacity=".13" />
-    <text x="96" y="359" text-anchor="middle" fill="#fffdfb" font-family="sans-serif" font-size="13">Save recipe</text>
-    <rect x="186" y="335" width="102" height="38" rx="12" fill="#e5ebe4" />
+    <text x="96" y="359" text-anchor="middle" fill="#fffefa" font-family="sans-serif" font-size="13">Save recipe</text>
+    <rect x="186" y="335" width="102" height="38" rx="12" fill="#edf1ed" />
     <path d="M198 336h78" fill="none" stroke="#fff" opacity=".55" />
     <path d="M198 371h78" fill="none" stroke="#000" stroke-width="2" opacity=".13" />
-    <text x="237" y="359" text-anchor="middle" fill="#246867" font-family="sans-serif" font-size="13">Backup</text>
-    <text x="24" y="397" fill="#35322b" font-family="sans-serif" font-size="10">One boundary · edge stitches turn inward</text>
+    <text x="237" y="359" text-anchor="middle" fill="#16695a" font-family="sans-serif" font-size="13">Backup</text>
+    <text x="24" y="397" fill="#1d302e" font-family="sans-serif" font-size="10">One boundary · edge stitches turn inward</text>
   </g>
   <g id="dark-preview" transform="translate(376 58)">
-    <rect width="316" height="410" rx="12" fill="#2c2924" />
+    <rect width="316" height="410" rx="12" fill="#1c2827" />
     <rect width="316" height="410" rx="12" fill="url(#grain-dark)" />
-    <path d="M12 0H308V64H0V12A12 12 0 0 1 12 0Z" fill="#25231f" />
-    <svg x="0" y="56" width="308" height="8" opacity=".48">
+    <path d="M12 0H308V64H0V12A12 12 0 0 1 12 0Z" fill="#162120" />
+    <svg x="0" y="56" width="308" height="8" opacity=".38">
       <rect width="308" height="8" fill="url(#cover-horizontal-dark)" />
     </svg>
-    <text x="22" y="39" fill="#f5f0e6" font-family="serif" font-size="22">A formulation notebook</text>
-    <rect x="24" y="82" width="264" height="165" rx="8" fill="#25231f" />
-    <g opacity=".48">
+    <text x="22" y="39" fill="#f4f8f4" font-family="sans-serif" font-weight="600" font-size="20">Formulation notebook</text>
+    <rect x="24" y="82" width="264" height="165" rx="8" fill="#162120" />
+    <g opacity=".38">
       <svg x="25" y="83" width="262" height="4">
         <rect width="262" height="4" fill="url(#binding-horizontal-dark)" />
       </svg>
@@ -150,31 +150,31 @@
         <rect width="4" height="163" fill="url(#binding-vertical-dark)" />
       </svg>
     </g>
-    <text x="42" y="109" fill="#f5f0e6" font-family="sans-serif" font-size="14">Independent batch observations</text>
-    <path d="M42 123h228" fill="none" stroke="#5b5448" />
-    <path d="M42 145h166" fill="none" stroke="#5b5448" stroke-width="1" />
-    <path d="M42 165h201" fill="none" stroke="#5b5448" stroke-width="1" />
-    <path d="M42 185h142" fill="none" stroke="#5b5448" stroke-width="1" />
-    <path d="M42 213h187" fill="none" stroke="#5b5448" stroke-width="1" />
+    <text x="42" y="109" fill="#f4f8f4" font-family="sans-serif" font-size="14">Independent batch observations</text>
+    <path d="M42 123h228" fill="none" stroke="#384c49" />
+    <path d="M42 145h166" fill="none" stroke="#384c49" stroke-width="1" />
+    <path d="M42 165h201" fill="none" stroke="#384c49" stroke-width="1" />
+    <path d="M42 185h142" fill="none" stroke="#384c49" stroke-width="1" />
+    <path d="M42 213h187" fill="none" stroke="#384c49" stroke-width="1" />
     <path d="M274 92h7v13l-3.5-3.2-3.5 3.2Z" fill="#efbc78" />
-    <rect x="24" y="261" width="264" height="45" rx="8" fill="#25231f" stroke="#5b5448" />
-    <svg x="34" y="301" width="244" height="5" opacity=".48">
+    <rect x="24" y="261" width="264" height="45" rx="8" fill="#162120" stroke="#384c49" />
+    <svg x="34" y="301" width="244" height="5" opacity=".38">
       <rect width="244" height="5" fill="url(#binding-hem-dark)" />
     </svg>
-    <text x="42" y="287" fill="#d4cbbb" font-family="sans-serif" font-size="11">Supporting card · threads meet its border</text>
-    <rect x="308" y="12" width="8" height="386" fill="#25231f" />
-    <svg x="308" y="12" width="8" height="386" opacity=".48">
+    <text x="42" y="287" fill="#c2d2cc" font-family="sans-serif" font-size="11">Supporting card · threads meet its border</text>
+    <rect x="308" y="12" width="8" height="386" fill="#102c29" />
+    <svg x="308" y="12" width="8" height="386" opacity=".38">
       <rect width="8" height="386" fill="url(#cover-vertical-dark)" />
     </svg>
-    <rect x="24" y="335" width="144" height="38" rx="12" fill="#c1a1ed" />
+    <rect x="24" y="335" width="144" height="38" rx="12" fill="#92d7bf" />
     <path d="M36 336h120" fill="none" stroke="#fff" opacity=".07" />
     <path d="M36 371h120" fill="none" stroke="#000" stroke-width="2" opacity=".25" />
-    <text x="96" y="359" text-anchor="middle" fill="#30203f" font-family="sans-serif" font-size="13">Save recipe</text>
-    <rect x="186" y="335" width="102" height="38" rx="12" fill="#1a2421" />
+    <text x="96" y="359" text-anchor="middle" fill="#0c3029" font-family="sans-serif" font-size="13">Save recipe</text>
+    <rect x="186" y="335" width="102" height="38" rx="12" fill="#101b1a" />
     <path d="M198 336h78" fill="none" stroke="#fff" opacity=".07" />
     <path d="M198 371h78" fill="none" stroke="#000" stroke-width="2" opacity=".25" />
     <text x="237" y="359" text-anchor="middle" fill="#8ed1c8" font-family="sans-serif" font-size="13">Backup</text>
-    <text x="24" y="397" fill="#f5f0e6" font-family="sans-serif" font-size="10">One boundary · edge stitches turn inward</text>
+    <text x="24" y="397" fill="#f4f8f4" font-family="sans-serif" font-size="10">One boundary · edge stitches turn inward</text>
   </g>
-  <text x="28" y="496" fill="#5f574c" font-family="sans-serif" font-size="12">Original geometry. Runtime decorations inherit explicit theme tokens through CSS masks.</text>
+  <text x="28" y="496" fill="#50645f" font-family="sans-serif" font-size="12">Original geometry. Runtime decorations inherit explicit theme tokens through CSS masks.</text>
 </svg>
