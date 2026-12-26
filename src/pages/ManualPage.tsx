@@ -334,6 +334,29 @@ export default function ManualPage({
               foam or dissolution comparisons.
             </li>
           </ol>
+          <h3>Compare runs in a study</h3>
+          <p>
+            Select a study in the notebook. Use Record masses to enter a
+            whole-batch mass for each run weighed at the same age since mixing.
+            Leave unweighed runs blank. Compare runs uses the whole selected
+            study, even when search or project filters hide some batches.
+          </p>
+          <p>
+            Choose Mass (g) for one day or Change (%) for two days. For example,
+            a batch weighing 700 g on day 1 and 665 g on day 7 changed by −5%.
+            Repeated weighings on one day are averaged within the batch. Only
+            batches measured on both days contribute to change. Check the
+            counts, especially when different runs are missing at different
+            levels.
+          </p>
+          <p>
+            Circles show runs, the line spans the observed range, and the
+            vertical mark shows the mean at each planned level. Overlapping
+            points can look like one run. Readings by run lists the values and
+            blocks. Export runs CSV includes every run, with blanks for missing
+            masses. Review handling losses and block differences before
+            interpreting a pattern.
+          </p>
           <h3>Compare drying readings</h3>
           <p>
             In the notebook, search by batch name or planned factor and select a

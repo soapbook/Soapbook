@@ -1,10 +1,14 @@
-import { useState } from "react";
+import { useId, useMemo, useState } from "react";
+import { ChartNoAxesCombined, PencilLine } from "lucide-react";
 import { studyReadingDraft } from "../../app/tabState";
 import { addStudyReadings } from "../../domain/notebook";
+import { studyDays } from "../../domain/studyComparison";
 import type { Experiment } from "../../domain/schema";
-import { Temperature } from "../../shared/PreferencesContext";
+import SectionTitle from "../../shared/SectionTitle";
 import { Field } from "../../shared/ui";
 import useTabState from "../../shared/useTabState";
+import StudyComparison from "./StudyComparison";
+import StudyLevel from "./StudyLevel";
 
 export default function StudyReadings({
   studyId,
@@ -17,6 +21,9 @@ export default function StudyReadings({
   experiments: Experiment[];
   onChange: (experiments: Experiment[]) => void;
 }) {
+  const id = useId();
+  const [view, setView] = useState<"record" | "compare" | null>(null);
+  const days = useMemo(() => studyDays(runs), [runs]);
   const [draft, setDraft] = useTabState(
     `notebook.study.${JSON.stringify(studyId)}.readings`,
     { day: 1, massDay: null, masses: [] },
@@ -52,9 +59,55 @@ export default function StudyReadings({
   };
 
   return (
-    <details className="panel study-readings">
-      <summary>Study mass readings · {runs.length} runs</summary>
+    <section className="panel study-readings">
+      <div className="study-heading">
+        <div>
+          <SectionTitle icon="comparison">Study mass readings</SectionTitle>
+          <div className="caption">
+            {runs.length} {runs.length === 1 ? "run" : "runs"} · {days.length}{" "}
+            recorded {days.length === 1 ? "day" : "days"}
+            {hasMasses && " · Unsaved entries"}
+          </div>
+        </div>
+        <div className="study-actions">
+          <button
+            className={`button small ${view === "record" ? "primary" : "secondary"}`}
+            aria-expanded={view === "record"}
+            aria-controls={id + "-record"}
+            onClick={() => setView(view === "record" ? null : "record")}
+          >
+            <PencilLine size={15} aria-hidden="true" /> Record masses
+          </button>
+          <button
+            className={`button small ${view === "compare" ? "primary" : "secondary"}`}
+            aria-expanded={view === "compare"}
+            aria-controls={id + "-compare"}
+            onClick={() => setView(view === "compare" ? null : "compare")}
+          >
+            <ChartNoAxesCombined size={16} aria-hidden="true" /> Compare runs
+          </button>
+        </div>
+      </div>
+      <div id={id + "-compare"} hidden={view !== "compare"}>
+        {view === "compare" &&
+          (days.length ? (
+            <>
+              <p className="caption">
+                Includes the whole study across projects and searches. Only
+                saved readings are used.
+              </p>
+              <StudyComparison runs={runs} days={days} />
+            </>
+          ) : (
+            <p className="caption">
+              Use Record masses to save whole-batch readings at a common age.
+              Weigh the same batches again to compare changes.
+            </p>
+          ))}
+      </div>
       <form
+        id={id + "-record"}
+        hidden={view !== "record"}
         aria-label="Study mass readings"
         noValidate
         onSubmit={(event) => {
@@ -150,18 +203,7 @@ export default function StudyReadings({
                     <small>Block {design.block}</small>
                   </th>
                   <td>
-                    {design.unit === "K" || design.unit === "°C" ? (
-                      <Temperature
-                        kelvin={
-                          design.unit === "°C"
-                            ? design.level + 273.15
-                            : design.level
-                        }
-                        entry={batch.recipe.temperatureEntry}
-                      />
-                    ) : (
-                      `${design.level} ${design.unit}`
-                    )}
+                    <StudyLevel run={batch} />
                   </td>
                   <td>
                     {readings.length > 0 && (
@@ -223,6 +265,6 @@ export default function StudyReadings({
           </p>
         )}
       </form>
-    </details>
+    </section>
   );
 }

@@ -411,7 +411,7 @@ function BatchRecord({
     ) {
       resetReading();
       setAdded(
-        `${editing ? "Updated" : "Added"} day ${fmt(parsed.data.day)} whole-batch reading: ${fmt(parsed.data.mass, 2)} g.`,
+        `${editing ? "Updated" : "Added"} day ${parsed.data.day} whole-batch reading: ${parsed.data.mass} g.`,
       );
     }
   };
@@ -653,8 +653,8 @@ function BatchRecord({
                 <tbody>
                   {exp.measurements.map((m) => (
                     <tr key={m.id}>
-                      <td className="observation-number">{fmt(m.day)}</td>
-                      <td className="observation-number">{fmt(m.mass)}</td>
+                      <td className="observation-number">{m.day}</td>
+                      <td className="observation-number">{m.mass}</td>
                       <td>{m.note || "—"}</td>
                       <td>
                         <button

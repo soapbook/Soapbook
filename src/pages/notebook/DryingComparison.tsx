@@ -166,7 +166,7 @@ export default function DryingComparison({
                 onClick={() => setReadingId(reading.id)}
               >
                 <title>
-                  Day {reading.day}: {fmt(reading.mass)} g
+                  Day {reading.day}: {reading.mass} g
                   {reading.note ? ` · ${reading.note}` : ""}
                 </title>
                 <circle
@@ -199,8 +199,7 @@ export default function DryingComparison({
                 >
                   {data.readings.map((reading, index) => (
                     <option key={reading.id} value={reading.id}>
-                      Reading {index + 1} · Day {reading.day} ·{" "}
-                      {fmt(reading.mass)} g
+                      Reading {index + 1} · Day {reading.day} · {reading.mass} g
                     </option>
                   ))}
                 </Select>
@@ -213,7 +212,7 @@ export default function DryingComparison({
                 <dl>
                   <div>
                     <dt>Measured</dt>
-                    <dd>{fmt(active.mass, 2)} g</dd>
+                    <dd>{active.mass} g</dd>
                   </div>
                   <div>
                     <dt>Recipe scenario</dt>

@@ -6,7 +6,6 @@ import { qualityMetrics, qualitySchema } from "../../domain/schema";
 import type { QualityObservation } from "../../domain/schema";
 import { Field, Note } from "../../shared/ui";
 import Select from "../../shared/Select";
-import { fmt } from "../../domain/model";
 import useTabState from "../../shared/useTabState";
 
 const qualityDraft = z.object({
@@ -65,7 +64,7 @@ export default function QualityMeasurements({
     if (commit([...observations, parsed.data].sort((a, b) => a.day - b.day))) {
       setSubmitted(false);
       setAdded(
-        `Added day ${fmt(parsed.data.day)} ${qualityMetrics[metric].label} observation for ${parsed.data.sample}: ${fmt(parsed.data.value, 2)} ${qualityMetrics[metric].unit}.`,
+        `Added day ${parsed.data.day} ${qualityMetrics[metric].label} observation for ${parsed.data.sample}: ${parsed.data.value} ${qualityMetrics[metric].unit}.`,
       );
     }
   };
@@ -242,10 +241,10 @@ export default function QualityMeasurements({
             <tbody>
               {observations.map((q) => (
                 <tr key={q.id}>
-                  <td className="observation-number">{fmt(q.day)}</td>
+                  <td className="observation-number">{q.day}</td>
                   <td>{qualityMetrics[q.metric].label}</td>
                   <td className="observation-number">
-                    {fmt(q.value, 2)} {qualityMetrics[q.metric].unit}
+                    {q.value} {qualityMetrics[q.metric].unit}
                   </td>
                   <td>
                     {q.sample}

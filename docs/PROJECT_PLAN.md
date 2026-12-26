@@ -1,6 +1,6 @@
 # Soapbook project plan
 
-Prepared 2026-09-27; status reviewed 2026-10-25. Confirmed scope: cold and hot
+Prepared 2026-09-27; status reviewed 2026-12-26. Confirmed scope: cold and hot
 process NaOH bar soap research, with browser-local records and intended public
 use as free, open-source software. Prioritize recipe comparison and making/curing
 visualization. Use fragrance-free examples, mass-based formulation inputs and
@@ -46,9 +46,13 @@ Recipe browsing keeps Search and Show visible, with project/category filters
 and sorting grouped in one disclosure. Applied settings remain visible in its
 summary when closed.
 
-The next scientific milestone is independent measured-batch validation; curves
-remain uncalibrated. Supplier/lot history, actual-versus-planned masses, grouped
-study analysis and temperature-trace import remain future work. Ingredient
+The notebook now compares measured whole-batch mass at one age and paired
+percentage change between two ages. It shows run counts, means and ranges
+at each planned factor level and exports the underlying run values by block.
+
+The next scientific milestone is independent measured-batch validation. Curves
+remain uncalibrated. Supplier/lot history, actual-versus-planned ingredient
+masses, block-adjusted analysis and temperature-trace import remain future work. Ingredient
 origin/processing descriptors and reference-only synthetic comparators are
 documented in [INGREDIENTS](INGREDIENTS.md). Current contracts are in
 [MODEL](MODEL.md) and [STORAGE](STORAGE.md); tested scope is in [VALIDATION](VALIDATION.md).

@@ -143,6 +143,27 @@ water; citrate dihydrate adds crystal water. These editable trial levels are
 design inputs, not recommended doses. None adds an empirical performance or
 kinetic coefficient.
 
+### Comparing study measurements
+
+The notebook groups runs from a selected study by their planned factor level.
+For each batch and exact day since mixing, it takes the arithmetic mean of
+whole-batch masses recorded at that age. The single-day view uses this mass
+in grams. For two ages, each batch contributes
+`100 × (later mean − earlier mean) / earlier mean` in percent. A run missing
+either age contributes no change value. There is no interpolation or substitution
+of a recipe mass. A recorded gain retains its positive sign.
+
+The displayed level mean weights contributing batches equally. The range
+spans their minimum and maximum. Counts refer to the remaining study records,
+including runs without usable readings in the denominator. The chart is
+descriptive and uses a shared observed scale across levels. It makes no
+adjustment for blocks, handling loss, environment or missing runs. The run
+CSV includes block numbers, reading counts and unrounded means so the
+comparison can be checked. A mass difference alone cannot identify water loss
+or establish cure completion.
+
+### Quality observations
+
 Quality observations are separate from whole-batch drying measurements and do
 not feed the drying fit. Force at stated penetration, indentation depth,
 analytical drying loss and free alkali retain distinct units and reporting

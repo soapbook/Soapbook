@@ -5,6 +5,30 @@ counts, palettes, formats and publication hashes are historical evidence, not
 instructions to reproduce the current setup. Use [AGENTS](../AGENTS.md) for check
 requirements and [STORAGE](STORAGE.md) for current record-handling rules.
 
+## Study mass comparisons — 26 December 2026
+
+- Tests cover exact ages, repeated weighings, unequal starting masses, missing
+  pairs, gains, zero change, incompatible groups and per-run CSV values.
+  These are checks of descriptive calculations using synthetic observations.
+  No batch model was fitted or validated.
+- Managed Chromium 160 on loopback used isolated planner and notebook records.
+  Saved six-run studies, entered partial measurements, added a same-day
+  replicate, switched comparison modes by keyboard and selected fractional
+  ages. Inspected downloaded CSVs for single days and pairs, including blanks,
+  signed numeric changes, repeat counts and temperature levels in Kelvin.
+  Checked an empty study, one age, no overlapping runs, a constant result,
+  and the distinction between the filtered batch list and the complete study.
+- Reload retained the measurements and a separate unsaved study draft. The
+  draft stayed out of the comparison and required resolving a changed day
+  before saving. Individual records displayed day 7.125, a mass of 660.125 g
+  and a separate indentation reading of 0.001 mm without rounding them away.
+- In the production build, checked the expanded chart and run table at 11
+  widths from 320 to 1440 CSS pixels in both themes with reduced motion.
+  Repeated with larger text and Celsius, Fahrenheit and Kelvin displayed
+  together. No page-wide overflow, clipped plot markers or application console
+  errors were observed. Other engines, physical touch and assistive
+  technologies were outside this check.
+
 ## SVG artwork and process selector — 26 December 2026
 
 - Reviewed the workbench illustration enlarged in desktop Inkscape 1.4 and
